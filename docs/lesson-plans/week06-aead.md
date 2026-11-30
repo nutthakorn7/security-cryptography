@@ -27,7 +27,7 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | 35–60 | A2: read the guess-the-byte picture, run the supplied `exploit.py` inside the container (CBC and GCM in one run), record the recovered secret, the flag and the GCM no-signal line. |
 | 60–80 | A3: ask the GCM server three questions (`200`, `403`, `403`), compare the CBC and GCM code lines and explain why the tag check gives nothing away. |
 | 80–95 | Compare results/control and explain the confidentiality/integrity difference and the limits of GCM (ignored tag error, repeated nonce, other leaking messages); receive feedback; begin the assigned form. |
-| 95–100 | Save evidence (answer-sheet boxes for steps 2–10) and note what is left; the PDF is due Sunday 13 Dec 2026 23:59 ICT. |
+| 95–100 | Save evidence (answer-sheet boxes for steps 2–10) and note what is left; the PDF is due Sunday 20 Dec 2026 23:59 ICT. |
 
 **Core artifact:** Two CBC answers (`200`, `403`), the secret recovered from them, and three GCM answers (`200`, `403`, `403`) with no recovery.
 

@@ -168,7 +168,7 @@ answer(user, pw) = "login failed"                           # one answer for bot
 
 ## 🔓 Lab today — what to do
 
-![Three lab steps. A1: ask the CBC server on port 8098 with a changed letter; the answer is 200 or 403 depending on where. A2: run the helper script and read the secret without the key. A3: ask the GCM server on port 8099; it answers 403 every time. Then hand in Wk06 student ID PDF at learn.zcr.ai/submit by Sunday 13 December 23:59.](img/w6-lab-flow.svg)
+![Three lab steps. A1: ask the CBC server on port 8098 with a changed letter; the answer is 200 or 403 depending on where. A2: run the helper script and read the secret without the key. A3: ask the GCM server on port 8099; it answers 403 every time. Then hand in Wk06 student ID PDF at learn.zcr.ai/submit by Sunday 20 December 23:59.](img/w6-lab-flow.svg)
 
 | Service | Port | Mode | Answers differ by where we change? |
 |---|---|---|---|
