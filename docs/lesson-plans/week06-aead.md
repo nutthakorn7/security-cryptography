@@ -21,12 +21,13 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 
 | Minutes | Activity |
 |---|---|
-| 0–10 | Retrieval quiz on Week 5; recall previously taught material. |
-| 10–20 | Brief: padding, the `200` / `403` yes/no, why it is a leak; safety scope and expected evidence. |
-| 20–35 | A1: read the padding picture, ask the CBC server about a letter changed at the start and one near the end; record `200`, `403`. |
-| 35–60 | A2: read the guess-the-byte picture, run the supplied `exploit.py` inside the container (CBC and GCM in one run), record the recovered secret, the flag and the GCM no-signal line. |
-| 60–80 | A3: ask the GCM server three questions (`200`, `403`, `403`), compare the CBC and GCM code lines and explain why the tag check gives nothing away. |
-| 80–95 | Compare results/control and explain the confidentiality/integrity difference and the limits of GCM (ignored tag error, repeated nonce, other leaking messages); receive feedback; begin the assigned form. |
+| 0–10 | Retrieval quiz on Week 5; recall previously taught material. While the quiz runs, students who finish start the lab in the background (Prep steps 4–6 of the answer sheet), because the containers need time to install packages. |
+| 10–25 | Slides 1–9: the story of Weeks 3–5 (the problem each one left: MAC, CBC, DH), then what an AEAD is: the definition (`seal` / `open`), what it promises and needs, the family of engines. |
+| 25–35 | Slides 10–13: padding, the `200` / `403` yes/no, why it is a leak, reading a secret with questions, and where it happened for real; safety scope and expected evidence. |
+| 35–45 | A1: read the padding picture, ask the CBC server about a letter changed at the start and one near the end; record `200`, `403`. |
+| 45–65 | A2: read the guess-the-byte picture, run the supplied `exploit.py` inside the container (CBC and GCM in one run), record the recovered secret, the flag and the GCM no-signal line. |
+| 65–82 | A3: ask the GCM server three questions (`200`, `403`, `403`), compare the CBC and GCM code lines and explain why the tag check gives nothing away (slide 14). |
+| 82–95 | Slides 15 and 17: the limits of an AEAD (ignored tag error, repeated nonce, other leaking messages); compare results/control and explain the confidentiality/integrity difference; receive feedback; begin the assigned form. |
 | 95–100 | Save evidence (answer-sheet boxes for steps 2–10) and note what is left; the PDF is due Sunday 20 Dec 2026 23:59 ICT. |
 
 **Core artifact:** Two CBC answers (`200`, `403`), the secret recovered from them, and three GCM answers (`200`, `403`, `403`) with no recovery.
