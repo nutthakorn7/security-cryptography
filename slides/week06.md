@@ -16,24 +16,143 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 ## Today
 
 - A **10-minute quiz** on Week 5 to start (one question at a time)
-- Last time: CBC can be changed without the key. Today: a **yes/no answer** can leak the whole secret
+- The story so far: **MAC, CBC and DH** each fixed one problem and showed the next one
+- **AEAD**: what it is, what it promises, what it needs
 - **Padding**: how the last block is filled, and how the server checks it
-- 🔓 **Lab:** read a secret **without the key** from `200` / `403` answers, then see **GCM** give nothing away
+- 🔓 **Lab:** read a secret **without the key** from `200` / `403` answers, then see an **AEAD (AES-GCM)** server give nothing away
 
-<!-- Roadmap. Spine line to say out loud: "the server never shows the secret, and it still leaks it". Most of the class is the lab, not these slides. Logic of the deck: padding is how the last block is filled; the CBC server checks it and answers 200 or 403; two answers are a yes/no question; asking it many times reads the secret with no key; GCM checks the tag first and answers the same every time. Each slide answers one question and ends with the next. -->
+<!-- Roadmap. Spine line to say out loud: "the server never shows the secret, and it still leaks it". The first third of the class is the story and the definition of AEAD; the lab comes after the padding picture. Logic of the deck: each of Weeks 3 to 5 solved one problem and left another; AEAD is the answer that joins them (secrecy and integrity in one operation); then padding shows what happens when the check is missing or chatty; the lab shows both servers. Each slide answers one question and ends with the next. -->
 
 ---
 
-## Recap — Weeks 3 to 5
+## The story so far: one problem at a time
 
-![Week 3: a MAC checks a message was not changed. Week 4: CBC has no check so a token can be changed; GCM adds a tag. Week 5: key exchange has no check on who answers, so a tag is added to each public value. Week 6: a check that talks too much leaks through its answers.](img/w6-recap.svg)
+![The story of Weeks 3 to 6. Week 3, MAC: a keyed hash H(k, m) can be extended, fixed by HMAC. Week 4, CBC: a ciphertext can be changed with no error, fixed by adding a tag. Week 5, Diffie-Hellman: no check on who answers, fixed by a tag on each public value. Week 6, padding check: the answer of the check leaks the secret, fixed by an AEAD, which does the encryption and the check together.](img/w6-recap.svg)
 
-- **Week 3:** a MAC checks that a message was **not changed**
-- **Week 4:** CBC has **no check**, so an encrypted token can be changed; GCM adds a **tag**
-- **Week 5:** key exchange needs authentication, or someone sits in the middle
-- This week: what happens when the server answers differently to different mistakes?
+- **Week 3 (MAC):** a hash with the key in front can be **extended**; HMAC fixes it
+- **Week 4 (CBC):** encryption alone has **no check**: a ciphertext can be changed; add a tag
+- **Week 5 (DH):** a shared key, but **with whom**? Add a tag on each public value
+- **Week 6:** even a check can **leak** through its answer. What joins all of this is the **AEAD**
 
-<!-- Bridge. All three weeks are "a good primitive, a missing check". Today the missing check is again integrity: CBC without a tag, and a server that is chatty about what went wrong. Logic: W3 to W5 each added a check; W6 asks what a check (or a missing one) tells the attacker through its answers. Next question: what does the CBC server actually check? -->
+```
+tag = HMAC(k, m)                 # W3  integrity, no secrecy
+c   = enc(k, iv, m)              # W4  secrecy, no integrity
+K   = g^(ab) mod p               # W5  a key, but no identity
+(c, t) = seal(k, n, m, ad)       # W6  secrecy and integrity, together
+```
+
+<!-- Tell it as a story, one week per breath. W3: a MAC says "this was not changed", but the tempting H(key + message) can be extended. W4: encryption hides the message but does not stop changes, so CBC needs a check. W5: even the key exchange needs a check, on who is answering. W6: all three weeks added a check; today we ask what a check tells the attacker through its answers, and meet the one operation that does encryption and the check together: AEAD. Logic: each fix exposed the next problem; the next three slides take the first three problems one at a time, then the definition. Next question: what exactly went wrong with the MAC? -->
+
+---
+
+## Problem 1 — MAC (Week 3): the key in front is not enough
+
+![Alice sends a message m with the tag H of k then m. The attacker knows m, the tag and the length of k but not k. The attacker restarts the hash from the tag, adds data x and forges a valid tag for m, padding and x. The fix is HMAC, where the inner hash is never shown.](img/w6-mac-problem.svg)
+
+- A **MAC** is a short **tag** made from a **key** and a message. The receiver, who has the key, recomputes it: it shows the message was **not changed** and came from someone with the key. It does **not hide** the message
+- Tempting but wrong: `tag = H(k ‖ m)`. For MD5, SHA-1 and SHA-256 the tag **is** the hash's internal state, so an attacker restarts from it: **length extension**
+- The fix is **HMAC**: two nested hashes, and the inner result is never shown
+
+```
+tag  = H(k ‖ m)                                  # wrong: the attacker computes H(k ‖ m ‖ pad ‖ x) without k
+tag  = HMAC(k, m) = H((k ⊕ opad) ‖ H((k ⊕ ipad) ‖ m))     # right
+```
+
+<!-- Week 3 recap in the detail the AEAD definition needs. A MAC answers one question: was this message changed by someone without the key? It gives integrity and authenticity, not secrecy, and it does not stop an old message being sent again (replay). Length extension: a Merkle-Damgard hash (MD5, SHA-1, SHA-2) outputs its internal state, so the output of H(k || m) lets anyone keep hashing; the attacker needs only the length of k (or tries a few). HMAC hashes twice with two derived keys, so the first hash result is not visible. Logic: integrity needs a keyed check done right. Next question: and if we also want to hide the message, is encrypting it enough? -->
+
+---
+
+## Problem 2 — CBC (Week 4): encryption is not integrity
+
+![The attacker flips bits D in ciphertext block C1. Decrypting block 1 gives garbage. Block 2 is decrypted from the untouched C2 and then XORed with the changed C1, so P2 changes by exactly D, the change the attacker chose. The server shows no error because CBC has no check. The fix is to add a tag.](img/w6-cbc-problem.svg)
+
+- **CBC** hides the message one 16-byte block at a time: `P_i = D(C_i) ⊕ C_(i−1)`
+- Flip bits **Δ** in `C_(i−1)`: block `i` changes by **exactly Δ**, and the block before turns into garbage
+- Knowing the layout, an attacker changes a field (a role, a vote, an amount) **without the key**, and the server sees **no error**
+- The cure: a **tag** that is checked **before** the data is used (Week 4: GCM)
+
+```
+P2  = D(C2) ⊕ C1
+P2' = D(C2) ⊕ (C1 ⊕ Δ) = P2 ⊕ Δ          # the attacker picks Δ, so picks the change
+```
+
+<!-- Week 4 recap in detail. Secrecy and integrity are different goals: CBC gives only the first. The weakness is not in AES, it is that decryption always "works": any ciphertext decrypts to something. The damage to the block before is the price of the change, and a format check does not stop it when the damaged field is not checked. Logic: an encrypted message needs a check on the ciphertext. Next question: the key itself: how do two people get one, and how do they know who they share it with? -->
+
+---
+
+## Problem 3 — DH (Week 5): a key, but with whom?
+
+![Alice sends A to a relay and Bob sends B to the relay. The relay runs two separate Diffie-Hellman exchanges, so Alice shares key K1 with the relay and the relay shares key K2 with Bob. It decrypts with K1, reads, and encrypts again with K2, and neither Alice nor Bob notices. The fix is a tag on each public value, made with a pre-shared AUTH_KEY that the relay does not have.](img/w6-dh-problem.svg)
+
+- **Diffie–Hellman:** Alice sends `A = g^a mod p`, Bob sends `B = g^b mod p`, and both compute `K = g^(ab) mod p`. An eavesdropper sees only `A` and `B` (going back is the discrete logarithm problem)
+- But DH does **not say who** you are talking to. A **relay** in the middle runs **two** handshakes (`K1` with Alice, `K2` with Bob), reads the message and encrypts it again
+- The cure: a **tag on each public value**, made with a key shared in advance (`AUTH_KEY`). The relay cannot make it, so both sides stop
+
+```
+K  = B^a mod p = A^b mod p = g^(ab) mod p          # the shared key
+K1 = g^(a·r1)    K2 = g^(r2·b)                      # the relay holds two keys, nobody notices
+tA = HMAC(AUTH_KEY, A)                              # Alice sends (A, tA); the relay cannot make a good tag
+```
+
+<!-- Week 5 recap in detail. DH removes the need to send a key, but anyone can answer: the relay does one handshake with each side. Worksheet Week 5: the vulnerable run prints RELAY INTERCEPTED, the fixed run prints AUTH FAILED. The tag only needs a secret shared beforehand; the session key is still a fresh DH every time, so recorded traffic stays safe if AUTH_KEY leaks later. Logic: a key exchange needs authentication. Next question: so we need secrecy, a check on the ciphertext and a check on the key; is there one operation that gives the first two? -->
+
+---
+
+## What is an AEAD?
+
+![seal takes a key K, a nonce N, a plaintext P and associated data A and returns a ciphertext C and a tag T. open takes K, N, A, C and T and returns either the plaintext P or FAIL.](img/w6-aead-what.svg)
+
+- **AEAD** = **A**uthenticated **E**ncryption with **A**ssociated **D**ata (RFC 5116 §2)
+- **Authenticated encryption:** one algorithm that gives **secrecy** (nobody reads `P`) **and** **integrity** (nobody changes it unseen), together
+- **Associated data `A`:** extra data (a header, a sender id, a message number) that stays **readable** but is **authenticated**
+- **Definition:** a pair of functions, `seal` and `open`. `open` gives back `P` **only if** `K`, `N`, `A`, `C`, `T` are exactly what `seal` produced. For anything else it gives **FAIL**, never a damaged `P`
+
+```
+(C, T) = seal(K, N, P, A)             # key K, nonce N, plaintext P, associated data A  →  ciphertext C, tag T
+P  or  FAIL = open(K, N, A, C, T)
+open(K, N, A, C, T) = P  when (C, T) = seal(K, N, P, A)         # correctness: what seal made, open accepts
+```
+
+<!-- The definition slide. RFC 5116 §2 describes the interface: encryption takes a key, a nonce, a plaintext and associated data and returns a ciphertext (the tag is part of it); decryption takes the key, nonce, associated data and ciphertext and returns the plaintext or the single symbol FAIL. We show the tag as a separate value T; some libraries glue it to C, it is the same thing. Three words to say: authenticated (a check is built in), encryption (secrecy), associated data (readable but protected). Do not name a cipher yet. Logic: the interface hides the engine: whoever uses it only has to supply the right inputs and obey FAIL. Next question: what exactly does the tag cover, and what must the program supply? -->
+
+---
+
+## What an AEAD promises, and what it needs
+
+![The tag covers both the associated data, which stays readable, and the ciphertext, which is secret. It also depends on the key and the nonce. Changing any bit of the associated data, the ciphertext or the tag makes open answer FAIL. An AEAD needs a secret key, a new nonce for every message, and a program that obeys FAIL.](img/w6-aead-promises.svg)
+
+- **Promises:** `P` stays **secret**; any change to `A`, `C` or `T` makes `open` give **FAIL**; a failure looks the **same** wherever the change was
+- **Needs:** a **secret key**, a **new nonce for every message** under the same key (never repeat one), and a program that **checks first and obeys FAIL**
+- **Two rules for the program:** **Rule 1:** check the **tag first**, before decrypting or using anything. **Rule 2:** give the **same answer** for every failure
+- **Associated data is not secret:** use it for what the network must read but must not change (a header, a sender, a counter)
+
+```
+t' == tag(K, N, A, C) ?            # Rule 1: checked FIRST
+no   ⇒   FAIL                      # Rule 2: one FAIL, nothing else
+yes  ⇒   P = dec(K, N, C)          # only now is the plaintext used
+```
+
+<!-- Say the nonce rule plainly: a nonce is a number used once per message under one key; repeating it breaks the security of GCM badly (Week 4). Associated data example: a chat message header with the sender and a counter must be readable by the server, but if someone changes the counter the message must be rejected, so it goes in A, not in P. Rule 1 and Rule 2 are exactly what the lab shows. Logic: the promises are what we want; the needs are what the program must do; the two rules are the part a programmer can break. Next question: which algorithms do this? -->
+
+---
+
+## One interface, several engines
+
+![All AEAD algorithms share the seal and open interface. AES-GCM is fast with AES hardware and is today's lab server. ChaCha20-Poly1305 is fast without AES hardware and is used on phones and in TLS 1.3. AES-CCM is used on small devices such as Wi-Fi and Bluetooth Low Energy. Encrypt-then-MAC builds the same interface by hand from AES-CBC and HMAC.](img/w6-aead-family.svg)
+
+- **AES-GCM** (NIST SP 800-38D): fast with AES hardware; **today's lab server**
+- **ChaCha20-Poly1305** (RFC 8439): fast without AES hardware (phones), common in TLS 1.3
+- **AES-CCM** (RFC 3610): small devices, for example Wi-Fi (CCMP) and Bluetooth LE
+- **Encrypt-then-MAC:** the same interface built by hand (AES-CBC + HMAC: MAC over the IV and the ciphertext, two keys, verify first)
+- Different insides, **same promises and same rules**. TLS 1.3 allows only AEAD cipher suites
+
+```
+aead = AESGCM(key)                       # or ChaCha20Poly1305(key), AESCCM(key)
+c = aead.encrypt(nonce, p, ad)           # seal: ciphertext and tag together
+p = aead.decrypt(nonce, c, ad)           # open: p, or an exception (FAIL)
+```
+
+<!-- The code is the Python cryptography library, the same one the lab server uses (_aesgcm.decrypt). AES-GCM-SIV (RFC 8452) also exists: it survives an accidental nonce repeat much better. Encrypt-then-MAC is the classic safe way to build an AEAD by hand: MAC over IV and ciphertext, separate keys, verify before decrypting; keep the detail for the optional Q2 of the worksheet. TLS 1.3 (RFC 8446 section 1.2 and appendix B.4) lists only AEAD suites: AES-GCM, ChaCha20-Poly1305 and AES-CCM. Logic: the engine can change, the interface and the rules do not. Next question: what happens when the check is missing, or when it talks? That is the padding oracle. -->
 
 ---
 
@@ -114,12 +233,13 @@ padding-oracle
 
 ---
 
-## The fix: GCM gives the same answer
+## The fix: an AEAD gives the same answer
 
 ![The attacker changes a letter near the start or near the end of a GCM ciphertext. The GCM server first checks the tag, which no longer matches, so it answers 403 decryption failed wherever the letter was changed. Only the untouched ciphertext gets 200 ok.](img/w6-gcm-same-answer.svg)
 
 - Change a letter at the start or at the end: **the same `403`**
 - Nothing to ask, **nothing to learn**
+- The AEAD in today's lab is **AES-GCM**: the `:8099` server
 
 ```
 t' == tag(k, nonce, c') ?                # checked FIRST, before any decrypting
@@ -127,42 +247,24 @@ no   ⇒   403 decryption failed           # the same for every change, at any p
 yes  ⇒   p = dec(k, nonce, c)   ⇒   200 ok
 ```
 
-<!-- Worksheet step 7: ask.py fixed original (200), start (403), end (403); step 5 already showed the helper getting no signal from GCM. Logic: the answer no longer depends on where the letter was changed, so the attacker gets no bit from it. Next question: what are the general rules? -->
+<!-- Worksheet step 7: ask.py fixed original (200), start (403), end (403); step 5 already showed the helper getting no signal from GCM. Logic: the answer no longer depends on where the letter was changed, so the attacker gets no bit from it. Next question: is an AEAD all there is? -->
 
 ---
 
-## Two rules
+## An AEAD is not magic
 
-- **AEAD** = encryption **and** a check that nothing was changed, in one step (RFC 5116 §2)
-- **Rule 1:** check the **tag first**, before decrypting or using anything
-- **Rule 2:** give the **same answer** for every failure
-- Data that must stay readable but tamper-proof is **associated data** (authenticated, not encrypted)
-
-![The server receives the ciphertext and the tag. Rule 1: check the tag first, before decrypting anything. If it does not match, answer with one FAIL, always the same. If it matches, decrypt and use the data.](img/w6-two-rules.svg)
-
-```
-(c, t) = seal(k, nonce, p, ad)                    # ad = associated data
-open(k, nonce, c, t, ad) = p   or   FAIL          # one FAIL symbol, nothing else
-```
-
-<!-- RFC 5116 §2: an AEAD gives confidentiality and authentication for the plaintext, authenticates the associated data without encrypting it, and decryption returns either the plaintext or one FAIL symbol. Encrypt-then-MAC is the classic safe way to build the same thing from a cipher and a MAC (MAC over IV and ciphertext, separate keys, verify first); keep that for the optional Q2. Logic: the two rules are exactly what the lab showed: the tag check comes first, and every failure looks the same. Next question: is that all there is? -->
-
----
-
-## GCM is not magic
-
-- Ignore the tag error and carry on, and GCM protects nothing (Week 4, step 11)
+- Ignore the tag error and carry on, and the AEAD protects nothing (Week 4, step 11)
 - Reuse a **nonce** with the same key, and data leaks and tags can be forged (Week 4)
 - Other different answers still leak: "user not found" vs "wrong password" (CWE-204)
 
-![Three ways GCM can still fail: ignoring the tag error, repeating a nonce with the same key, and other different answers such as user not found versus wrong password.](img/w6-not-magic.svg)
+![Three ways an AEAD can still fail: ignoring the tag error, repeating a nonce with the same key, and other different answers such as user not found versus wrong password.](img/w6-not-magic.svg)
 
 ```
 answer(user, pw) = "no such user"  |  "wrong password"     # two answers ⇒ a leak (CWE-204)
 answer(user, pw) = "login failed"                           # one answer for both
 ```
 
-<!-- Keep it short. The lab repeats one identical shared message with a fixed key and nonce. Different personal flags under that same pair would break GCM's nonce-uniqueness rule across runs. The login message example is the classic CWE-204 case and is Conventional Q3's last bullet. Logic: GCM fixes this one leak; the rules (tag first, one answer) apply to every check in your own code. -->
+<!-- Keep it short. The lab repeats one identical shared message with a fixed key and nonce. Different personal flags under that same pair would break GCM's nonce-uniqueness rule across runs. The login message example is the classic CWE-204 case and is Conventional Q3's last bullet. Logic: an AEAD fixes this one leak; the rules (tag first, one answer) apply to every check in your own code. -->
 
 ---
 
@@ -175,7 +277,7 @@ answer(user, pw) = "login failed"                           # one answer for bot
 | vulnerable | `:8098` | AES-256-CBC | **Yes** (200 or 403) |
 | fixed | `:8099` | AES-256-GCM | **No** (403 always) |
 
-- **Everyone (common 60):** A1 ask the CBC server with a changed letter · A2 run the script, read the secret · A3 see GCM give nothing
+- **Everyone (common 60):** A1 ask the CBC server with a changed letter · A2 run the script, read the secret · A3 see the AEAD server (GCM) give nothing
 - **Your form (40):** student ID ends **odd** → Conventional · **even** → AIR-Sec
 - **Answer sheet:** Classroom → Week 06 → open the file for your form, type in the grey boxes, then File → Download → PDF
 - Hand in `Wk06_<StudentID>.pdf` at `learn.zcr.ai/submit`
@@ -187,7 +289,7 @@ answer(user, pw) = "login failed"                           # one answer for bot
 ## Takeaway
 
 - A server can **leak without showing the secret**: different answers are a yes/no question
-- **GCM** checks the tag first and answers the **same** every time
+- An **AEAD** (here AES-GCM) checks the tag first and answers the **same** every time
 - It only helps if the program **checks the tag** and never reuses a nonce
 - Next week: **review** of Weeks 1 to 6
 
