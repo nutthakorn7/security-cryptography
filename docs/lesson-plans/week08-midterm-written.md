@@ -16,6 +16,6 @@ Covers Weeks 1–6. Closed book. Nine written analysis items (10 marks each) in 
 
 ## Preparation, assessment and reflection
 
-Prepare instruments, code/traces and access before the slot; resolve infrastructure problems before starting task time. A timing plan is not a completed human pilot. Record actual completion times, errors and adjustments after the session. Use existing component weights, with no double counting of project, worksheet, quiz or exam marks.
+Print the papers and the instructor-only key before the sitting; the paper is printed and sat offline. A timing plan is not a completed human pilot: record actual completion times, errors and adjustments after the sitting. Use existing component weights, with no double counting of project, worksheet, quiz or exam marks.
 
 See [agenda](../../AGENDA.md), [syllabus](../../syllabus.md) and [submission rules](../../SUBMISSION.md).
