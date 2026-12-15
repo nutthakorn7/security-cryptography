@@ -88,18 +88,23 @@ original challenge fits in the slot.
 
 ### Weeks 8 and 18 — written exams
 
-0–5 administration; 5–95 **90 minutes writing**; 95–100 collection. Midterm has 10 bounded
-short/applied/design items, final has **20 taught-topic MCQs ×5 points** per form. Each paper is
-raw 100; scale to midterm 8 or final 10 course points. No additional weekly quiz or lab.
+**Week 8 (midterm):** a closed-book paper in a 90-minute sitting: 0–5 seat, identity and rules;
+5–85 **80 minutes writing**; 85–90 collection. Nine written analysis items, raw 90, scaled to
+**20 course points** (raw ÷ 90 × 20). The paper is printed and sat offline.
 
-### Weeks 9 and 19 — practical exams
+**Week 18 (final):** 0–5 administration; 5–95 **90 minutes writing**; 95–100 collection. The
+final has **20 taught-topic MCQs ×5 points** per form, raw 100, scaled to **25 course points**.
 
-0–10 rules, identity and target checks; 10–90 **80 minutes tasks**; 90–100 upload/collection.
-The midterm is individual, with four bounded checkpoints (15/20/20/25 task minutes). The final
-uses teams of **3 normally, 2 where uneven**, with three stations (25/25/30 task minutes).
-Raw 100 scales to midterm 12 or final 15 course points. Targets, variants, hints and answer keys
-remain instructor-held. Provide a tested equivalent artifact if infrastructure fails; do not
-silently reduce a student's task time or introduce an unannounced new grade component.
+No additional weekly quiz or lab for either exam.
+
+### Weeks 9 and 19 — no practical exams
+
+The Week 9 individual practical was cancelled on 13 December 2026: there is no Week 9 session and
+the midterm is the Week 8 written exam only. The former Week 19 final team practical was
+cancelled on 18 November 2026 and its 15 course points moved to the Week 18 written final.
+Week 19 is a make-up sitting for the Week 8 written midterm only: a new parallel written paper
+and key held by the instructor, with eligibility, date, time and room announced by the instructor.
+It adds no marks. Exam papers, variants and answer keys remain instructor-held.
 
 ### Week 16 — CryptoVault studio
 
