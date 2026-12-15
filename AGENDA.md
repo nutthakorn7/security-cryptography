@@ -120,7 +120,7 @@ Every team demonstrates its existing sharing flow to its peer-review partner. Th
 schedules short checks with teams during the work block against the five required controls;
 there is no full presentation to the whole class. Existing practice practical challenges
 check understanding before the final assessment and add no marks. Team videos
-are **≤5 minutes**, submitted before Week 19; final report/build/video are graded using the
+are **≤5 minutes**, submitted before Week 18; final report/build/video are graded using the
 project's existing 15%. Remaining clarification happens in Week 20. It never reduces the
 Week 19 make-up sitting.
 
