@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="760" height="198" role="img" aria-label="Week 19 is a second chance at the midterm only: the Week 8 written exam and the Week 9 practical. It is not a second final and adds no new marks.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="760" height="198" role="img" aria-label="Week 19 is a second chance at the midterm only: the Week 8 written exam, 20 course points. It is not a second final and adds no new marks.">
   <title>What Week 19 is</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -32,15 +32,10 @@
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
   <text class="t" x="500" y="28">A second sitting of the midterm</text>
-  <rect class="b" x="40" y="60" width="420" height="110" rx="12"/>
-  <text class="tb" x="250" y="95">Week 8</text>
-  <text class="t" x="250" y="125">written exam</text>
-  <text class="ts" x="250" y="150">8 course points</text>
-  <rect class="bo" x="540" y="60" width="420" height="110" rx="12"/>
-  <text class="to" x="750" y="95">Week 9</text>
-  <text class="t" x="750" y="125">practical</text>
-  <text class="ts" x="750" y="150">12 course points</text>
-  <text class="t" x="500" y="125">+</text>
+  <rect class="b" x="290" y="60" width="420" height="110" rx="12"/>
+  <text class="tb" x="500" y="95">Week 8</text>
+  <text class="t" x="500" y="125">written exam</text>
+  <text class="ts" x="500" y="150">20 course points · no practical part</text>
   <text class="ts" x="500" y="215">Weeks 1 to 6 only · no new marks</text>
-  <text class="tm" x="500" y="245">marks = W8 8 + W9 12 = 20</text>
+  <text class="tm" x="500" y="245">marks = W8 written = 20</text>
 </svg>

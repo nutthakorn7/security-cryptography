@@ -43,7 +43,7 @@ approach as `software-security` — no full VM required.
 | 5  | Key Exchanges | 🕵️ "The Silent Third Wheel" |
 | 6  | Authenticated Encryption (AEAD) | 🔮 "Read the Secret Without the Key" |
 | **7**  | **🔁 Reflection & Review (pre-midterm)** | 🏆 "Jeopardy" recap |
-| **8–9** | **📝 Midterm** (Wk8 written · Wk9 CTF practical) | — |
+| **8–9** | **📝 Midterm** (Wk8 written exam only; the Wk9 practical was cancelled) | — |
 | 10 | Asymmetric & Hybrid Encryption | 🔬 "Nonce Detective" |
 | 11 | Signatures & Zero-Knowledge Proofs | 💰 "Double-Spend the Bank" |
 | 12 | Secure Transport (TLS) | 🎭 "The Impostor's Certificate" |

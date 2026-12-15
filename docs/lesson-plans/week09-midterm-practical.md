@@ -1,4 +1,7 @@
-# Lesson Plan — Week 9: Midterm individual practical
+# Lesson Plan — Week 9: Midterm individual practical (CANCELLED)
+
+> **Cancelled (owner decision, 13 December 2026).** There is no Week 9 session. The midterm is the
+> Week 8 written exam only (20 course points). The plan below is kept as a record and is not used.
 
 **02005104 · Cryptography and Network Security · Year 4 · Semester 2 AY2026 · Lecture**
 

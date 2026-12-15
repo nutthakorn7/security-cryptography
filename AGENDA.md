@@ -32,8 +32,8 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 5 | Unauthenticated DH MITM versus authenticated exchange | Interception and abort traces | 100 |
 | 6 | Ask the CBC server about changed messages (200 vs 403); supplied script reads the secret; GCM gives the same answer | Oracle answers, recovered secret and GCM control | 100 |
 | 7 | Review quiz; selected Jeopardy clues; two bounded mock checkpoints; CryptoVault teams, design plan and KDF/AEAD milestone | Review answers, repair notes and milestone demonstration | 100 |
-| 8 | Written midterm: 90 writing + 10 administration | Individual script | 100 |
-| 9 | Individual practical: 80 tasks + 20 administration | Method, result and control evidence | 100 |
+| 8 | Written midterm (20 course points): 80 writing in a 90-minute sitting, closed book | Individual script | 90 |
+| 9 | No session: the individual practical was cancelled; the midterm is the Week 8 written exam only | — | — |
 | 10 | Hybrid-encryption diagram, nonce counterexample and corrected design | Diagram, calculation/proof and limitations | 100 |
 | 11 | Fresh signature 10; twin 15; vulnerable submission 15; fixed controls 15; explanation 15; sharing-flow draft feedback | (r,s)/(r,n−s), transaction IDs and control | 100 |
 | 12 | Disabled TLS validation; all students write/test client context | Code, trusted-peer success and MITM rejection | 100 |
@@ -43,7 +43,7 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 16 | CryptoVault studio; every team demonstrates its sharing flow at peer review; scheduled clarification | WIP evidence, feedback and action list | 100 |
 | 17 | Review quiz; selected clues; bounded final rehearsal | Review and repair notes | 100 |
 | 18 | Written final (25 course points): 90 writing + 10 administration | Individual script | 100 |
-| 19 | Make-up exam for midterm W8 + W9; no new marks, no project Q&A | Individual script / evidence PDF | 100 |
+| 19 | Make-up exam for the midterm written exam; no new marks, no project Q&A | Individual script | 100 |
 | 20 | Returned work, feedback, project clarification and closure | Reflection/action list; no new grade category | 100 |
 
 LAB weeks 2/3/4/6/15 and HYBRID Week 11 may produce real flags. Weeks 5/12/13/14 produce
@@ -67,7 +67,7 @@ the assessed work. See [syllabus](syllabus.md) for the full 100% and ability mat
 |---|---|
 | 0–20 | Cumulative review quiz (6 questions, 8 points) |
 | 20–30 | Selected Jeopardy clues targeting misconceptions |
-| 30–40 | Dry run of the Week 9 procedure with practice codes (laptops, Docker, ports) |
+| 30–40 | Hand out the one-page Weeks 1–6 study sheet; practise one exam-style question on a new system and show how the marks are earned |
 | 40–70 | Two selected mock checkpoints, with working targets already prepared |
 | 70–95 | Explain errors and verify a correction; teams form, hand in the design plan and demonstrate the CryptoVault KDF/AEAD milestone |
 | 95–100 | Save repair plan and read exam logistics |

@@ -132,4 +132,4 @@ answer = (primitive, missing_check, attack, fix)
 - Name the missing check in one sentence
 - Say the fix and how you would test it
 
-<!-- Land the spine. Cold-call: "name the missing check in Week 12" (the certificate was not checked). Then: "what does Week 19 cover?" (only the midterm, W8 and W9). Logic: the exam asks the same three things in every question, so the takeaway is the three things. -->
+<!-- Land the spine. Cold-call: "name the missing check in Week 12" (the certificate was not checked). Then: "what does Week 19 cover?" (only the midterm written exam from Week 8). Logic: the exam asks the same three things in every question, so the takeaway is the three things. -->

@@ -68,6 +68,6 @@ This is the Cryptography and Network Security course's reading list, with its ow
 - OWASP Cheat Sheet Series (index) — https://cheatsheetseries.owasp.org/
 
 > Review weeks (7, 17) and capstone (16): revisit the starred ⭐ items for the units covered.
-> Exam blocks — W8 (written) + W9 (practical CTF), midterm, covers W1-6; W18 (written) + W19
-> (practical CTF), final, cumulative with emphasis on W10-16.
+> Exam blocks — W8 (written), midterm, covers W1-6; W18 (written), final, cumulative with emphasis
+> on W10-16. W19 is only the make-up sitting for the midterm written exam.
 > Links are official/free; if one moves, search the resource title — do not guess a replacement URL.
