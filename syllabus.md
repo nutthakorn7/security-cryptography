@@ -87,7 +87,7 @@ Written/practical subtotals and ability categories are two views of the same mar
 added twice. Item-level exam allocations are held with the instructor blueprint.
 
 Each worksheet is due by 23:59 Thai time (ICT) on the Sunday before the next week's class (KOSEN
-rule), and the project by 23:59 ICT on the Sunday before Week 19. Late work
+rule), and the project by 23:59 ICT on the Sunday before Week 18. Late work
 loses 10% of the item's score for each day late (a part day counts as a day), down to 0, unless an
 extension is approved. In-class quizzes have no late window; the existing lowest
 1–2 quiz drop policy applies. Documented emergencies are handled individually.
@@ -117,8 +117,7 @@ extension is approved. In-class quizzes have no late window; the existing lowest
 | 19 | Make-up exam for the midterm; no project Q&A |
 | 20 | Feedback, returned work, project clarification and closure |
 
-Teams submit a **video no longer than five minutes before Week 19** (Sunday 7 March 2027, 23:59 ICT; a project date
-that does not depend on the Week 19 make-up sitting), alongside the final build
+Teams submit a **video no longer than five minutes before Week 18** (Sunday 28 February 2027, 23:59 ICT), alongside the final build
 and report. Project clarification is scheduled in Weeks 16/20 and stays within the existing
 project rubric. Cryptocurrency/UTXO/BFT legacy bank items are not scored in this syllabus.
 

@@ -10,6 +10,6 @@
 | 75–95 | Reflect on protocol assumptions, safe implementation and learning progress |
 | 95–100 | Record questions and close the course |
 
-Project videos/reports are submitted before W19. This session provides clarification and feedback;
+Project videos/reports are submitted before W18. This session provides clarification and feedback;
 it does not add a second project assessment or alter the course's 100-point weight allocation.
 The number of teams is set from actual enrolment, not assumed by this guide.

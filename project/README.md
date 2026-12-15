@@ -66,7 +66,7 @@ the constraint is on the cryptographic composition, not the framework.
 4. **Crypto-agility note** *(stretch)* — the PQC note described in item 6 above.
 5. **Demo** — a walkthrough of create entry → share → verify/decrypt, narrating the primitive
    at each step. Use the **Week 16** studio for work-in-progress feedback and clarification.
-   Submit the final **video no longer than 5 minutes before Week 19**, with the build and report
+   Submit the final **video no longer than 5 minutes before Week 18**, with the build and report
    (put the video link, unlisted YouTube or Google Drive viewable by anyone with the link, in the report PDF);
    it is graded asynchronously using the existing project rubric. Any remaining clarification
    uses **Week 20**. The **Week 19 100 minute session is reserved for the midterm make-up exam** and
@@ -81,7 +81,7 @@ the constraint is on the cryptographic composition, not the framework.
 | Sharing flow — key exchange/wrapping + signatures — draft | Week 11 |
 | TLS/transport wired in + self-audit drafted | Week 14 |
 | Capstone studio — WIP demo & peer review | Week 16 |
-| Final build, report/self-audit and ≤5 minute demo video; optional crypto-agility note | Before Week 19 |
+| Final build, report/self-audit and ≤5 minute demo video; optional crypto-agility note | Before Week 18 |
 | Remaining project clarification and feedback | Week 20 |
 
 The design doc is due early (Wk7, with the first KDF/AEAD demonstration; it moved from Wk4 on 2026-11-22) because every later milestone depends on the KDF/AEAD choices
@@ -110,9 +110,9 @@ graded against the specific failure mode its weekly lab exists to teach.
 total cannot exceed 100 — it lets a team recover points lost elsewhere, but a team that nails the
 100-point rubric does not need it for full marks.
 
-**Deadline and late work:** the final build, report and video are due **Sunday 7 March 2027,
-23:59 ICT**, before the Week 19 class (a project date: it does not depend on the make-up sitting). Late work loses 10% of the project score for each day late
-(a part day counts as a day), down to 0; late uploads close Wednesday 17 March 2027, 23:59 ICT.
+**Deadline and late work:** the final build, report and video are due **Sunday 28 February 2027,
+23:59 ICT**, before the Week 18 class. Late work loses 10% of the project score for each day late
+(a part day counts as a day), down to 0; late uploads close Wednesday 10 March 2027, 23:59 ICT.
 
 ## Peer-contribution evaluation (individual fairness)
 

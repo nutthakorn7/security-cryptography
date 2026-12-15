@@ -97,7 +97,7 @@ extension questions remain available for after-class work. Instructor plans name
 
 
 Contact slots are 100 minutes (Week 9 has no session). The final written exam uses 90 task +10 admin
-minutes; the midterm written exam is a 90-minute sitting with 80 task +10 admin minutes. Week 20 uses return 15 + mechanisms/control review 30 + project clarification 30 + reflection 20 + closure 5 minutes. Week 19 contains no project Q&A. Team videos are≤5 minutes and submitted before Week 19;
+minutes; the midterm written exam is a 90-minute sitting with 80 task +10 admin minutes. Week 20 uses return 15 + mechanisms/control review 30 + project clarification 30 + reflection 20 + closure 5 minutes. Week 19 contains no project Q&A. Team videos are≤5 minutes and submitted before Week 18;
 project clarification uses Weeks 16/20 and the existing rubric. Cryptocurrency/UTXO/BFT legacy
 items are retained as a private bank, excluded from the current scored exam. HNDL is optional.
 

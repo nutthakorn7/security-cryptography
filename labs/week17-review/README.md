@@ -12,7 +12,7 @@ this repo mirrors `software-security`'s review-week structure.
 2. **In class (100 min)** — cumulative review quiz (`../../quizzes/weekly/week17-review-quiz.md`)
    → **Security Jeopardy: Champions Edition** → **mock final CTF/practical** → debrief.
 3. **Prepare** — the **final is the Week 18 written exam** (25 points; cumulative, emphasis Wk10–16).
-   Week 19 is only a make-up sitting for the midterm written exam (Week 8), not a new assessment. Submit the project video (at most 5 minutes), report and code before W19. Project clarification is in W16/W20.
+   Week 19 is only a make-up sitting for the midterm written exam (Week 8), not a new assessment. Submit the project video (at most 5 minutes), report and code before W18. Project clarification is in W16/W20.
 
 **100-minute plan:** cumulative quiz 30 + four selected Jeopardy clues 10 + two bounded mock
 stations 40 (about 18 minutes each plus transition) + explanation/correction 15 + capture/revision actions 5. The complete bank below
