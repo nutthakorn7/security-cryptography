@@ -575,15 +575,14 @@ docker compose down
 
 ## EXAMS
 
-Every exam session fits **100 minutes**. Written exams and the midterm practical are individual;
-the W19 make-up sitting is individual too.
+Every exam is individual and fits its sitting. The midterm is a written exam only: the Week 9
+practical was cancelled (13 December 2026). The W19 make-up sitting is individual too.
 
 | Exam | Covers | Time, weight and hand-in |
 |---|---|---|
-| W8 Midterm written | W1–6 | 90-minute paper + 10-minute administration; 8 course points; paper or instructor-assigned quiz |
-| W9 Midterm practical | W1–6 | 80-minute practical + 20-minute brief/submission; 12 course points; evidence PDF (evidence, payload and mitigation) through the submission platform |
+| W8 Midterm written | W1–6 | Monday 28 December 2026, 14:00–15:30, rooms C4/1 and C4/2; 80 minutes of writing, closed book; 20 course points; answers written on the printed paper |
 | W18 Final written | Cumulative, emphasis W10–16 | 90-minute paper + 10-minute administration; 25 course points; paper or instructor-assigned quiz |
-| W19 Make-up exam | Midterm W8 + W9 only | Make-up sitting for the midterm written (8 course points) and practical (12 course points); eligibility and format announced by the instructor; adds no new marks |
+| W19 Make-up exam | Midterm written (W8) only | Make-up sitting for the midterm written exam (20 course points); eligibility and format announced by the instructor; adds no new marks |
 
 Midterm totals 20 and final totals 25 course points (all in the W18 written exam). Project Q&A is in W16/W20; it does not share
 the W19 make-up sitting.
@@ -607,7 +606,7 @@ the W19 make-up sitting.
 ---
 
 ## Rules for every submission
-- **Name + Student ID** on every file; teamwork only where stated (worksheets/quizzes/written exams/midterm practical and the W19 make-up are individual; CryptoVault is team-graded with peer-contribution scaling — see `project/README.md`).
+- **Name + Student ID** on every file; teamwork only where stated (worksheets/quizzes/written exams and the W19 make-up are individual; CryptoVault is team-graded with peer-contribution scaling — see `project/README.md`).
 - **AI-tool disclosure:** state how you used any AI tool (search, code, translate) — a section is built into the worksheet/report.
 - **Late:** −10% of the item's score for each day late (a part day counts as a day), down to 0 (see `syllabus.md`); submit what you have.
 

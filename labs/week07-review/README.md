@@ -11,9 +11,10 @@ except a one-page cheat sheet; the teams' CryptoVault KDF + AEAD-at-rest demo is
    redo any lab at home.
 2. **In class (100 min)** — short quiz → a few **Crypto Jeopardy** clues → **two mock checkpoints** with the
    supplied scripts → explain one mistake and how to fix it.
-3. **Prepare** — Week 8 is a written exam and Week 9 is a hands-on practical. Both cover Weeks 1–6 only.
+3. **Prepare** — the midterm is one **written exam** in Week 8 (Monday 28 December, 14:00–15:30, closed book).
+   It covers Weeks 1–6 only. There is no Week 9 practical.
 
-**100-minute plan:** quiz 20 + selected Jeopardy clues 10 + a 10-minute dry run of the Week 9 practical procedure +
+**100-minute plan:** quiz 20 + selected Jeopardy clues 10 + study sheet and one exam-style practice question 10 +
 two mock checkpoints 30 + explain a fix, CryptoVault team, design doc and demo 25 + save the cheat
 sheet and read the exam rules 5. The full board below is extra
 practice: do not try every clue in class.

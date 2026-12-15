@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="760" height="182" role="img" aria-label="Weeks 1 to 6, the midterm again, new papers, no new marks.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="760" height="182" role="img" aria-label="Weeks 1 to 6, the midterm written exam again, a new paper, no new marks.">
   <title>Week 19 in one line</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -34,6 +34,6 @@
   <text class="t" x="500" y="28">Remember</text>
   <rect class="b" x="120" y="60" width="760" height="90" rx="12"/>
   <text class="tb" x="500" y="98">W19 = midterm make-up</text>
-  <text class="ts" x="500" y="128">Weeks 1 to 6 · new papers · no new marks</text>
-  <text class="tm" x="500" y="195">marks = W8 8 + W9 12 = 20 at most</text>
+  <text class="ts" x="500" y="128">Weeks 1 to 6 · a new written paper · no new marks</text>
+  <text class="tm" x="500" y="195">marks = W8 written = 20 at most</text>
 </svg>

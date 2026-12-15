@@ -40,10 +40,9 @@ Week 12 includes a student-written `build_client_context()` and tests in both wo
 | Component | Weight | Mode and timing |
 |---|---:|---|
 | 12 worksheets: Weeks 1–6 and 10–15 | 30% | Individual; each worksheet contributes 2.5 course points |
-| Midterm written, Week 8 | 8% | Individual; 90 minutes writing + 10 minutes administration |
-| Midterm practical, Week 9 | 12% | Individual; 80 minutes tasks + 20 minutes administration |
+| Midterm written, Week 8 | 20% | Individual, closed book; 80 minutes writing in a 90-minute sitting (Monday 28 December 2026, 14:00–15:30) |
 | Final written, Week 18 | 25% | Individual; 90 minutes writing + 10 minutes administration |
-| Make-up exam, Week 19 | 0% (no new marks) | Midterm W8 + W9 only; eligibility and format announced by the instructor |
+| Make-up exam, Week 19 | 0% (no new marks) | Midterm written exam (Week 8) only; eligibility and format announced by the instructor |
 | CryptoVault project | 15% | Teams of 3 normally, 2 where needed; see project brief |
 | Quizzes and participation | 10% | Retrieval quizzes and class participation |
 | **Total** | **100%** | |
@@ -105,7 +104,7 @@ extension is approved. In-class quizzes have no late window; the existing lowest
 | 6 | AEAD and the CBC padding oracle |
 | 7 | Review and bounded mock practical |
 | 8 | Midterm written |
-| 9 | Midterm individual practical |
+| 9 | No session: the Week 9 practical was cancelled; the midterm is the Week 8 written exam only |
 | 10 | Asymmetric and hybrid encryption |
 | 11 | Signatures/ZKP; ECDSA signature malleability |
 | 12 | TLS/Noise; implement and test the client context |

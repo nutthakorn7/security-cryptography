@@ -46,8 +46,8 @@ key-dependent captures made before a container restart cannot be reused.
 | 5 | Key exchange: MITM unauthenticated DH versus a pre-shared-key HMAC-authenticated exchange; subgroup analysis | Hybrid; 100 minutes |
 | 6 | AEAD: recover CBC-without-MAC plaintext via padding oracle; compare the uniform GCM rejection control | Lab; 100 minutes |
 | 7 | Review W1–6 and cumulative quiz; project KDF/AEAD checkpoint | Review; 100 minutes |
-| 8 | Midterm written, W1–6 | 90-minute paper + 10-minute administration; 8 course points |
-| 9 | Individual midterm practical, W1–6 | 80-minute practical + 20-minute brief/submission; 12 course points |
+| 8 | Midterm written, W1–6 | 80 minutes of writing in a 90-minute sitting, closed book; 20 course points |
+| 9 | No session: the midterm practical was cancelled (13 December 2026) | — |
 | 10 | Hybrid encryption: reproduce GCM nonce-reuse leakage in a supplied code case, correct and explain the design | Conceptual; 100 minutes |
 | 11 | ECDSA signature malleability: fresh signature 10, twin 15, vulnerable POST 15, fixed positive/negative tests 15, reasoning 15 minutes; ZKP theory prepared/extended outside core; feedback on the project sharing-flow draft | Hybrid; 70-minute practical within 100 |
 | 12 | TLS: intercept the unverified client; every student implements and tests `build_client_context()` with trusted CA and hostname validation | Hybrid; 100 minutes; W12 code link required for both formats |
@@ -70,8 +70,8 @@ there is no dedicated teaching coverage in this schedule.
 | Assessment | Course points |
 |---|---:|
 | Twelve worksheets, 2.5 each | 30 |
-| Midterm written / practical | 8 / 12 |
-| Final written / practical | 10 / 15 |
+| Midterm written | 20 |
+| Final written | 25 |
 | CryptoVault project | 15 |
 | Quiz / participation | 10 |
 | Total | 100 |
@@ -83,7 +83,7 @@ and the approved ability totals consistent.
 
 Use teams of 3, with teams of 2 where needed to fit the class; the actual enrolment is not
 assumed. CryptoVault milestones: W7 design/team + KDF+AEAD, W11 sharing, W14 transport/self-audit,
-W16 studio, video/report/code before W19, clarification in W16/W20. The midterm practical, the written
+W16 studio, video/report/code before W19, clarification in W16/W20. The written
 exams and the W19 make-up are individual. See the project rubric for contribution
 scaling. The existing optional crypto-agility +5 bonus is capped at raw 100; HNDL adds no new
 mandatory work or additional course-weight category.

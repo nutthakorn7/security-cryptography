@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="New variants and keys held by the instructor, not the papers or per-student variants of the original sittings. The instructor announces eligibility, date, format and the split of the 100 minutes in Classroom.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="A new parallel paper and key held by the instructor, not the paper of the original sitting. The instructor announces eligibility, date, time and room in Classroom.">
   <title>What the make-up uses</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -31,15 +31,15 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Different papers, announced in Classroom</text>
+  <text class="t" x="500" y="28">A different paper, announced in Classroom</text>
   <rect class="bg" x="40" y="60" width="450" height="100" rx="12"/>
-  <text class="t" x="265" y="95">Original sittings</text>
-  <text class="ts" x="265" y="125">paper and per-student variants</text>
+  <text class="t" x="265" y="95">Original sitting</text>
+  <text class="ts" x="265" y="125">Week 8 written paper</text>
   <text class="ts" x="265" y="146">not reused</text>
   <rect class="bgr" x="510" y="60" width="450" height="100" rx="12"/>
   <text class="tg" x="735" y="95">Make-up</text>
-  <text class="ts" x="735" y="125">new variants and keys</text>
+  <text class="ts" x="735" y="125">new parallel paper and key</text>
   <text class="ts" x="735" y="146">held by the instructor</text>
-  <text class="ts" x="500" y="205">Announced in Classroom: who may sit · date · time · room · split of the 100 minutes</text>
-  <text class="tm" x="500" y="245">Individual work</text>
+  <text class="ts" x="500" y="205">Announced in Classroom: who may sit · date · time · room</text>
+  <text class="tm" x="500" y="245">Individual work · closed book</text>
 </svg>

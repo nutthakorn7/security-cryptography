@@ -1,12 +1,12 @@
-# Lesson Plan — Week 19: Make-up exam (midterm W8 + W9)
+# Lesson Plan — Week 19: Make-up exam (midterm written)
 
 **02005104 · Cryptography and Network Security · Year 4 · Semester 2 AY2026 · Lecture**
 
 **Contact time:100 minutes.**
 
-The former Week 19 final team practical was cancelled (owner decision, 2026-11-18); its 15 course points moved to the W18 final written exam, which is now 25 points. This slot is a make-up sitting for the midterm: the W8 written exam (8 course points) and the W9 practical (12 course points), covering Weeks 1 to 6 only. It adds no new marks, no project demos and no Q&A. Project build/report and ≤5 minute video are graded separately within project 15%; clarification occurs in Weeks 16/20.
+The former Week 19 final team practical was cancelled (owner decision, 2026-11-18); its 15 course points moved to the W18 final written exam, which is now 25 points. This slot is a make-up sitting for the midterm, which is the W8 written exam only (20 course points; the W9 practical was cancelled on 13 December 2026), covering Weeks 1 to 6. It adds no new marks, no project demos and no Q&A. Project build/report and ≤5 minute video are graded separately within project 15%; clarification occurs in Weeks 16/20.
 
-Eligibility, the exact date and the split of the 100 minutes between the written and practical parts are set by the instructor and announced in Classroom. The make-up uses new instructor-held variants and keys, not the papers or per-student variants of the original sittings.
+Eligibility, the exact date, time and room are set by the instructor and announced in Classroom. The make-up uses a new parallel written paper and key held by the instructor, not the paper of the original sitting.
 
 ## Preparation, assessment and reflection
 

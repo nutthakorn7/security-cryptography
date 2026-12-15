@@ -40,7 +40,7 @@ institutionally confirmed mapping.
 | Assessment | Weight | Mode | Outcomes |
 |---|---:|---|---|
 | 12 worksheets, Weeks 1–6/10–15 | 30% | Individual; 2.5 course points each | CLO1–6 |
-| Midterm W8 written / W9 practical | 8% / 12% | Individual | CLO1–4,6 |
+| Midterm W8 written | 20% | Individual, closed book | CLO1–4,6 |
 | Final W18 written | 25% | Individual | CLO1–6 |
 | CryptoVault | 15% | Teams 3 normally,2 where needed | CLO1,3–6 |
 | Quizzes / participation | 10% | Individual and class participation | CLO1,2,4–6 |
@@ -81,8 +81,8 @@ extension questions remain available for after-class work. Instructor plans name
 | 5 | Authenticated key exchange | Unauthenticated DH interception and authenticated abort |
 | 6 | AEAD / padding oracle | Oracle-dependent plaintext recovery and GCM rejection |
 | 7 | Pre-midterm review | Quiz, selected mock and repair notes |
-| 8 | Midterm written | 90 minute written script |
-| 9 | Midterm individual practical | 80 minute individual checkpoints |
+| 8 | Midterm written | 80 minutes of writing in a 90-minute sitting (20 course points) |
+| 9 | No session (practical cancelled) | The midterm is the Week 8 written exam only |
 | 10 | Asymmetric / hybrid encryption | A KEM/DEM design, nonce analysis and counterexample |
 | 11 | Signatures / ZKP / malleability | A signature twin, repeated authorization and canonicalization control |
 | 12 | TLS / Noise / client-context coding | A student-built TLS context with a successful trusted connection and MITM rejection |
@@ -92,7 +92,7 @@ extension questions remain available for after-class work. Instructor plans name
 | 16 | CryptoVault studio | Build/self-audit feedback and action list |
 | 17 | Pre-final review | Quiz, selected mock and repair notes |
 | 18 | Final written | 20 MCQs in 90 writing minutes (25 course points) |
-| 19 | Make-up exam (midterm W8 + W9) | Covers W8 written and W9 practical only; no new marks |
+| 19 | Make-up exam (midterm written) | Covers the W8 written exam only; no new marks |
 | 20 | Feedback / clarification / closure | Returned-work feedback and reflection |
 
 

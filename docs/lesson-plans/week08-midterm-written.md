@@ -2,17 +2,17 @@
 
 **02005104 · Cryptography and Network Security · Year 4 · Semester 2 AY2026 · Lecture**
 
-**Contact time:100 minutes.**
+**Sitting: Monday 28 December 2026, 14:00–15:30 (90 minutes), rooms C4/1 and C4/2.**
 
-Covers Weeks 1–6. Nine scored short/applied/design items (10 marks each) replace the older longer instrument. Written raw 90 scales to 8 course points (raw ÷ 90 × 8); W9 practical contributes 12, totaling 20. No weekly quiz or lab is added. The paper/key and item-level ability allocations remain instructor-held.
+Covers Weeks 1–6. Closed book. Nine written analysis items (10 marks each) in three parts of rising difficulty. Raw 90 scales to 20 course points (raw ÷ 90 × 20); the midterm is this written exam only (the W9 practical was cancelled on 13 December 2026). Students answer in ruled boxes on the printed paper. No weekly quiz or lab is added. The paper/key and item-level ability allocations remain instructor-held.
 
 ## In-class run sheet
 
 | Minutes | Activity |
 |---|---|
 | 0–5 | Seat, verify identity, distribute paper and explain rules. |
-| 5–95 | 90 minutes independent writing: the bounded current paper,100 raw points. |
-| 95–100 | Collect scripts, confirm labels and explain the next practical slot. |
+| 5–85 | 80 minutes independent writing: nine items, 90 raw points. |
+| 85–90 | Collect papers and check that the name and student ID are on every page. |
 
 ## Preparation, assessment and reflection
 
