@@ -9,14 +9,14 @@ except a one-page cheat sheet; the teams' CryptoVault KDF + AEAD-at-rest demo is
 ## ✅ This week — what to do
 1. **Before class** — read your own answers from Weeks 2–6 and the recap table below. You do **not** need to
    redo any lab at home.
-2. **In class (100 min)** — short quiz → a few **Crypto Jeopardy** clues → **two mock checkpoints** with the
-   supplied scripts → explain one mistake and how to fix it.
+2. **In class (100 min)** — short quiz → a few **Crypto Jeopardy** clues → a 30-minute **written practice exam**
+   (ungraded) → mark your own paper with the key.
 3. **Prepare** — the midterm is one **written exam** in Week 8 (Monday 28 December, 14:00–15:30, closed book).
    It covers Weeks 1–6 only. There is no Week 9 practical.
 
-**100-minute plan:** quiz 20 + selected Jeopardy clues 10 + study sheet and one exam-style practice question 10 +
-two mock checkpoints 30 + explain a fix, CryptoVault team, design doc and demo 25 + save the cheat
-sheet and read the exam rules 5. The full board below is extra
+**100-minute plan:** quiz 20 + selected Jeopardy clues 10 + study sheet and how a real paper looks 10 +
+written practice exam 30 + mark your own paper 10 + CryptoVault team, design doc and demo 15 + read the
+exam rules 5. The full board below is extra
 practice: do not try every clue in class.
 
 ---
@@ -61,11 +61,14 @@ Team quiz show across all six topics with values 100–500 and a final wager. In
 
 ---
 
-## 🧪 Mock midterm practice (two checkpoints in class)
+## 🧪 Practice exam in class, and optional lab checkpoints
 
-Ungraded. The aim is to be comfortable with the format of Weeks 8–9. The instructor picks **one checkpoint from
-group A (Weeks 2–4) and one from group B (Weeks 5–6)**. Re-do it without your notes from that week, using the
-scripts and commands that come with that lab.
+**In class (ungraded):** a 30-minute written practice paper in exam conditions: 3 new questions, 30 marks, the same
+layout as the real paper (answer boxes, the marks of every part shown). The aim is to get used to the format, the
+time and how part marks are earned. Then you mark your own paper with the key.
+
+**At home (optional):** redo one checkpoint from group A (Weeks 2–4) and one from group B (Weeks 5–6) without your
+notes, using the scripts and commands that come with that lab.
 
 | # | Checkpoint | Group | From |
 |---|-----------|-------|------|
@@ -76,7 +79,7 @@ scripts and commands that come with that lab.
 | 5 | Ask the CBC and GCM servers about a changed message and run `exploit.py` | B | `labs/week06-aead` (ports 8098/8099) |
 
 **For each one:** write the result in one line and **one fix**, then compare with that week's `worksheet.md`.
-Written half of the midterm: four kinds of question (short concept, spot the weak design and its fix,
+The written exam has four kinds of question (short concept, spot the weak design and its fix,
 walk through an attack that you did in a lab, design a safer scheme). Practice by explaining your own lab results in 2–3 sentences.
 
 ## Deliverable

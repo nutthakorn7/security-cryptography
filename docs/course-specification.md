@@ -80,7 +80,7 @@ extension questions remain available for after-class work. Instructor plans name
 | 4 | AES modes / CBC malleability | A same-length CBC field modification and authenticated rejection |
 | 5 | Authenticated key exchange | Unauthenticated DH interception and authenticated abort |
 | 6 | AEAD / padding oracle | Oracle-dependent plaintext recovery and GCM rejection |
-| 7 | Pre-midterm review | Quiz, selected mock and repair notes |
+| 7 | Pre-midterm review | Quiz, written practice exam (ungraded) and repair notes |
 | 8 | Midterm written | 80 minutes of writing in a 90-minute sitting (20 course points) |
 | 9 | No session (practical cancelled) | The midterm is the Week 8 written exam only |
 | 10 | Asymmetric / hybrid encryption | A KEM/DEM design, nonce analysis and counterexample |

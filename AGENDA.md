@@ -31,7 +31,7 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 4 | Change an encrypted CBC token and see it accepted (guest → admin by supplied script); GCM rejection | Accepted/rejected tamper outputs | 100 |
 | 5 | Unauthenticated DH MITM versus authenticated exchange | Interception and abort traces | 100 |
 | 6 | Ask the CBC server about changed messages (200 vs 403); supplied script reads the secret; GCM gives the same answer | Oracle answers, recovered secret and GCM control | 100 |
-| 7 | Review quiz; selected Jeopardy clues; two bounded mock checkpoints; CryptoVault teams, design plan and KDF/AEAD milestone | Review answers, repair notes and milestone demonstration | 100 |
+| 7 | Review quiz; selected Jeopardy clues; 30-minute written practice exam (ungraded); CryptoVault teams, design plan and KDF/AEAD milestone | Review answers, practice-exam self-marking and milestone demonstration | 100 |
 | 8 | Written midterm (20 course points): 80 writing in a 90-minute sitting, closed book | Individual script | 90 |
 | 9 | No session: the individual practical was cancelled; the midterm is the Week 8 written exam only | — | — |
 | 10 | Hybrid-encryption diagram, nonce counterexample and corrected design | Diagram, calculation/proof and limitations | 100 |
@@ -67,9 +67,10 @@ the assessed work. See [syllabus](syllabus.md) for the full 100% and ability mat
 |---|---|
 | 0–20 | Cumulative review quiz (6 questions, 8 points) |
 | 20–30 | Selected Jeopardy clues targeting misconceptions |
-| 30–40 | Hand out the one-page Weeks 1–6 study sheet; practise one exam-style question on a new system and show how the marks are earned |
-| 40–70 | Two selected mock checkpoints, with working targets already prepared |
-| 70–95 | Explain errors and verify a correction; teams form, hand in the design plan and demonstrate the CryptoVault KDF/AEAD milestone |
+| 30–40 | Hand out the one-page Weeks 1–6 study sheet; show how a real paper looks and how the marks are earned |
+| 40–70 | Written practice exam, 30 minutes, exam conditions, ungraded (3 new questions, 30 marks) |
+| 70–80 | Show the key; students mark their own paper |
+| 80–95 | Teams form, hand in the design plan and demonstrate the CryptoVault KDF/AEAD milestone |
 | 95–100 | Save repair plan and read exam logistics |
 
 ### Week 17 — pre-final review
