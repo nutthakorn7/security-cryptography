@@ -22,12 +22,12 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | Minutes | Activity |
 |---|---|
 | 0–10 | Week 10 retrieval quiz/review; recall hybrid encryption before the Week 11 lab. |
-| 10–20 | Brief the mechanism, safety scope and expected evidence. |
-| 20–30 | A1: start fresh state, run `bank.py vuln sign`, record the signature, its twin and the two different txids. |
-| 30–45 | A1 fill-in, then read how the bank deduplicates (txid from the signature hash). |
-| 45–60 | A2: `vuln pay original`, the same again (`409`), then `vuln pay twin` (`200`, total 200, flag). |
-| 60–75 | A3: `fixed sign`, `fixed pay original` (`200`) and `fixed pay twin` (`403`); find the `is_low_s` line. |
-| 75–90 | Explain the results: a protocol-level deduplication alternative and the boundary between malleability and nonce-reuse key recovery. |
+| 10–30 | Teach the basics first with the slides (what a digital signature is, sign and verify, what is inside one, one approval for one payment), then brief the mechanism, safety scope and expected evidence. |
+| 30–40 | A1: start fresh state, run `bank.py vuln sign`, record the signature, its twin and the two different txids. |
+| 40–50 | A1 fill-in, then read how the bank deduplicates (txid from the signature hash). |
+| 50–65 | A2: `vuln pay original`, the same again (`409`), then `vuln pay twin` (`200`, total 200, flag). |
+| 65–80 | A3: `fixed sign`, `fixed pay original` (`200`) and `fixed pay twin` (`403`); find the `is_low_s` line. |
+| 80–90 | Explain the results: a protocol-level deduplication alternative and the boundary between malleability and nonce-reuse key recovery. |
 | 90–100 | Save before/after evidence, give concise reasoning and submit the checkpoint; instructor feedback on the CryptoVault sharing-flow draft (Week 11 milestone). |
 
 **Core artifact:** the signature and its twin, the `409` replay, the repeated authorization (total 200 + flag) and the fixed bank's `403`.

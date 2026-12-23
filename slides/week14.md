@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 14"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 Week 13 retrieval quiz + 10 brief + 60 practice + 15 debrief + 5 evidence. Short talk, then the lab (docker compose, two modes). The scored Week 14 quiz opens Week 15. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
+<!-- Delivery: 100-minute lab session. 10 Week 13 retrieval quiz + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (docker compose, two modes). The scored Week 14 quiz opens Week 15. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
 
 # Week 14
 ## User authentication — the server sees your password (unless it can't)
@@ -17,17 +17,18 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Today
 
-![Today in order: who sees the password even over TLS, what the plain login logs, a challenge-response login that sends a proof, what the demo does not give you, and then the lab where you watch both modes.](img/w14-roadmap.svg)
+![Today in order: the basics of login, who sees the password even over TLS, what the plain login logs, how a proof replaces the password, the limits of the demo, and then the lab.](img/w14-roadmap.svg)
 
 - A **10-minute quiz** on Week 13 to start (one question at a time)
+- **The basics first:** what a login proves, what a careful server stores, and how to prove a secret without saying it
 - Why sending a password to the server is a risk — **even over TLS**
 - Challenge-response: proving you know a secret without sending it
-- What our demo does **not** give you (it is not a real PAKE)
+- What our demo does **not** give you (it is not a full **PAKE**, a login protocol built for passwords)
 - 🔓 **Lab:** watch the server log your password, then log in without sending it
 
-**Timing (100 min):** 10 quiz · 10 brief · 60 lab · 15 feedback · 5 save evidence
+**Timing (100 min):** 10 quiz · 20 basics · 50 lab · 15 feedback · 5 save evidence
 
-<!-- Roadmap. Spine line to say out loud: "the math is fine; the way it was used is not". Most of the class is the lab. This is a hybrid week: the lab is the runnable part; TOTP/FIDO2 are discussed on paper (worksheet Q4, optional Q5-Q8). Logic: the questions run in order: who sees the password (TLS premise), what does that look like (plain login), what can we send instead (challenge-response), is that enough (honest scope), then the lab. -->
+<!-- Roadmap. Spine line to say out loud: "the math is fine; the way it was used is not". Most of the class is the lab. This is a hybrid week: the lab is the runnable part; TOTP/FIDO2 are discussed on paper (worksheet Q4, optional Q5-Q8). Teach the basics slowly first. Logic: the questions run in order: what does a login prove and what does the server keep (basics), who sees the password (TLS premise), what does that look like (plain login), what can we send instead (challenge-response), is that enough (honest scope), then the lab. -->
 
 ---
 
@@ -44,7 +45,60 @@ W13:  c = E(k, m)           # the server stores c and cannot read m
 W14:  request = password    # the server receives the secret itself
 ```
 
-<!-- Bridge from W13. W13 = protect message content from the server operator. W14 = protect a credential from the server operator. Ask: "if E2EE keeps your messages from the server, why does almost every login form hand the server your password?" Logic: W13 moved the key to the endpoints so the server only held ciphertext; a login cannot do that in the same way, because the server must be able to check the password. Next question: if the connection is encrypted with TLS, who still sees the password? -->
+<!-- Bridge from W13. W13 = protect message content from the server operator. W14 = protect a credential from the server operator. Ask: "if E2EE keeps your messages from the server, why does almost every login form hand the server your password?" Logic: W13 moved the key to the endpoints so the server only held ciphertext; a login cannot do that in the same way, because the server must be able to check the password. Next question: what does a login have to prove at all? -->
+
+---
+
+## What does a login prove?
+
+- A **username** only says who you **claim** to be. Anyone can type `alice`
+- **Authentication** means **proving** the claim
+- There are three kinds of proof: something you **know**, something you **have**, something you **are**
+- Two different kinds together are much stronger: **two-factor** login
+
+![First question, who are you: the username alice. Second question, can you prove it: with something you know such as a password, something you have such as a phone, or something you are such as a fingerprint.](img/w14-who-prove.svg)
+
+```
+login = claim("alice") + proof
+two_factor = proof(know) + proof(have)        # for example password + phone
+```
+
+<!-- Foundation page, before any lab. Ask for examples of each kind from daily life: PIN, bank card, fingerprint on a phone. Two passwords are not two factors, because both are something you know. Authentication is not authorization: what alice may do after login is a separate question. Logic: everything today is about the proof step, and the most common proof is a password. Next question: what must the server keep so that it can check a password? -->
+
+---
+
+## What does a careful server store?
+
+- Never the password itself (Week 2). It stores a **salt** and a **verifier**
+- **Verifier** = the result of a **slow KDF** (bcrypt, scrypt, Argon2) on salt + password
+- At login the server computes it again and **compares**
+- A stolen database then gives the thief no passwords directly, only slow guessing
+
+![Sign-up: the password blue-river-42 and a random salt go into a slow function, giving a verifier that starts 1741eada, and the server stores the name, the salt and the verifier. Login: a wrong password blue-river-43 gives 01f95203, which does not match.](img/w14-stored.svg)
+
+```
+v = KDF(salt, password)                  # at sign-up: store (alice, salt, v)
+KDF(salt, typed_password) == v ?         # at login: compute again and compare
+```
+
+<!-- Foundation page, before any lab. This is Week 2 with one new word: verifier. The values in the picture are from a real run of scrypt. Be ready for one question: the lab uses plain salted SHA-256 so that it runs fast; that is fine for a toy and wrong for a real system. Logic: the server can check a password without keeping it. But look at the login line: the typed password still arrives at the server. Next question: is there a way to prove you know a secret without sending it? -->
+
+---
+
+## Prove it without saying it
+
+- The server sends a random number, new for **every** login: a **nonce**, also called a **challenge**
+- The client answers with a **proof**: it mixes the challenge with the secret, using **HMAC** (Week 3). Only someone with the secret can compute it
+- The secret itself is **never sent**, only the proof
+
+![Two logins with the same secret v. The first challenge 7c1e gives the proof 48fc652f67d1. The next challenge e09b gives 5db89e363ba0. The old proof does not fit the new challenge.](img/w14-new-question.svg)
+
+```
+proof_1 = HMAC(v, "7c1e")      # login 1
+proof_2 = HMAC(v, "e09b")      # login 2: new challenge, a completely different proof
+```
+
+<!-- Foundation page, before any lab. Same shape as Schnorr in Week 11: a fresh challenge, and an answer only the holder of the secret can give. The proofs are from a real run; the nonces are shortened to 4 hex digits for the slide, and real ones have 16 random bytes or more. Logic: the secret stays home because HMAC does not run backwards, and the server accepts each challenge only once, so an old proof that is sent again is refused. Part 4 asks students to retell this in everyday words, so do not give them an everyday story here. (A recording still lets a thief test password guesses at home; that comes on the honest-scope page.) Most sites do not work this way: they send the password itself and trust TLS. Next question: if TLS encrypts the road, is that not enough? -->
 
 ---
 
@@ -85,10 +139,10 @@ week14-client  | LOGIN OK
 
 ```
 log("SERVER SAW PASSWORD: " + password)    # the flaw: the secret goes to the log
-ok = KDF(salt, password) == v_stored      # the check itself is fine
+ok = KDF(salt, password) == v_stored      # the comparison is fine
 ```
 
-<!-- This is the exact output of the lab's first mode (worksheet Step 2): point at the literal line they will copy. The lab uses HTTP only inside Docker. Hypothetical TLS would protect the path, but the server would still receive plaintext after terminating it. CWE-319 describes unencrypted transport, not this endpoint exposure. Logic: the server must compute something from the password to check it, so the plaintext is in its memory by design; the flaw is the line that copies it to the log. Next question: can the client prove it knows the password without sending it? -->
+<!-- This is the exact output of the lab's first mode (worksheet Step 2): point at the literal line they will copy. The lab uses HTTP only inside Docker. Hypothetical TLS would protect the path, but the server would still receive plaintext after terminating it. CWE-319 describes unencrypted transport, not this endpoint exposure. Logic: the server must compute something from the password to check it, so the plaintext is in its memory by design; the flaw is the line that copies it to the log. Next question: how does the lab server use a challenge instead of the password? -->
 
 ---
 
@@ -155,7 +209,7 @@ This demo shows one property: *its login request omits the password.*
 - A recorded nonce and proof plus the known salt allow **offline guessing**
 - The client never checks the server (no mutual authentication)
 
-A real PAKE adds a **mutually authenticated key exchange** and resistance to offline guessing from **transcripts**. Even **OPAQUE** does not stop guesses after full server compromise: it prevents pre-computation. [RFC 9807, Sections 1 and 10.11](https://www.rfc-editor.org/rfc/rfc9807.html#section-10.11)
+A real **PAKE** (password-authenticated key exchange) adds a **mutually authenticated key exchange** and resistance to offline guessing from **transcripts**. Even **OPAQUE** does not stop guesses after full server compromise: it prevents pre-computation. [RFC 9807, Sections 1 and 10.11](https://www.rfc-editor.org/rfc/rfc9807.html#section-10.11)
 
 ```
 proof == HMAC(KDF(salt, guess), nonce) ?     # offline test of one guess, from a recorded (nonce, proof)
@@ -165,22 +219,21 @@ proof == HMAC(KDF(salt, guess), nonce) ?     # offline test of one guess, from a
 
 ---
 
-## Audit the AI — a "professional-looking" login handler
+## Good crypto is not enough: follow the secret
 
-![The login handler checks the password correctly with bcrypt, which is fine. But line A logs the whole request body and line B logs the raw password, so the credential reaches the log file. People who can read the log, such as a log service, an engineer on call, or anyone who breaches the log store, can read it. The bcrypt hash was never the leak; the log file is.](img/w14-audit-log.svg)
+- A line of crypto can be **correct**, and the program can still give the secret away
+- So read code by **following the secret**, line by line, with three questions
+- **Example:** a backup tool encrypts with AES-GCM, then saves the key beside the backup
 
-```python
-log.info("login attempt: %s", body)                                   # (A)
-...
-log.warning("login FAILED for %s (pw=%s)", body["username"],
-            body["password"])                                         # (B)
+![Three questions for reading code. One, where does the secret come in: new_key makes k. Two, which lines touch it: seal and save. Three, where does it end up: in the same folder as the data. Whoever copies the folder gets the data and its key.](img/w14-follow-secret.svg)
+
+```
+k = new_key()                                  # 1 the secret comes in
+save("backup.enc", seal(k, nonce, data))       # 2 a correct use
+save("backup.key", k)                          # 3 and here it ends up beside the data
 ```
 
-- `bcrypt.checkpw(...)` against the stored hash is **correct**
-- But (A) logs the **whole request body** and (B) logs the **raw password** — CWE-532
-- The bcrypt hash was never the leak. The **log file** is.
-
-<!-- This is worksheet Part 3 (AIR-Sec). A plausible AI snippet with a planted flaw. Ask: "who can read production logs?" (log services, engineers on call, anyone who breaches the log store). Ask them to name the place the credential reaches in the lab's first mode and here (answer: the log, in both cases). Do not "fix" the exhibit on the slide. Logic: a correct check does not make the whole handler safe, because the secret can leave through any side channel the code writes to; follow the password through every line, not only the one that compares it. Next question: what do real systems use besides passwords? -->
+<!-- Reading practice for the lab and for Part 3. Walk through the backup tool with the class: the encryption is right, and still whoever copies the folder can open it. Then let students use the same three questions on the code in their own worksheet; do not show or discuss that code here. Logic: the encryption protects the backup only as long as the key stays secret, so follow the key through every line, not only the one that does the crypto. Next question: what do real systems use besides passwords? -->
 
 ---
 

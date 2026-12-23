@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 13"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 retrieval review + 10 brief + 60 practice + 15 debrief + 5 evidence. Short talk, then the lab (docker compose, two modes). The scored Week 13 quiz opens Week 14. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
+<!-- Delivery: 100-minute lab session. 10 retrieval review + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (docker compose, two modes). The scored Week 13 quiz opens Week 14. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
 
 # Week 13
 ## End-to-end encryption — HTTPS is not enough
@@ -17,6 +17,7 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Today
 
+- **The basics first:** how a chat message travels, who holds which key, and why strange letters are not always encryption
 - Two different promises: **transport encryption** (HTTPS) and **end-to-end** encryption
 - Why the **server** can still read everything when only HTTPS is used
 - 🔓 **Lab:** see the server's own log in both cases
@@ -24,7 +25,7 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ![Alice sends a message to Bob through a server. HTTPS encrypts the road from Alice to the server, but the encryption ends at the server, so the server can read the message. The road from the server to Bob is a new HTTPS road.](img/w13-road.svg)
 
-<!-- Roadmap. Spine line to say out loud: "HTTPS protects the road, not the destination". Most of the class is the lab. Logic of the deck: a chat message goes Alice, server, Bob; HTTPS locks each road but the lock ends at the server; so the server can read it (the break); moving the lock to Alice's device fixes that (the fix); but Alice must lock to the right key (what the lab does not prove); Signal is one answer to that. Each slide answers one question and ends with the next. -->
+<!-- Roadmap. Spine line to say out loud: "HTTPS protects the road, not the destination". Most of the class is the lab, but teach the basics slowly first. Logic of the deck: a chat message goes Alice, server, Bob; HTTPS locks each road but the lock ends at the server; so the server can read it (the break); moving the lock to Alice's device fixes that (the fix); but Alice must lock to the right key (what the lab does not prove); Signal is one answer to that. Each slide answers one question and ends with the next. -->
 
 ---
 
@@ -36,7 +37,44 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ![Week 10 gives the tool: a public key locks an AES key. Week 12 gives the transport: TLS, and a client must check the certificate. Week 13 puts them together in a messaging shape and asks who else can read, since TLS ends at the server.](img/w13-recap.svg)
 
-<!-- Bridge. Week 10 gives the tool (encrypt to a public key), Week 12 gives the transport, today puts them together in a real messaging shape. Logic: W10 can hide a message from anyone without the private key, W12 hides it on the road; neither says who sits at the end of the road. Next question: what exactly does each promise cover? -->
+<!-- Bridge. Week 10 gives the tool (encrypt to a public key), Week 12 gives the transport, today puts them together in a real messaging shape. Logic: W10 can hide a message from anyone without the private key, W12 hides it on the road; neither says who sits at the end of the road. Next question: how does a chat message really travel? -->
+
+---
+
+## A chat message travels two roads
+
+- A chat app needs a **server** in the middle: Bob's phone may be off, so the server **keeps** the message for him
+- There are **two** connections, and each has its **own** HTTPS key
+- The server opens the message from road 1 and locks it again for road 2
+- Between the two roads, the message is **readable**
+
+![Alice’s phone and the server share key K1 for the first road. The server and Bob’s phone share key K2 for the second road. The server holds both keys, so it opens the message and locks it again.](img/w13-two-roads.svg)
+
+```
+Alice:   c1 = enc(K1, m)
+server:  m  = dec(K1, c1)        c2 = enc(K2, m)       # m is readable here
+Bob:     m  = dec(K2, c2)
+```
+
+<!-- Foundation page, before any lab. Act it out: three students, two locked boxes, two keys; the one in the middle must open the first box to fill the second. Nothing is broken here: this is how HTTPS is meant to work. Logic: HTTPS protects a connection, and this message uses two connections, so there is a place between them. Next question: how can we send a message that stays locked in the middle? -->
+
+---
+
+## What "end-to-end" means
+
+- The **ends** are the two devices. The server is **not** an end
+- Bob's phone makes a **key pair**. Only the **public** key leaves the phone
+- Alice locks the message **before** it leaves her phone
+- One rule to remember: **whoever holds the opening key can read**
+
+![Bob makes a key pair on his own phone and gives out only the public key. Alice locks the message with it. The server has the public key and the locked message, and cannot open it. Only Bob’s phone has the private key, so only Bob can open it.](img/w13-ends.svg)
+
+```
+c = lock(pk_B, m)          # on Alice's phone, with Bob's public key (Week 10)
+m = open(sk_B, c)          # only on Bob's phone: sk_B never leaves it
+```
+
+<!-- Foundation page, before any lab. This is the Week 10 idea in a new place: lock and open here mean the hybrid encryption of Week 10. End-to-end does not replace HTTPS; real apps use both, one inside the other. Ask for each party: which keys do you hold, so what can you open? This holds as long as the key Alice got is really Bob's; keep that for the page after the fix. Logic: the server had to open the message in the two-road picture because it held the keys; give it no opening key and it can only pass the box on. Next question: so what does each kind of encryption promise? -->
 
 ---
 
@@ -57,7 +95,24 @@ HTTPS:  server_sees = m               # TLS ends at the server, it decrypts
 E2EE:   server_sees = E(pk_B, m)      # only Bob's private key opens it
 ```
 
-<!-- Worksheet Q1 and steps 1 to 3. The server terminates TLS: it decrypts, stores and can log the message. Logic: a lock protects only between the two ends that hold its key; in TLS the ends are you and the server, in E2EE the ends are you and Bob, so the server's view is m in one case and E(pk_B, m) in the other. Next question: what does "the server sees m" look like in a real log? -->
+<!-- Worksheet Q1 and steps 1 to 3. The server terminates TLS: it decrypts, stores and can log the message. Logic: a lock protects only between the two ends that hold its key; in TLS the ends are you and the server, in E2EE the ends are you and Bob, so the server's view is m in one case and E(pk_B, m) in the other. Next question: if I see strange letters in a log, does that mean the message is encrypted? -->
+
+---
+
+## Strange letters are not always encryption
+
+- Computers often write bytes as text with **Base64**: letters, digits, `+` and `/`
+- Base64 is only a **way of writing**. It has **no key**, so anyone can turn it back
+- Encrypted data is often written in Base64 too. **Decode it**, then ask: can I read the **message**?
+
+![Row one: meet at pier 39 in Base64 is bWVldCBhdCBwaWVyIDM5, and anyone can decode it back with no key. Row two: the same message encrypted and then written in Base64 decodes only to unreadable bytes 1a 70 0a 57. Always look for the message itself.](img/w13-base64.svg)
+
+```
+b64decode("bWVldCBhdCBwaWVyIDM5")  ==  "meet at pier 39"      # no key needed
+b64decode("GnAKV51yHnX/H2Ce...")   ==  1a 70 0a 57 9d ...     # still needs the key
+```
+
+<!-- Foundation page, before any lab. Both lines are from a real run. Students will soon see long lines of such letters and must not think "it looks strange, so it is safe". Two finer points. If a student decodes the long line of the fixed mode in the lab, they get a readable frame with the names enc_key, nonce and ct; the names are readable, the message inside is still locked, so look for the message itself. And unreadable is not yet a proof of encryption (a picture file also looks unreadable). Logic: we need to know what a log line really shows before we read logs. Next question: what does the server's log show when Alice sends a readable message? (The lab uses plain HTTP to stay small; a real HTTPS server sees the same thing after it opens the connection.) -->
 
 ---
 
@@ -120,7 +175,24 @@ pk = GET /pubkey                  # whatever the server returns
 pk == Bob's real key ?            # the lab never asks this
 ```
 
-<!-- Worksheet steps 9 and 10, Q3. Say this explicitly so students do not overclaim. Ask: "how would Alice know the key came from Bob?" Out-of-band safety numbers, a QR scan, a CA, key transparency. Logic: encrypting to a key protects the message only if the key is the recipient's; the only link between Bob and pk_B is the server, so we need a check that does not pass through the server. Next question: how does Signal make that check easy? -->
+<!-- Worksheet steps 9 and 10, Q3. Say this explicitly so students do not overclaim. Ask: "how would Alice know the key came from Bob?" Out-of-band safety numbers, a QR scan, a CA, key transparency. Logic: encrypting to a key protects the message only if the key is the recipient's; the only link between Bob and pk_B is the server, so we need a check that does not pass through the server. Next question: people had end-to-end encryption for email long ago, so why did it not become normal? -->
+
+---
+
+## PGP: the same idea for email
+
+- **PGP** (1991) gives end-to-end encryption for email: lock with the receiver's public key
+- The maths is good. The hard part is **for the user**: make keys, find keys, check keys, keep them safe
+- One **long-term** key opens all the mail sent to you. If it leaks, **old** mail opens too
+
+![Four steps a PGP user must do alone: make a key pair, find the friend’s public key, check that it is really the friend’s key, and keep one private key safe for years.](img/w13-pgp.svg)
+
+```
+c = lock(pk_friend, mail)        # good, if pk_friend is really your friend's key
+leak(sk) = saved old mail opens  # one long-term key, no forward secrecy (Week 12)
+```
+
+<!-- Foundation for worksheet Q4. Ask who has ever sent a PGP mail: probably nobody, and that is the point. The classic study is Whitten and Tygar, Why Johnny Can't Encrypt (1999): most people could not send a protected mail correctly. Logic: a secure tool that people cannot use protects nobody, so the next step was to let the app do the key work. Next question: how does Signal do that work for the user? -->
 
 ---
 

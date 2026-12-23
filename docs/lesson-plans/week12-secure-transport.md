@@ -20,9 +20,9 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | Minutes | Activity |
 |---|---|
 | 0–10 | Week 11 retrieval quiz/review; recall previously taught digital signatures. |
-| 10–20 | Brief the mechanism, safety scope and expected evidence. |
-| 20–35 | A1: run the vulnerable Alice, record `TLS handshake succeeded WITHOUT verifying` and Eve's `MITM INTERCEPTED` line. |
-| 35–50 | A2: run the fixed Alice (`CERT VERIFICATION FAILED`, `intercepted NOTHING`); A3 step 7: read the correct lines in `alice.py`. |
+| 10–30 | Teach the basics first with the slides (what TLS promises, what is inside a certificate, the handshake, forward secrecy), then brief the mechanism, safety scope and expected evidence. |
+| 30–40 | A1: run the vulnerable Alice, record `TLS handshake succeeded WITHOUT verifying` and Eve's `MITM INTERCEPTED` line. |
+| 40–50 | A2: run the fixed Alice (`CERT VERIFICATION FAILED`, `intercepted NOTHING`); A3 step 7: read the correct lines in `alice.py`. |
 | 50–80 | A3: every student edits `build_client_context()` in `alice_student.py` (3 lines), runs the impostor test and the trusted-peer test with Bob, and explains why both are needed. |
 | 80–95 | Compare results/control, explain the mechanism and limits, receive feedback; begin the assigned form. |
 | 95–100 | Save evidence and submit the in-class checkpoint. |

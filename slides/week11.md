@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 11"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 retrieval review + 10 brief + 70 practice + 10 evidence. Short talk, then the lab (bank.py). Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
+<!-- Delivery: 100-minute lab session. 10 retrieval review + 20 basics and brief + 60 practice + 10 evidence. About 20 minutes of talk with the basics first, then the lab (bank.py). Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
 
 # Week 11
 ## Digital signatures — the "twin" signature that pays the bank twice
@@ -17,13 +17,14 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Today
 
+- **The basics first:** what a digital signature is, how to sign and check, and what is inside one
 - Signatures vs. MACs, and a **zero-knowledge** idea (Schnorr)
 - ECDSA signature **malleability**: `(r, s)` has a valid twin `(r, n−s)`
 - A bank that uses the **signature** as the transaction id pays twice
 - The fix, **low-S**, and what it still does not solve
 - 🔓 **Lab:** double-spend the vulnerable bank, then try the fixed one
 
-<!-- Roadmap. Spine line to say out loud: "a valid signature does not mean the same transaction". Most of the class is the lab. Logic: the first two bullets say what a signature is, the next two show how it breaks and how a bank is hurt, the last two show the fix and its limit; the lab walks the same order. -->
+<!-- Roadmap. Spine line to say out loud: "a valid signature does not mean the same transaction". Most of the class is the lab, but teach the basics slowly first. Logic: the first two bullets say what a signature is, the next two show how it breaks and how a bank is hurt, the last two show the fix and its limit; the lab walks the same order. -->
 
 ---
 
@@ -35,7 +36,44 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ![Week 10 was hybrid encryption: RSA locks a key and AES-GCM locks the messages, so the data stays secret. Week 11 is digital signatures, which prove who sent something, and one design choice around a signature can make a bank pay twice.](img/w11-recap.svg)
 
-<!-- Bridge. Week 10 was confidentiality, this week is authenticity. Logic: encryption hides a message but does not say who wrote it; a stranger can still send you a perfectly encrypted lie. Next question: how can anyone check who sent a message, without sharing a secret? -->
+<!-- Bridge. Week 10 was confidentiality, this week is authenticity. Logic: encryption hides a message but does not say who wrote it; a stranger can still send you a perfectly encrypted lie. Next question: how can anyone check who sent a message, without sharing a secret? That tool is the digital signature. -->
+
+---
+
+## What is a digital signature?
+
+- A value made from the **message** and the signer's **private key**
+- Anyone with the **public key** can check two things: it was signed with the **matching private key**, and the message was **not changed**
+- It does **not hide** the message. A signature is proof, not a lock
+
+![Alice signs a message with her private key. The message and the signature travel together and are not hidden. Anyone with her public key can verify. The answer is True only if Alice signed exactly this message.](img/w11-what-signature.svg)
+
+```
+sig = sign(sk, m)               # only the owner has the private key sk
+ok  = verify(pk, m, sig)        # anyone can check: True or False
+```
+
+<!-- Foundation page, before any lab. Compare with a signature on paper: a paper signature looks the same on every document, a digital one is different for every message, so it cannot be cut out and pasted onto another. Watch the direction: in Week 10 the PUBLIC key locks; here the PRIVATE key signs. Ask: "why must signing use the private key?" (because only the owner may be able to do it). Be exact: the check says that the owner of this key signed; that the key really belongs to Alice must be known in another way, and that is the certificate of Week 12. Logic: encryption answers who can read, a signature answers whose key signed. Next question: what really happens when we sign and check? -->
+
+---
+
+## Sign and verify, one real run
+
+1. **Hash** the message: any length becomes 32 bytes (Week 2)
+2. **Sign** the hash with the private key
+3. The checker hashes the message again and **verifies** with the public key
+
+- One changed digit gives a different hash, so the check says **False**
+
+![The signature was made for pay 100 to Bob, whose SHA-256 hash starts with 104bd887, so verify says True. For pay 900 to Bob the hash starts with 5d823a8c, so the same signature gives False.](img/w11-sign-run.svg)
+
+```
+sig = sign(sk, sha256("pay 100 to Bob"))
+verify(pk, sha256("pay 100 to Bob"), sig)  ==  True
+verify(pk, sha256("pay 900 to Bob"), sig)  ==  False
+```
+
+<!-- Foundation page, before any lab. The hashes and the True / False come from a real run with ECDSA on the curve secp256k1, the same kind of signature as in the lab. Let students say in their own words why the second line is False. Logic: the signature is tied to the hash, and the hash is tied to every character of the message; so a valid signature means exactly this message. Next question: a MAC also detects changes, so why do we need signatures? -->
 
 ---
 
@@ -80,7 +118,43 @@ s = respond(k, c, x)      # Peggy: only the holder of x can compute this
 ok = check(R, c, s, X)    # Victor: X is the public value that goes with x
 ```
 
-<!-- Worksheet Q4 and the AIR-Sec EiPE. Three arrows on the board. Fiat-Shamir (replace the live challenge with a hash) is only a one-line mention here and an optional question. Do not generalise it to every signature scheme. Logic: the response mixes the secret x with the fresh random k, so it proves knowledge of x and the random k hides x; a new challenge each time is why a recording is useless. This part is read only, the lab does not run Schnorr. Next question: real signatures are numbers too, so what exactly do they look like, and can they be changed? -->
+<!-- Worksheet Q4 and the AIR-Sec EiPE. Three arrows on the board. Fiat-Shamir (replace the live challenge with a hash) is only a one-line mention here and an optional question. Do not generalise it to every signature scheme. Logic: the response mixes the secret x with the fresh random k, so it proves knowledge of x and the random k hides x; a new challenge each time is why a recording is useless. This part is read only, the lab does not run Schnorr. Next question: real signatures are numbers too, so what exactly do they look like? -->
+
+---
+
+## Inside a signature: two numbers
+
+- An **ECDSA** signature is a pair of whole numbers, written **`(r, s)`**
+- Both lie between 1 and **n − 1**. **n** is one fixed number that everyone knows
+- Our signer uses a **new random value** each time, so signing the same message twice gives **two different** signatures, and **both are valid**
+
+![Two signatures for the same message pay 100 to Bob. The first starts r = 4515181150 and s = 3342708034, the second r = 5333195999 and s = 8292893095. Both verify True. A line from 1 to n minus 1 shows the two s values at different places.](img/w11-two-numbers.svg)
+
+```
+(r1, s1) = sign(sk, m)      (r2, s2) = sign(sk, m)      # the same m, signed twice
+verify(pk, m, (r1, s1)) == True      verify(pk, m, (r2, s2)) == True
+```
+
+<!-- Foundation page, before any lab. The digits are from a real run, and the two dots are drawn at their true places on the line. No curve maths today: students only need three facts: two numbers, a public limit n, a fresh random value inside. Some libraries derive that value from the private key and the message instead (RFC 6979), and then the same key and message give the same signature; the lab's bank uses a random one. Logic: valid does not mean unique, there are many valid signatures for one message. Next question: if a valid signature stays valid for ever, how does a bank pay an order only once? -->
+
+---
+
+## One approval, one payment
+
+- A signed order is only data. Anyone who has a copy can **send it again**: a **replay**
+- So the bank gives every order an **id** (a transaction id, **txid**) and keeps a list of paid ids
+- New id: pay. Known id: refuse
+- **Think:** what should the id be made from?
+
+![A signed payment order arrives. The bank makes an id for the order and looks in its list of paid ids. If the id is new, it pays and saves the id in one step. If the id is already in the list, it refuses.](img/w11-one-payment.svg)
+
+```
+id = make_id(order)
+if id in paid:  refuse          # seen before: a replay
+pay_and_remember(id)            # new: one step, all or nothing
+```
+
+<!-- Foundation page, before any lab. The signature stays valid for ever, so a valid signature alone cannot say "this was already used". Let two or three students answer the last bullet and write the answers on the board; do not judge them yet. Someone will probably say "the signature", and that is the choice the bank in the lab made. Logic: the whole protection now depends on one thing, that the same order always gets the same id. Next question: can the signature change while the order stays the same? -->
 
 ---
 

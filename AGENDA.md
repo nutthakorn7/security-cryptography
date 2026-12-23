@@ -15,8 +15,9 @@ budget, not a claim that students have completed a timed pilot.
 | 80–95 | Control comparison, reasoning and feedback |
 | 95–100 | Save evidence and submit the in-class checkpoint |
 
-Weeks **11 and 15** instead use 20–90 for the stateful core and 90–100 for evidence, feedback
-and checkpoint submission. Work within the slot includes before/after evidence; installation,
+From **Week 10** every deck teaches the basics of the topic before the lab: 10–30 basics and
+briefing, 30–80 core laboratory. Weeks **11 and 15** instead use 30–90 for the stateful core and
+90–100 for evidence, feedback and checkpoint submission. Work within the slot includes before/after evidence; installation,
 image downloads, lengthy background and full-form written answers do not consume the core.
 Week 1 uses an ungraded orientation diagnostic/review in its first ten minutes. Weekly banks test that week's
 content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W16.
