@@ -22,10 +22,10 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | Minutes | Activity |
 |---|---|
 | 0–10 | Administer the scored Week 13 retrieval quiz after its lesson; briefly review Week 13 key trust. The Week 14 quiz waits until Week 15. |
-| 10–20 | Brief the mechanism, safety scope and expected evidence. |
-| 20–40 | Run the ordinary password mode; capture where the raw password reaches the server. |
-| 40–60 | Run the toy challenge-response mode; capture a fresh nonce/proof and successful authentication without raw-password transmission. |
-| 60–80 | Test/explain freshness and compare stolen-verifier/offline-guessing risk with OPAQUE, TOTP and FIDO2. |
+| 10–30 | Teach the basics first with the slides (what a login proves, what a careful server stores, how to prove a secret without sending it), then brief the mechanism, safety scope and expected evidence. |
+| 30–45 | Run the ordinary password mode; capture where the raw password reaches the server. |
+| 45–65 | Run the toy challenge-response mode; capture a fresh nonce/proof and successful authentication without raw-password transmission. |
+| 65–80 | Test/explain freshness and compare stolen-verifier/offline-guessing risk with OPAQUE, TOTP and FIDO2. |
 | 80–95 | Compare results/control and distinguish replay protection, offline-guessing resistance and phishing resistance; then the CryptoVault transport-security and self-audit review (Week 14 milestone). |
 | 95–100 | Save evidence and submit the in-class checkpoint. |
 

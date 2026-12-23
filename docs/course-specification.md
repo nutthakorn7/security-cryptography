@@ -67,7 +67,8 @@ descriptions; it does not assert that an external study registration has been up
 ## Weekly schedule and learning methods
 
 Ordinary 100 minute classes = quiz/review 10 + brief 10 + practice 60 + feedback/reasoning 15 +
-checkpoint 5. Weeks 11/15 instead practice 70 and evidence/feedback 10 after quiz 10 + brief 10.
+checkpoint 5. From Week 10 the basics are taught before the lab: basics and brief 20 + practice 50.
+Weeks 11/15 instead practice 60 and evidence/feedback 10 after quiz 10 + basics and brief 20.
 Week 1 orientation is ungraded; the Week 1 retrieval quiz opens Week 2.
 Pre-class preparation covers images, installation and reading; full-form answers and all
 extension questions remain available for after-class work. Instructor plans name a bounded core.

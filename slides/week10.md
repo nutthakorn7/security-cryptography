@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 10"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 retrieval review + 10 brief + 60 practice + 15 debrief + 5 evidence. Short talk, then the lab (demo.py). The scored Week 10 quiz opens Week 11. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
+<!-- Delivery: 100-minute lab session. 10 retrieval review + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (demo.py). The scored Week 10 quiz opens Week 11. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
 
 # Week 10
 ## Hybrid encryption — lock the key with RSA, lock the messages with AES
@@ -17,12 +17,13 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Today
 
+- **The basics first:** two kinds of keys, what XOR does, and how AES-GCM hides a message
 - Why RSA alone is not used for bulk data
 - **Hybrid encryption:** lock one AES key with RSA, encrypt every message with AES-GCM
 - The **nonce**: what it is, and what happens if it repeats
 - 🔓 **Lab:** watch Eve read a secret **without any key** when Bob reuses a nonce
 
-<!-- Roadmap. Spine line to say out loud: "strong keys do not help if the nonce repeats". Most of the class is the lab, not these slides. Logic of the deck: RSA is slow and short, so it locks only a key; AES-GCM locks the messages; GCM needs a nonce per message; a repeated nonce reuses the random stream, and Eve cancels it out; the fix is one new nonce per message. Each slide answers one question and ends with the next. -->
+<!-- Roadmap. Spine line to say out loud: "strong keys do not help if the nonce repeats". Most of the class is the lab, not these slides. Teach the basics slowly before the lab: many students meet XOR and public keys in detail for the first time today. Logic of the deck: there are two kinds of keys, each with one weak point; RSA is slow and short, so it locks only a key; AES-GCM locks the messages; GCM needs a nonce per message; a repeated nonce reuses the random stream, and Eve cancels it out; the fix is one new nonce per message. Each slide answers one question and ends with the next. -->
 
 ---
 
@@ -35,7 +36,24 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 - **Week 6:** GCM checks its tag first and answers the same every time
 - This week: the part of GCM we have not tried to break yet, the **nonce**
 
-<!-- Bridge. Week 4's slide said "reuse a nonce and data leaks". Today they see it happen. Logic: W4 to W6 gave us a cipher with a tag and a way to agree on a key; today asks what still goes wrong with a good cipher and good keys, and the answer is the nonce. Next question: why not use RSA for everything? -->
+<!-- Bridge. Week 4's slide said "reuse a nonce and data leaks". Today they see it happen. Logic: W4 to W6 gave us a cipher with a tag and a way to agree on a key; today asks what still goes wrong with a good cipher and good keys, and the answer is the nonce. Next question: what kinds of keys do we have? -->
+
+---
+
+## Two kinds of keys
+
+- **Symmetric** (AES): the **same key** locks and opens. Fast, but both sides must already share the key
+- **Public-key** (RSA): a **pair** of keys. The **public** key locks, only the **private** key opens
+- Alice can give her public key to **everyone**. Her private key never leaves her computer
+
+![Two rows. Symmetric, AES: a message is locked with key k and opened with the same key k. Public-key, RSA: a message is locked with the public key and opened with the private key, which only the owner has.](img/w10-two-keys.svg)
+
+```
+c = enc(k, m)            m = dec(k, c)             # AES: one key k on both sides
+c = rsa_enc(pubA, m)     m = rsa_dec(privA, c)     # RSA: anyone locks, only Alice opens
+```
+
+<!-- Foundation page, before any lab. We named these two kinds in Week 1; here we use them. Say it with a padlock: Alice hands out open padlocks (public key) and keeps the only key that opens them (private key). Ask: "Bob and Alice have never met. With AES only, how does Bob give Alice the key?" He cannot send it in the clear, and that is the weak point of symmetric keys. Logic: AES has a sharing problem, public keys do not. Next question: then why not use RSA for everything? -->
 
 ---
 
@@ -75,7 +93,43 @@ k = rsa_dec(privA, locked)        # Alice only
 (c_i, t_i) = seal(k, n_i, m_i)    # every message, new nonce n_i
 ```
 
-<!-- Worksheet step 1, Q2, Q3. Draw Bob, the wire and Alice on the board. TLS 1.3 uses authenticated ephemeral Diffie-Hellman instead of RSA key transport, but the shape (set up a key, then AEAD) is the same. Logic: the public key can only lock, so only the holder of the private key gets k back; after that Alice and Bob share k, and Eve, who never gets k, cannot read. Next question: what is the nonce that appears in every seal() call? -->
+<!-- Worksheet step 1, Q2, Q3. Draw Bob, the wire and Alice on the board. TLS 1.3 uses authenticated ephemeral Diffie-Hellman instead of RSA key transport, but the shape (set up a key, then AEAD) is the same. Logic: the public key can only lock, so only the holder of the private key gets k back; after that Alice and Bob share k, and Eve, who never gets k, cannot read. Next question: what does AES-GCM do to hide a message? It needs one small tool, so first: how can XOR cover a message and bring it back? -->
+
+---
+
+## XOR: cover and uncover
+
+- **XOR** (also written ⊕) compares two bits: **same gives 0, different gives 1**
+- Cover a message with a **strip** of random bits. The result looks random
+- Use the **same strip** again and the message comes back
+
+![Left, cover: message 0110 xor strip 1011 gives 1101. Right, uncover: 1101 xor the same strip 1011 gives the message 0110 again.](img/w10-xor.svg)
+
+```
+0110 xor 1011 = 1101        # cover the message with the strip
+1101 xor 1011 = 0110        # the same strip uncovers it
+x xor x = 0                 # anything xor itself disappears
+```
+
+<!-- Foundation page, before any lab. Do this one on the board, bit by bit, and let students do 1010 xor 0110 = 1100 themselves. The third line is the one that matters later: a strip used twice cancels itself out. XOR was used in Week 4 for CBC (mixing a block with the one before); here it covers the message directly. Logic: XOR is its own undo, so one strip both hides and reveals. Next question: where does the strip come from? -->
+
+---
+
+## How AES-GCM hides a message
+
+- AES turns the **key** and the **nonce** into a long **strip** of random-looking bytes (a **stream**, or **keystream**)
+- Ciphertext = message **xor** strip. Then GCM adds a **tag** (Week 4) to catch changes
+- Without the key, nobody can make the strip
+- Same key and same nonce ⇒ **exactly the same strip**, every time
+
+![The key and the nonce go into AES, which makes a strip of random-looking bytes. The strip is combined with the message Hi Bob by xor, and the result is the ciphertext 74 fb fe b3 80 02. The same key and nonce always make the same strip.](img/w10-strip.svg)
+
+```
+strip = AES_stream(k, nonce)      # random-looking, but fixed by (k, nonce)
+c     = m xor strip               # Alice makes the same strip and gets m back
+```
+
+<!-- Foundation page, before any lab. The bytes in the picture are real AES-GCM output for the message Hi Bob, with a key and nonce chosen for this slide. Running it again with the same key and nonce gives the same strip; another nonce gives a completely different one (64 10 77 a5 8f 67). AES makes the strip block by block from a counter (counter mode); that detail is not needed today. Do not say yet what goes wrong when a nonce repeats: that is the page after next. Logic: the strip hides the message as in the XOR page, and it depends on two things only, the key and the nonce. Next question: what exactly is the nonce, and what is its rule? -->
 
 ---
 
@@ -158,7 +212,7 @@ n_i = random(12 bytes)            # a new nonce for every message
 c_i = seal(k, n_i, m_i)           # send (n_i, c_i) together
 ```
 
-<!-- Worksheet Q2 and the "limitation" idea. Do not reopen the full theory: one sentence each. ECIES (Diffie-Hellman based hybrid encryption) is the optional Q6. Logic: the bug was a repeated nonce, so the fix is a new nonce per message; but the scheme only gives secrecy, so two questions stay open, which key is Alice's (W5) and who is the sender (W11). Next question: what do we do in the lab? -->
+<!-- Worksheet Q2 and the "limitation" idea. Do not reopen the full theory: one sentence each. ECIES (Diffie-Hellman based hybrid encryption) is the optional Q6. Logic: the bug was a repeated nonce, so the fix is a new nonce per message; but the scheme only gives secrecy and a check for changes (the tag), so two questions stay open, which key is Alice's (W5) and who is the sender (W11). Next question: what do we do in the lab? -->
 
 ---
 

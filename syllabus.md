@@ -27,9 +27,10 @@ and 10 use diagrams, calculations and counterexamples rather than a forced Docke
 ## Teaching and workload
 
 An ordinary teaching week uses **10 minutes retrieval quiz/review + 10 minutes briefing +
-60 minutes practical work + 15 minutes feedback/reasoning + 5 minutes submission**. Weeks 11
-and 15 reserve 70 minutes for their stateful practical and 10 minutes for evidence/feedback,
-alongside the same 10-minute quiz and 10-minute briefing. Installation, image pulls and long
+60 minutes practical work + 15 minutes feedback/reasoning + 5 minutes submission**. From Week 10
+the basics of the topic are taught before the lab: **20 minutes basics and briefing + 50 minutes
+practical work**, and the rest stays the same. Weeks 11 and 15 reserve 60 minutes for their stateful
+practical and 10 minutes for evidence/feedback, after the same 10-minute quiz and 20-minute briefing. Installation, image pulls and long
 readings happen before class; complete written answers and extension tasks after class. All
 original questions remain available; only the named core sequence is planned inside the slot.
 Week 1 has **no quiz** (it is an ungraded orientation); the first quiz, on Week 1's material, opens Week 2.

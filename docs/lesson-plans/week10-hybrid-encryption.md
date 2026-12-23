@@ -20,10 +20,10 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | Minutes | Activity |
 |---|---|
 | 0–10 | Retrieval review of Week 5 key exchange and Week 6 AEAD. The Week 10 scored quiz is given at the start of Week 11. |
-| 10–20 | Brief the mechanism, safety scope and expected evidence. |
-| 20–40 | A1: read who holds which key, run `demo.py good`, record the nonces and `nonces equal? NO`. |
-| 40–60 | A2: run `demo.py reuse` and `demo.py attack reuse`; Eve reads message 2 without the key. |
-| 60–80 | A3: run `demo.py attack good`, compare the two nonce lines in the code, explain why a repeated nonce is dangerous. |
+| 10–30 | Teach the basics first with the slides (two kinds of keys, XOR, how AES-GCM hides a message), then brief the mechanism, safety scope and expected evidence. |
+| 30–45 | A1: read who holds which key, run `demo.py good`, record the nonces and `nonces equal? NO`. |
+| 45–65 | A2: run `demo.py reuse` and `demo.py attack reuse`; Eve reads message 2 without the key. |
+| 65–80 | A3: run `demo.py attack good`, compare the two nonce lines in the code, explain why a repeated nonce is dangerous. |
 | 80–95 | Compare results/control, explain the mechanism and limits, receive feedback; begin the assigned form. |
 | 95–100 | Save evidence and submit the in-class checkpoint. |
 

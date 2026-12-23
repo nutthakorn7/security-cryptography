@@ -20,10 +20,10 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | Minutes | Activity |
 |---|---|
 | 0–10 | Week 12 retrieval quiz/review; recall previously taught TLS certificate validation. |
-| 10–20 | Brief the mechanism, safety scope and expected evidence. |
-| 20–40 | A1: run the TLS-only mode, record `SERVER SAW: meet at pier 39 at midnight` and `BOB RECEIVED`. |
-| 40–60 | A2: run the client-side encryption mode; record the unreadable `SERVER SAW:` line (first 60 characters) and `BOB DECRYPTED`. |
-| 60–80 | A3: find the two `payload = ` lines in `alice.py`, explain why the lab does not prove the relayed key is Bob's, and how safety numbers help. |
+| 10–30 | Teach the basics first with the slides (the two roads of a chat message, what end-to-end means, Base64 is not encryption), then brief the mechanism, safety scope and expected evidence. |
+| 30–45 | A1: run the TLS-only mode, record `SERVER SAW: meet at pier 39 at midnight` and `BOB RECEIVED`. |
+| 45–65 | A2: run the client-side encryption mode; record the unreadable `SERVER SAW:` line (first 60 characters) and `BOB DECRYPTED`. |
+| 65–80 | A3: find the two `payload = ` lines in `alice.py`, explain why the lab does not prove the relayed key is Bob's, and how safety numbers help. |
 | 80–95 | Compare results/control, explain the mechanism and limits, receive feedback; begin the assigned form. |
 | 95–100 | Save evidence and submit the in-class checkpoint. |
 

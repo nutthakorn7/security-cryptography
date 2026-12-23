@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 12"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 retrieval review + 10 brief + 60 practice + 15 debrief + 5 evidence. Short talk, then the lab (Docker compose files and alice_student.py). Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. Logic of the deck: a recap says the pattern is a good primitive with a missing check; the handshake slide names three jobs; the certificate slide shows that the second job needs someone to vouch; the lab shows Alice skipping that job and Eve reading the secret, then Alice doing it and Eve failing; the student writes the fix and tests it both ways; the real-world slide shows the same bug in the wild. Each slide answers one question and ends with the next. -->
+<!-- Delivery: 100-minute lab session. 10 retrieval review + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (Docker compose files and alice_student.py). Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. Logic of the deck: a recap says the pattern is a good primitive with a missing check; the handshake slide names three jobs; the certificate slide shows that the second job needs someone to vouch; the lab shows Alice skipping that job and Eve reading the secret, then Alice doing it and Eve failing; the student writes the fix and tests it both ways; the real-world slide shows the same bug in the wild. Each slide answers one question and ends with the next. -->
 
 # Week 12
 ## TLS — "encrypted" is not "encrypted to the right person"
@@ -17,14 +17,14 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Today
 
-![Three lab steps with one secret. Step 1: Alice does not check the certificate and Eve reads the secret. Step 2: Alice checks the certificate and Eve gets nothing. Step 3: you fix Alice in three lines and test her against Eve and against the real Bob.](img/w12-today.svg)
+![Five boxes in order. Basics: TLS and certificates. Handshake: three jobs. The break: Alice does not check. The fix: Alice checks. Lab: you fix Alice, three lines and two tests.](img/w12-today.svg)
 
-- What TLS gives you: **key exchange**, **server authentication**, **CertificateVerify**
-- What a **certificate** and a **CA** are, and why anyone can make a certificate
+- **The basics first:** what TLS promises, what is inside a **certificate**, and what a **CA** does
+- The TLS **handshake** and its three jobs, and why old recordings stay safe
 - 🔓 **Lab:** Alice sends a secret. With **no certificate check**, Eve reads it. With a check, she cannot.
 - You **fix Alice's code yourself** (3 lines) and test it
 
-<!-- Roadmap. Spine line to say out loud: "the connection really was encrypted, to the wrong party". Most of the class is the lab. Logic: the lab has three steps (no check, check, your fix) and the talk gives just enough words (handshake, certificate, CA) to read them. Next question: how does this week connect to the last two? -->
+<!-- Roadmap. Spine line to say out loud: "the connection really was encrypted, to the wrong party". Most of the class is the lab. Teach the basics slowly first. Logic: the talk builds the words one by one (TLS, certificate, CA, handshake), and only then the lab uses them in three steps (no check, check, your fix). Next question: how does this week connect to the last two? -->
 
 ---
 
@@ -36,7 +36,60 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 - **Week 11:** a valid signature does not mean the same transaction
 - **Today:** a valid **encrypted channel** does not mean the **right endpoint**
 
-<!-- Bridge. Same spine all term: a good primitive with a missing check. Today the missing check is who signed the certificate. Logic: W10 and W11 each had a primitive that worked and a check the code forgot; TLS is the same story with the certificate as the check. Next question: what exactly does a TLS handshake do, and which job is the check? -->
+<!-- Bridge. Same spine all term: a good primitive with a missing check. Today the missing check is who signed the certificate. Logic: W10 and W11 each had a primitive that worked and a check the code forgot; TLS is the same story with the certificate as the check. Next question: what is TLS, and what does it promise? -->
+
+---
+
+## What is TLS?
+
+- **`https`** is `http` inside **TLS**. TLS sits between your app and the network
+- It promises **secrecy**, **integrity** and **identity**
+- The first two are easy to see. The third works **only if your computer checks** who is on the other end
+
+![Alice’s browser and the server talk through a TLS tunnel. Someone on the Wi-Fi in the middle sees only ciphertext. Below, the three promises of TLS: secrecy, nobody on the way can read; integrity, nobody can change it unseen; identity, you talk to the right server.](img/w12-what-tls.svg)
+
+```
+https  = http inside TLS
+record = seal(K, nonce, data)        # secrecy and integrity: an AEAD (Week 6)
+K comes from a key exchange          # Week 5: but with whom?
+```
+
+<!-- Foundation page, before any lab. Open any https site and click the icon beside the address: show that the browser knows a name and an issuer. Everything inside TLS is something the class already knows: key exchange (Week 5), AEAD (Week 6), signatures (Week 11). Logic: secrecy and integrity come from the session key K, but K says nothing about who holds the other copy; that is the identity question. Next question: the server shows a certificate, so what does a certificate say? -->
+
+---
+
+## What is inside a certificate?
+
+- A **certificate** is a small public file that ties a **name** to a **public key**
+- The server sends it to **everyone** who connects
+- The **issuer** signs it. If you trust the issuer, you can check the signature (Week 11)
+
+![A certificate for bob has five parts. Subject bob: who is this for. Public key: which key belongs to them. Issuer Demo CA: who vouches for it. Valid from and to: until when. Signature by the issuer: how can I check it.](img/w12-cert-inside.svg)
+
+```
+cert = { subject: "bob", public_key: pk_bob, issuer: "Demo CA", valid: from..to }
+sig  = sign(issuer_private_key, cert)
+```
+
+<!-- Foundation page, before any lab. Read the five rows one by one and ask what each is for. Part 4 asks students to compare a certificate with an ID card, so leave that comparison to them. In a real certificate the name the client checks is in the field Subject Alternative Name; here we say subject. Stress the last line of the picture: the private key is never in the certificate, so copying a certificate does not let you be bob. Logic: a certificate is a claim plus a signature, so its value depends on who signed. Next question: who may sign, and can anybody make one? -->
+
+---
+
+## Certificates and CAs
+
+![A certificate is a claim that a public key belongs to bob. The demo CA, which Alice already trusts, signs the real certificate for bob, so the signature can be checked and it is accepted. The impostor certificate also says CN=bob but it is signed by itself, so there is no signature from the CA and no chain, and Alice rejects it. Same name, different issuer.](img/w12-chain.svg)
+
+- A certificate is a **claim**: "this public key belongs to `bob`"
+- **Anyone** can make a certificate that claims to be `bob`, it costs nothing
+- A **CA** (certificate authority) your computer already trusts **signs** the real one, which makes the claim **checkable**
+- No signature from a trusted CA ⇒ no chain ⇒ nothing backs the claim
+
+```
+sig = sign(ca_priv, cert)               # the CA vouches for "bob" (as in Week 11)
+ok  = verify(ca_pub, cert, sig)         # Alice already holds ca_pub, so she can check
+```
+
+<!-- Worksheet steps 4 to 6 and Q2. Analogy: a passport office or a notary: it does not change what the document says, it changes who is willing to vouch for it. Hostname check (the SAN field, RFC 9525) is a second check on top of the chain. Logic: a certificate is just a name plus a public key, so by itself it proves nothing; adding a signature from a party Alice already trusts turns it into something Alice can verify with the Week 11 tool, verify(ca_pub, ...). Say the word self-signed here: signed with its own key, so nobody else vouches for it. Next question: when does Alice see this certificate? During the TLS handshake. -->
 
 ---
 
@@ -55,25 +108,26 @@ ok    = verify(ca_pub, cert, sig)           # 2  is the certificate vouched for?
 proof = sign(bob_priv, transcript)          # 3  CertificateVerify: Bob holds the key
 ```
 
-<!-- Worksheet Q3. Write the three jobs on the board. This week's bug lives entirely in job number two: the client never checks whether to believe the certificate. Logic: job 1 uses the same shared(a, B) as Week 5, so it hides the data from listeners but accepts any partner; job 3 only proves the server holds the key inside the certificate it showed, so it proves nothing if the certificate itself is fake; that leaves job 2, the check on the certificate, as the only thing that ties the key to bob. Next question: what is a certificate, and why can anyone make one? -->
+<!-- Worksheet Q3. Write the three jobs on the board. This week's bug lives entirely in job number two: the client never checks whether to believe the certificate. Logic: job 1 uses the same shared(a, B) as Week 5, so it hides the data from listeners but accepts any partner; job 3 only proves the server holds the key inside the certificate it showed, so it proves nothing if the certificate itself is fake; that leaves job 2, the check on the certificate, as the only thing that ties the key to bob. Next question: what if somebody steals the server's private key later? -->
 
 ---
 
-## Certificates and CAs
+## Forward secrecy: old recordings stay closed
 
-![A certificate is a claim that a public key belongs to bob. The demo CA, which Alice already trusts, signs the real certificate for bob, so the signature can be checked and it is accepted. The impostor certificate also says CN=bob but it is signed by itself, so there is no signature from the CA and no chain, and Alice rejects it. Same name, different issuer.](img/w12-chain.svg)
+- Eve can **record** encrypted traffic today and wait
+- If the session key depends on the server's **long-term** key, one theft later opens **every** recording made with that key
+- The TLS 1.3 handshake uses **temporary** keys and deletes them afterwards (**ephemeral** key exchange)
+- The long-term key only **signs**. It never locks the session key
 
-- A certificate is a **claim**: "this public key belongs to `bob`"
-- **Anyone** can make a certificate that claims to be `bob`, it costs nothing
-- A **CA** (certificate authority) your computer already trusts **signs** the real one, which makes the claim **checkable**
-- No signature from a trusted CA ⇒ no chain ⇒ nothing backs the claim
+![Two rows. Old way: the session key was locked with the server’s long-term key, so when that key is stolen the old recording opens. TLS 1.3: the session key comes from temporary keys that were deleted, so the old recording stays closed.](img/w12-forward-secrecy.svg)
 
 ```
-sig = sign(ca_priv, cert)               # the CA vouches for "bob" (as in Week 11)
-ok  = verify(ca_pub, cert, sig)         # Alice already holds ca_pub, so she can check
+a, b = new temporary keys             # for this connection only
+K    = shared(a, B) = shared(b, A)    # Week 5 key exchange
+delete a, b, K                        # after the connection: nothing left to steal
 ```
 
-<!-- Worksheet steps 4 to 6 and Q2. Analogy: a passport office or a notary: it does not change what the document says, it changes who is willing to vouch for it. Hostname check (the SAN field, RFC 9525) is a second check on top of the chain. Logic: a certificate is just a name plus a public key, so by itself it proves nothing; adding a signature from a party Alice already trusts turns it into something Alice can verify with the Week 11 tool, verify(ca_pub, ...). Next question: what happens in the lab, with an impostor who has the right name but no signature? -->
+<!-- Foundation page, before any lab. Worksheet Q4. Old way means RSA key transport, which TLS 1.2 still allowed and TLS 1.3 removed; it is the same shape as the Week 10 lab, where the session key was locked with Alice's long-term public key. TLS 1.3 also has a shortcut for returning visitors that can skip the temporary keys; leave it out unless somebody asks. Be exact: forward secrecy protects PAST sessions. A thief with the server's private key can still pretend to be the server from now on. Logic: temporary keys give secrecy, the long-term key gives identity, and keeping the two jobs apart is what protects old data. Next question: now we know the words, who plays which part in the lab? -->
 
 ---
 
@@ -163,20 +217,25 @@ Alice(Eve's cert) = reject        # test 1: no secret sent
 Alice(Bob's cert) = accept        # test 2: the secret reaches Bob
 ```
 
-<!-- Worksheet steps 7 to 10. The three lines are shown in alice.py (step 7), so this is a guided edit. The two tests are the point: reject Eve AND accept Bob. The GitHub fork and commit link is a Week 12 submission requirement (see SUBMISSION.md). Logic: a fix is only proven by a test that can fail both ways; rejecting Eve shows the check exists, accepting Bob shows it is not a blanket refusal. Next question: where does this bug show up outside the lab? -->
+<!-- Worksheet steps 7 to 10. The three lines are shown in alice.py (step 7), so this is a guided edit. The two tests are the point: reject Eve AND accept Bob. The GitHub fork and commit link is a Week 12 submission requirement (see SUBMISSION.md). Logic: a fix is only proven by a test that can fail both ways; rejecting Eve shows the check exists, accepting Bob shows it is not a blanket refusal. Next question: where do we meet these checks outside the lab? -->
 
 ---
 
-## The real-world version
+## Outside the lab: read the certificate error
 
-![The quick fix that gets copied everywhere turns checking off: verify=False in Python requests, CERT_NONE in Python ssl, InsecureSkipVerify in Go. Then every certificate is accepted. The right fix for an internal CA is to tell the client to trust that CA, so only certificates signed by it are accepted and the name is still checked.](img/w12-real-world.svg)
+- Browsers, phone apps and your own code do the **same checks** as Alice, on every connection
+- The error tells you **which** check failed: the **name**, the **dates** or the **signer**
+- The error is not the problem. It is a **warning**: the other end is not proven
+- **Before you go on, ask:** who is on the other end, and who vouches for them?
 
-- `verify=False` (Python `requests`) · `CERT_NONE` (Python `ssl`) · `InsecureSkipVerify` (Go)
-- Almost always copied to silence an SSL error: "just make it work"
-- **"It's HTTPS, so it's secure"** is true and irrelevant if nobody checked **who** is on the other end
-- The right fix for an **internal CA** is to **tell the client to trust that CA**, not to turn checking off
+![Three checks and the real error message when each one fails. Is the name right: certificate is not valid for bob. Is it still valid: certificate has expired. Did a CA we trust sign it: self-signed certificate. After any one of them the client stops and sends nothing.](img/w12-real-world.svg)
 
-<!-- Direct preview of the AIR-Sec audit (an AI adds verify=False and calls the connection secure). Limits to say once: if a trusted CA is hacked or dishonest, a fake certificate can still chain to it. The lab does not cover that. Logic: an SSL error usually means the check is working and the CA is not trusted yet; turning the check off removes the symptom and the protection, while adding the CA to the trust list removes only the symptom. Next question: what do we keep from today? -->
+```
+ok = name_ok(cert) and dates_ok(cert) and signed_by_trusted_ca(cert)
+if not ok:  stop              # before any secret is sent
+```
+
+<!-- The three messages are real output of Python's ssl module, from three bad certificates made for this slide. Ask where students have met such an error (hotel Wi-Fi, an old website) and which of the three checks it was. Keep to reading the error here; what to do about it in code is their own work in Parts 3 and 4. If somebody asks what happens when a CA itself is not honest, give the question back to the class: Part 4 asks for it. Logic: a check protects only if a failed check stops the connection, so the first step is to understand which check failed. Next question: what do you do in the lab today? -->
 
 ---
 
@@ -194,7 +253,7 @@ Alice(Bob's cert) = accept        # test 2: the secret reaches Bob
 - **Answer sheet:** Classroom → Week 12 → file for your form → type in the grey boxes → File → Download → PDF
 - Hand in `Wk12_<StudentID>.pdf` at `learn.zcr.ai/submit`, **plus the GitHub commit link** of `alice_student.py`
 
-<!-- Exact commands are in the worksheet. Start Docker early and run the build step before class. The GitHub fork and commit link has no marks of its own but is required this week. Logic: the three steps run in the order of the talk (break, check, fix), and the picture is the map for the 60 minutes; the form (40) comes after the common 60. -->
+<!-- Exact commands are in the worksheet. Start Docker early and run the build step before class. The GitHub fork and commit link has no marks of its own but is required this week. Logic: the three steps run in the order of the talk (break, check, fix), and the picture is the map for the 50 minutes; the form (40) comes after the common 60. -->
 
 ---
 

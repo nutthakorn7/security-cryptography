@@ -31,8 +31,10 @@ personal attribution; commands/results and the student's explanation are require
 
 Normal 100-minute class: quiz/review 10 + brief 10 + practical 60 + debrief 15 + capture/exit 5.
 Prepare dependencies/images before class where directed, and finish the selected written section
-before the next class. W11 and W15 reserve 70 minutes for their larger practical cores:
-quiz 10 + brief 10 + practical 70 + capture/exit 10. W11 obtains a fresh signature during class;
+before the next class. From W10 the basics of the topic are taught before the lab:
+quiz/review 10 + basics and brief 20 + practical 50 + debrief 15 + capture/exit 5. W11 and W15
+reserve 60 minutes for their larger practical cores: quiz 10 + basics and brief 20 + practical 60 +
+capture/exit 10. W11 obtains a fresh signature during class;
 key-dependent captures made before a container restart cannot be reused.
 
 ## Week-by-week plan
