@@ -110,9 +110,9 @@ graded against the specific failure mode its weekly lab exists to teach.
 total cannot exceed 100 — it lets a team recover points lost elsewhere, but a team that nails the
 100-point rubric does not need it for full marks.
 
-**Deadline and late work:** the final build, report and video are due **Sunday 28 February 2027,
+**Deadline and late work:** the final build, report and video are due **Sunday 7 March 2027,
 23:59 ICT**, before the Week 18 class. Late work loses 10% of the project score for each day late
-(a part day counts as a day), down to 0; late uploads close Wednesday 10 March 2027, 23:59 ICT.
+(a part day counts as a day), down to 0; late uploads close Wednesday 17 March 2027, 23:59 ICT.
 
 ## Peer-contribution evaluation (individual fairness)
 
