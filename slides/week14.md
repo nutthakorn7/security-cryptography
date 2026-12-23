@@ -204,7 +204,7 @@ sig  = sign(sk, challenge, origin)        # bound to the site origin it was made
 
 ## 🔓 Lab today — what to do
 
-![Three lab steps. A1: start the vulnerable compose file and read the server log, which shows the password. A2: start the fixed compose file and read the server log, which shows only a nonce and a proof, and the client prints LOGIN OK. A3: find the two request lines in client.py and name the limits. Then hand in Wk14 student ID PDF at learn.zcr.ai/submit by Sunday 7 February 23:59. Student ID ends odd: Conventional; ends even: AIR-Sec.](img/w14-lab-flow.svg)
+![Three lab steps. A1: start the vulnerable compose file and read the server log, which shows the password. A2: start the fixed compose file and read the server log, which shows only a nonce and a proof, and the client prints LOGIN OK. A3: find the two request lines in client.py and name the limits. Then hand in Wk14 student ID PDF at learn.zcr.ai/submit by Sunday 14 February 23:59. Student ID ends odd: Conventional; ends even: AIR-Sec.](img/w14-lab-flow.svg)
 
 | Mode | Login request contains | Server log |
 |---|---|---|
@@ -214,7 +214,7 @@ sig  = sign(sk, challenge, origin)        # bound to the site origin it was made
 - **Everyone (common 60):** A1 watch the server log your password · A2 log in without sending it · A3 find the two request lines and name the limits
 - **Your form (40):** student ID ends **odd** → Conventional · **even** → AIR-Sec
 - **Answer sheet:** Classroom → Week 14 → file for your form → type in the grey boxes → File → Download → PDF
-- Hand in `Wk14_<StudentID>.pdf` at `learn.zcr.ai/submit` by **Sun 7 Feb, 23:59**
+- Hand in `Wk14_<StudentID>.pdf` at `learn.zcr.ai/submit` by **Sun 14 Feb, 23:59**
 
 <!-- Exact commands are in the worksheet (11 steps). Start Docker early and run the build step before class. The password is a lab constant, the same for everyone; nonce and proof are random per run. Both modes share one project, so one down at the end (Step 11) removes everything. Logic: the three steps check the slides. A1: the plain login puts the password in the server log. A2: the challenge-response login puts only a nonce and a proof there, and still gives LOGIN OK. A3: the request lines in client.py show why, and the limits show what the demo does not prove. -->
 

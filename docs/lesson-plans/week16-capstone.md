@@ -20,6 +20,8 @@ Teams of 3 normally, 2 where uneven. Grade through the existing 15% project rubr
 
 Prepare instruments, code/traces and access before the slot; resolve infrastructure problems before starting task time. A timing plan is not a completed human pilot. Record actual completion times, errors and adjustments after the session. Use existing component weights, with no double counting of project, worksheet, quiz or exam marks.
 
+Student guide: [`labs/week16-capstone`](../../labs/week16-capstone/README.md) · slides: `slides/week16.md`.
+
 Brief and full report requirements: [CryptoVault](../../project/README.md).
 
 See [agenda](../../AGENDA.md), [syllabus](../../syllabus.md) and [submission rules](../../SUBMISSION.md).
