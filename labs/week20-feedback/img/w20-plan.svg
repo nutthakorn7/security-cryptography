@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="760" height="160" role="img" aria-label="Minutes 0 to 15 work is returned. Minutes 15 to 45 common mistakes. Minutes 45 to 75 project feedback. Minutes 75 to 95 your reflection. Minutes 95 to 100 close.">
+  <title>Last class: 100 minutes</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Last class: 100 minutes</text>
+  <rect class="bg" x="15" y="65" width="175" height="110" rx="12"/>
+  <text class="t" x="102.5" y="114.5">0–15</text>
+  <text class="ts" x="102.5" y="139.5">work returned</text>
+  <rect class="b" x="215" y="65" width="175" height="110" rx="12"/>
+  <text class="tb" x="302.5" y="114.5">15–45</text>
+  <text class="ts" x="302.5" y="139.5">common mistakes</text>
+  <rect class="bo" x="415" y="65" width="175" height="110" rx="12"/>
+  <text class="to" x="502.5" y="114.5">45–75</text>
+  <text class="ts" x="502.5" y="139.5">project feedback</text>
+  <rect class="b" x="615" y="65" width="175" height="110" rx="12"/>
+  <text class="tb" x="702.5" y="114.5">75–95</text>
+  <text class="ts" x="702.5" y="139.5">your reflection</text>
+  <rect class="bg" x="815" y="65" width="170" height="110" rx="12"/>
+  <text class="t" x="900" y="114.5">95–100</text>
+  <text class="ts" x="900" y="139.5">close</text>
+  <path class="a" d="M190,120 L213,120"/>
+  <path class="a" d="M390,120 L413,120"/>
+  <path class="a" d="M590,120 L613,120"/>
+  <path class="a" d="M790,120 L813,120"/>
+</svg>

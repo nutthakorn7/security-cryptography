@@ -20,6 +20,6 @@ Use labs/week20-feedback/README.md. This is the 20th 100 minute slot, not anothe
 
 Prepare instruments, code/traces and access before the slot; resolve infrastructure problems before starting task time. A timing plan is not a completed human pilot. Record actual completion times, errors and adjustments after the session. Use existing component weights, with no double counting of project, worksheet, quiz or exam marks.
 
-Guide: [`labs/week20-feedback`](../../labs/week20-feedback/README.md).
+Guide: [`labs/week20-feedback`](../../labs/week20-feedback/README.md) · slides: `slides/week20.md`.
 
 See [agenda](../../AGENDA.md), [syllabus](../../syllabus.md) and [submission rules](../../SUBMISSION.md).

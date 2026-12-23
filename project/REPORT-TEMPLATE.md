@@ -176,7 +176,6 @@ do not include ratings in the team report. See project/README.md for the rating 
 
 ## Final submission logistics
 
-Team of 3 normally,2 where needed. Submit final build, report and a demo video≤5 minutes before
-Week 19. Identify each member's contribution and disclose tools/sources. Clarification/feedback
-uses Weeks 16/20; no project Q&A reduces the Week 19 80 minute practical task block. The project
-remains 15% of the course, separate from the final practical 15%.
+Team of 3 normally, 2 where needed. Submit the final build, the report and a demo video of 5 minutes or less before
+Week 18, by the deadline in the [project brief](README.md). Identify each member's contribution and disclose tools and
+sources. Clarification and feedback use Weeks 16 and 20. The project is 15% of the course.

@@ -179,12 +179,12 @@ leaf = PRF(seed, m)                            # stateless: reuse is negligible
 
 ## 🔓 Lab today — what to do
 
-![Today the lab uses two servers: vulnerable on port 8100 where a second signature is allowed, and fixed on port 8101 where it is refused with 403. Step A1 signs one message and checks that half the key is known. Step A2 signs the opposite message, recovers the key and forges the admin signature. Step A3 shows the fixed server refusing and how far the fix goes. Then do your form worth 40 marks: an odd last digit does AIR-Sec and an even one does Conventional. Hand in Wk15 student ID PDF at learn.zcr.ai/submit by Sunday 14 February 23:59.](img/w15-lab-flow.svg)
+![Today the lab uses two servers: vulnerable on port 8100 where a second signature is allowed, and fixed on port 8101 where it is refused with 403. Step A1 signs one message and checks that half the key is known. Step A2 signs the opposite message, recovers the key and forges the admin signature. Step A3 shows the fixed server refusing and how far the fix goes. Then do your form worth 40 marks: an odd last digit does AIR-Sec and an even one does Conventional. Hand in Wk15 student ID PDF at learn.zcr.ai/submit by Sunday 21 February 23:59.](img/w15-lab-flow.svg)
 
 - **Everyone (common 60):** A1 one signature, half the key · A2 sign the opposite, recover the key, forge the admin signature · A3 the fixed server refuses, and how far the fix goes
 - **Your form (40):** student ID ends **odd** → AIR-Sec · **even** → Conventional
 - **Answer sheet:** Classroom → Week 15 → open the file for your form, type in the grey boxes, then File → Download → PDF
-- Hand in `Wk15_<StudentID>.pdf` at `learn.zcr.ai/submit` with the code from your KMITL email, by **Sun 14 Feb, 23:59**
+- Hand in `Wk15_<StudentID>.pdf` at `learn.zcr.ai/submit` with the code from your KMITL email, by **Sun 21 Feb, 23:59**
 - Do the lab with the lab started **once**, in order. Type the `exploit.py` step only once. No Python needed on your computer: everything runs in Docker
 
 <!-- Exact commands are in the worksheet and the answer sheet: copy and run. Start Docker early and wait for "Running on" 8100 and 8101 in the logs (Prep step 6). The commands are docker compose exec vulnerable python lamport.py ... on both Windows and Mac. If port 8100 is busy on a student's computer, Docker says "port is already allocated": close the other program. The optional hndl/ companion lab adds no points. Logic: the lab replays the lecture in order: A1 one signature (half the key), A2 the opposite message (whole key, forgery), A3 the fixed server (the rule); the common 60 come first, then your own form. -->

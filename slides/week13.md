@@ -154,7 +154,7 @@ safety_number = fingerprint(pk_A, pk_B)    # both phones show it, compare it out
 - **Answer sheet:** Classroom → Week 13 → file for your form → type in the grey boxes → File → Download → PDF
 - Hand in `Wk13_<StudentID>.pdf` at `learn.zcr.ai/submit`
 
-![Three lab steps. A1: start the vulnerable mode and read the server log, which shows the readable message. A2: start the fixed mode and read the server log, which shows unreadable text, while Bob prints the readable message. A3: find the two lines in alice.py that differ and name what the lab does not prove. Then the second part is your form: student ID ending odd does AIR-Sec, even does Conventional. Hand in Wk13 student ID PDF at learn.zcr.ai/submit by Sunday 31 January 2027, 23:59.](img/w13-lab-flow.svg)
+![Three lab steps. A1: start the vulnerable mode and read the server log, which shows the readable message. A2: start the fixed mode and read the server log, which shows unreadable text, while Bob prints the readable message. A3: find the two lines in alice.py that differ and name what the lab does not prove. Then the second part is your form: student ID ending odd does AIR-Sec, even does Conventional. Hand in Wk13 student ID PDF at learn.zcr.ai/submit by Sunday 7 February 2027, 23:59.](img/w13-lab-flow.svg)
 
 <!-- Exact commands are in the worksheet. Start Docker early and run the build step before class. The unreadable line is long base64: students copy about 60 characters. Logic: A1 and A2 run the same server twice and compare its log (readable vs unreadable); A3 finds the one place the two runs differ (alice.py) and names what neither run proves. The odd/even form mapping flips every odd week: odd ID is AIR-Sec this week. -->
 
