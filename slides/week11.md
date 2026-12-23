@@ -24,7 +24,7 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 - The fix, **low-S**, and what it still does not solve
 - 🔓 **Lab:** double-spend the vulnerable bank, then try the fixed one
 
-<!-- Roadmap. Spine line to say out loud: "a valid signature does not mean the same transaction". Most of the class is the lab, but teach the basics slowly first. Logic: the first two bullets say what a signature is, the next two show how it breaks and how a bank is hurt, the last two show the fix and its limit; the lab walks the same order. -->
+<!-- Roadmap. Spine line to say out loud: "a valid signature does not mean a new transaction". Most of the class is the lab, but teach the basics slowly first. Logic: the first two bullets say what a signature is, the next two show how it breaks and how a bank is hurt, the last two show the fix and its limit; the lab walks the same order. -->
 
 ---
 
@@ -274,4 +274,4 @@ txid = sha256(str(r) + str(s))    # twin ⇒ new id ⇒ paid twice
 txid = hash(pk, m)                # twin ⇒ refused (m holds a unique number)
 ```
 
-<!-- Land the spine: "a valid signature does not mean the same transaction". Cold-call: "what did the vulnerable bank use as the transaction id, and why did the twin get through?" Logic: valid and unique are different properties; a signature gives the first, so an id must come from something that is unique by design. Next: TLS puts signatures to work in certificates. -->
+<!-- Land the spine: "a valid signature does not mean a new transaction". Cold-call: "what did the vulnerable bank use as the transaction id, and why did the twin get through?" Logic: valid and unique are different properties; a signature gives the first, so an id must come from something that is unique by design. Next: TLS puts signatures to work in certificates. -->

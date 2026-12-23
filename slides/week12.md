@@ -30,10 +30,10 @@ Cryptography and Network Security · Nutthakorn Chalaemwongwan
 
 ## Recap — Weeks 10 and 11
 
-![Week 10: hybrid encryption is good, but a nonce must not repeat. Week 11: a valid signature does not mean it is the same transaction. Week 12, today: a valid encrypted channel does not mean it is the right endpoint. Each week is a good primitive with a missing check.](img/w12-recap.svg)
+![Week 10: hybrid encryption is good, but a nonce must not repeat. Week 11: a valid signature does not mean it is a new transaction. Week 12, today: a valid encrypted channel does not mean it is the right endpoint. Each week is a good primitive with a missing check.](img/w12-recap.svg)
 
 - **Week 10:** hybrid encryption, and a nonce must not repeat
-- **Week 11:** a valid signature does not mean the same transaction
+- **Week 11:** a valid signature does not mean a new transaction
 - **Today:** a valid **encrypted channel** does not mean the **right endpoint**
 
 <!-- Bridge. Same spine all term: a good primitive with a missing check. Today the missing check is who signed the certificate. Logic: W10 and W11 each had a primitive that worked and a check the code forgot; TLS is the same story with the certificate as the check. Next question: what is TLS, and what does it promise? -->
