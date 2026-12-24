@@ -592,7 +592,8 @@ the W19 make-up sitting.
 - Teams of 3; teams of 2 where necessary for class enrolment. Project weight: **15%**.
 - Use [project/REPORT-TEMPLATE.md](project/REPORT-TEMPLATE.md), export the report to PDF and submit
   through the course platform. Link the team's GitHub code, design and self-audit.
-- Milestones: W7 team/design + KDF+AEAD → W11 sharing → W14 transport/self-audit → W16 studio.
+- Milestones: W10 team (Mon 11 Jan) → W11 design page on paper (Mon 18 Jan) → W14 own notes lock and open, KDF+AEAD (Mon 8 Feb) →
+  W16 studio (Wed 24 Feb). These are for feedback and add no separate marks.
 - Submit the final report/code and a **video of at most 5 minutes before W18** (Sunday 7 March 2027, 23:59 ICT). Put the video link
   (unlisted YouTube, or Google Drive viewable by anyone with the link) in the report PDF. Project clarification
   takes place in W16/W20; no live project demonstration is added to the W19 make-up sitting.

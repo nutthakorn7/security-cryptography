@@ -32,14 +32,14 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 4 | Change an encrypted CBC token and see it accepted (guest → admin by supplied script); GCM rejection | Accepted/rejected tamper outputs | 100 |
 | 5 | Unauthenticated DH MITM versus authenticated exchange | Interception and abort traces | 100 |
 | 6 | Ask the CBC server about changed messages (200 vs 403); supplied script reads the secret; GCM gives the same answer | Oracle answers, recovered secret and GCM control | 100 |
-| 7 | Review quiz; selected Jeopardy clues; 30-minute written practice exam (ungraded); CryptoVault teams, design plan and KDF/AEAD milestone | Review answers, practice-exam self-marking and milestone demonstration | 100 |
+| 7 | Review quiz; selected Jeopardy clues; 30-minute written practice exam (ungraded); CryptoVault teams, design plan and KDF/AEAD milestone (moved to Weeks 10–14 on 2026-12-24) | Review answers, practice-exam self-marking and milestone demonstration | 100 |
 | 8 | Written midterm (20 course points): 80 writing in a 90-minute sitting, closed book | Individual script | 90 |
 | 9 | No session: the individual practical was cancelled; the midterm is the Week 8 written exam only | — | — |
-| 10 | Hybrid-encryption diagram, nonce counterexample and corrected design | Diagram, calculation/proof and limitations | 100 |
-| 11 | Fresh signature 10; twin 15; vulnerable submission 15; fixed controls 15; explanation 15; sharing-flow draft feedback | (r,s)/(r,n−s), transaction IDs and control | 100 |
+| 10 | CryptoVault announcement and team sheet; hybrid-encryption diagram, nonce counterexample and corrected design | Diagram, calculation/proof and limitations | 100 |
+| 11 | Fresh signature 10; twin 15; vulnerable submission 15; fixed controls 15; explanation 15; CryptoVault design page handed in | (r,s)/(r,n−s), transaction IDs and control | 100 |
 | 12 | Disabled TLS validation; all students write/test client context | Code, trusted-peer success and MITM rejection | 100 |
 | 13 | Server plaintext versus client-encrypted relay | Server output, recipient success and key-trust limits | 100 |
-| 14 | Password exposure versus toy challenge/proof; CryptoVault transport/self-audit review | Freshness and exposure comparison; PAKE limitations | 100 |
+| 14 | Password exposure versus toy challenge/proof; CryptoVault check: own notes lock and open (KDF + AEAD) | Freshness and exposure comparison; PAKE limitations | 100 |
 | 15 | Fresh Lamport key; complementary signatures; forge; single-use control | Signature derivation and control rejection | 100 |
 | 16 | CryptoVault studio; every team demonstrates its sharing flow at peer review; scheduled clarification | WIP evidence, feedback and action list | 100 |
 | 17 | Review quiz; selected clues; bounded final rehearsal | Review and repair notes | 100 |
@@ -71,7 +71,7 @@ the assessed work. See [syllabus](syllabus.md) for the full 100% and ability mat
 | 30–40 | Hand out the one-page Weeks 1–6 study sheet; show how a real paper looks and how the marks are earned |
 | 40–70 | Written practice exam, 30 minutes, exam conditions, ungraded (3 new questions, 30 marks) |
 | 70–80 | Show the key; students mark their own paper |
-| 80–95 | Teams form, hand in the design plan and demonstrate the CryptoVault KDF/AEAD milestone |
+| 80–95 | Teams form, hand in the design plan and demonstrate the CryptoVault KDF/AEAD milestone (moved to Weeks 10–14 on 2026-12-24) |
 | 95–100 | Save repair plan and read exam logistics |
 
 ### Week 17 — pre-final review
