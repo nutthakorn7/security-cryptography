@@ -112,13 +112,15 @@ It adds no marks. Exam papers, variants and answer keys remain instructor-held.
 
 | Minutes | Activity |
 |---|---|
-| 0–10 | Scored Week 15 retrieval quiz, then studio brief |
-| 10–20 | Self-audit of the five controls and outstanding tests; divide work |
-| 20–75 | Teams implement/test; instructor schedules focused clarification during the work; practice challenges available |
-| 75–95 | Peer review: each team demonstrates its sharing flow to a partner team |
+| 0–10 | Scored Week 15 retrieval quiz |
+| 10–25 | Basics: the job of each control, the two keys, the trust boundary, key fingerprints, Bob's checks and the six tests |
+| 25–35 | Self-audit of the five controls and outstanding tests; divide work |
+| 35–75 | Teams implement/test; instructor schedules focused clarification during the work; practice challenges available |
+| 75–95 | Peer review: each team demonstrates its sharing flow to a partner team (three teams together: 6 minutes each) |
 | 95–100 | Save remaining fixes and final-deliverable plan |
 
-Every team demonstrates its existing sharing flow to its peer-review partner. The instructor
+Every team demonstrates its existing sharing flow to its peer-review partner; a team without one
+demonstrates tests 1 and 2 on its own notes. The instructor
 schedules short checks with teams during the work block against the five required controls;
 there is no full presentation to the whole class. Existing practice practical challenges
 check understanding before the final assessment and add no marks. Team videos

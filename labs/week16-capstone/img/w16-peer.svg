@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="760" height="167" role="img" aria-label="Your team shares a note while the partner team watches. The partner team picks two of the six tests and runs them. They write pass or fail and one thing to fix. Then the teams swap.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="1000" height="220" role="img" aria-label="Your team shares a note while the partner team watches. The partner team picks two of the six tests and runs them. They write pass or fail and one thing to fix. Then the teams swap.">
   <title>Peer review: the partner team tries to break it</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="Top row: Alice types a password. A slow KDF with a salt makes the key kA. kA locks her own things on her laptop: her private keys and her own notes. kA never leaves the laptop. Bottom row: for a shared note, the app makes a new random key kNote. kNote locks this one note. Then kNote itself is locked with Bob’s public key and travels with the note.">
+  <title>Two keys, two jobs</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Two keys, two jobs</text>
+  <rect class="b" x="15" y="60" width="170" height="90" rx="12"/>
+  <text class="tb" x="100" y="99">password</text>
+  <text class="ts" x="100" y="124">+ salt</text>
+  <rect class="b" x="290" y="60" width="170" height="90" rx="12"/>
+  <text class="tb" x="375" y="99">kA</text>
+  <text class="ts" x="375" y="124">made by the slow KDF</text>
+  <rect class="b" x="565" y="60" width="420" height="90" rx="12"/>
+  <text class="tb" x="775" y="87">locks Alice’s own things</text>
+  <text class="ts" x="775" y="112">her private keys and her own notes</text>
+  <text class="ts" x="775" y="135">kA never leaves her laptop</text>
+  <path class="ab" d="M185,105 L287,105"/>
+  <text class="ts" x="236" y="95">KDF</text>
+  <path class="ab" d="M460,105 L562,105"/>
+  <rect class="bo" x="15" y="200" width="170" height="90" rx="12"/>
+  <text class="to" x="100" y="239">32 random bytes</text>
+  <text class="ts" x="100" y="264">new for every note</text>
+  <rect class="bo" x="290" y="200" width="170" height="90" rx="12"/>
+  <text class="to" x="375" y="239">kNote</text>
+  <text class="ts" x="375" y="264">made by the app</text>
+  <rect class="bo" x="565" y="200" width="200" height="90" rx="12"/>
+  <text class="to" x="665" y="239">locks one note</text>
+  <text class="ts" x="665" y="264">the shared one</text>
+  <rect class="bo" x="785" y="200" width="200" height="90" rx="12"/>
+  <text class="to" x="885" y="227">travels to Bob</text>
+  <text class="ts" x="885" y="252">locked with</text>
+  <text class="ts" x="885" y="275">Bob’s public key</text>
+  <path class="ao" d="M185,245 L287,245"/>
+  <path class="ao" d="M460,245 L562,245"/>
+  <path class="ao" d="M765,245 L783,245"/>
+  <text class="ts" x="500" y="320">Bob never learns kA. If he had it, he could open everything Alice has.</text>
+</svg>
