@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="760" height="220" role="img" aria-label="Six tests. One: a wrong password must be refused. Two: a changed ciphertext must be refused. Three: a swapped public key must be noticed. Four: a changed or wrongly signed note must be refused. Five: a wrong certificate must be refused. Six: the same share sent twice must be accepted once.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="Six tests. One: a wrong password must be refused. Two: a changed ciphertext must be refused. Three: a swapped public key must be noticed. Four: a changed or wrongly signed note must be refused. Five: a wrong certificate must be refused. Six: the same share sent twice must be accepted once.">
   <title>Break your own vault: six tests</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }

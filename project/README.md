@@ -108,8 +108,9 @@ report.
 3. Save the salt, the nonce and the locked note in a file. Never save the password or the key.
 4. Stop the program and start it again. Read the file, ask for the password, and open the note. A wrong password must show a clear message, not the note.
 
-Start the team's code repository after Week 12, when everyone has a GitHub account. The optional
-crypto-agility note comes after PQC (Week 15).
+Start the team's code repository after Week 12, when everyone has a GitHub account. Make it **private**, and
+add your teammates and the instructor (`nutthakorn7`) as collaborators. Do not use your Week 12 fork: everyone
+can see it. The optional crypto-agility note comes after PQC (Week 15).
 
 ## Rubric (100 pts)
 
