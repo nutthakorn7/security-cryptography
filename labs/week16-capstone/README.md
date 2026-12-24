@@ -34,7 +34,7 @@ In a team of two, the person who changes the data also writes.
 1. **Draw the design page (10 minutes).** Three boxes: Alice's laptop, the server, Bob's laptop. In each box write which keys are
    there and what can be read there. This is Section 1 of your report.
 2. **Lock one note (15 minutes).** Your app asks for a password, makes the key `kA` with the code in
-   [Code you can start from](#code-you-can-start-from), locks one note with AES-GCM and saves it in a file. Save three things: the
+   "Code you can start from" below, locks one note with AES-GCM and saves it in a file. Save three things: the
    salt, the nonce and the ciphertext. They are bytes, and a JSON file only takes text: turn them into text with `b64e` and back with
    `b64d` from [`week13-e2e-encryption/common.py`](https://github.com/nutthakorn7/security-cryptography/blob/master/labs/week13-e2e-encryption/common.py). The whole program is about 25 lines.
 3. **Open it again (5 minutes).** Stop the app and start it again. Read the **saved** salt, type the password, and show the note. When AES-GCM
@@ -75,7 +75,7 @@ Run each test on **your own** app. "Pass" means the app **refuses and says so**.
   compare it with the fingerprint that Bob reads from his own screen.
 - **Test 4a:** do the same as in Test 2, but in the shared note, after Alice signed it.
 - **Test 4b:** make a package that says "from alice", but sign it with Mallory's private key. Deliver it to Bob.
-- **Test 5:** start your server with `impostor.crt` and `impostor.key` ([how to make them](#certificates-for-tls)).
+- **Test 5:** start your server with `impostor.crt` and `impostor.key` (see "Certificates for TLS" below).
 - **Test 6:** keep a copy of one share. Deliver the same copy to Bob a second time.
 
 Two tips:
@@ -216,7 +216,7 @@ Look at the **app**, not at the code. Do not copy or photograph another team's c
 | The signature is checked after the note is opened | The app uses data before it knows who sent it | Check the signature first |
 | `if verify(...)` is never true | In many libraries `verify` gives nothing back when the signature is right, and an error when it is wrong | Use `try` and `except`, as in the example above |
 | The right password stops working after a restart | The app made a new salt at login | Save the salt at sign-up and read it back |
-| `Missing Authority Key Identifier` with the **right** certificate | Python 3.13 and newer are stricter than the Week 12 certificates | Add the `verify_flags` line from [Certificates for TLS](#certificates-for-tls). Do **not** use `verify=False` |
+| `Missing Authority Key Identifier` with the **right** certificate | Python 3.13 and newer are stricter than the Week 12 certificates | Add the `verify_flags` line from "Certificates for TLS" above. Do **not** use `verify=False` |
 | The app stops with a long error message in a test | A crash is not a pass: the user does not know what happened | Catch the error and say why you refuse |
 | `verify=False` in the client | Anyone can pretend to be the server (Week 12) | Trust your own test CA and keep the name check on |
 | Keys or passwords are in the Git repository | Everyone who can open the repository can read them, and old versions stay in its history | Remove them, make **new** keys, and add the files to `.gitignore` |
