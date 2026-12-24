@@ -4,7 +4,7 @@
 
 **Contact time:100 minutes.**
 
-Review Weeks 1–6. The full Jeopardy board and the lab checkpoints in the lab guide are optional further practice; do not attempt every clue inside the slot. No 13th graded worksheet is introduced. Teams form (3, or 2 where needed), hand in the CryptoVault design doc and demonstrate the KDF + AEAD-at-rest milestone in class; it is reviewed for feedback and adds no separate marks.
+Review Weeks 1–6. The full Jeopardy board and the lab checkpoints in the lab guide are optional further practice; do not attempt every clue inside the slot. No 13th graded worksheet is introduced. Teams form (3, or 2 where needed), hand in the CryptoVault design doc and demonstrate the KDF + AEAD-at-rest milestone in class; it is reviewed for feedback and adds no separate marks. (On 2026-12-24 this milestone moved out of Week 7: the project now starts in Week 10.)
 
 ## In-class run sheet
 

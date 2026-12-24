@@ -1,7 +1,7 @@
 # Term Project Report — CryptoVault (Secure Build)
 
 > Fill in every section. Keep the headings. Total **100 pts** + up to **5 bonus** (see rubric at the end).
-> This is **team work** (3 normally,2 where needed, nested in your House). Do not share your report or code with other teams.
+> This is **team work** (3 normally, 2 where needed). Do not share your report or code with other teams.
 > This is a **"build it right"** project: you are graded on **correct composition of primitives**, not
 > features or polish. Each section below maps to a rubric line — for every primitive, show *where in the
 > code* it lives and *why* your choice avoids the exact failure mode its weekly lab demonstrated.
@@ -10,7 +10,7 @@
 
 | Field | Value |
 |---|---|
-| Team name (House) | |
+| Team name | |
 | Members (name + ID) | |
 | App name & one-line description | |
 | Tech stack (language / framework) | |

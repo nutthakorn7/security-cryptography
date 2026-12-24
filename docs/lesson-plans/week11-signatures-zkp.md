@@ -10,7 +10,7 @@ See that (r, n−s) is a second valid signature for the same message and disting
 
 Prebuild images, but acquire the signature after the current server starts: restarting changes the key/state. Run the manual original/twin pair before any automated exploit, then reset before a rerun.
 
-Project: teams submit the CryptoVault sharing-flow draft (Week 11 milestone) before class; the instructor reviews it in the final feedback block.
+Project: each team brings its CryptoVault design page on paper (Week 11 milestone); the instructor collects it in the final block and returns it with comments in Week 12. No separate marks.
 
 Images, dependencies and long readings are preparation; confirm the environment before class.
 Students run the supplied helper (`bank.py`) in worksheet steps 2, 5, 7 and 9; the twin is calculated by the helper, no manual arithmetic or `curl` is asked. Only
@@ -28,7 +28,7 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | 50–65 | A2: `vuln pay original`, the same again (`409`), then `vuln pay twin` (`200`, total 200, flag). |
 | 65–80 | A3: `fixed sign`, `fixed pay original` (`200`) and `fixed pay twin` (`403`); find the `is_low_s` line. |
 | 80–90 | Explain the results: a protocol-level deduplication alternative and the boundary between malleability and nonce-reuse key recovery. |
-| 90–100 | Save before/after evidence, give concise reasoning and submit the checkpoint; instructor feedback on the CryptoVault sharing-flow draft (Week 11 milestone). |
+| 90–100 | Save before/after evidence, give concise reasoning and submit the checkpoint; collect the CryptoVault design pages (Week 11 milestone). |
 
 **Core artifact:** the signature and its twin, the `409` replay, the repeated authorization (total 200 + flag) and the fixed bank's `403`.
 

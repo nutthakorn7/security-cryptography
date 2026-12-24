@@ -10,7 +10,7 @@ Show the toy challenge-response distinction and compare its limits with a real P
 
 The environment switch labelled PAKE enables a toy demonstration, not a full PAKE. The server still has password-derived verification material.
 
-Project: the Week 14 milestone (transport wired in + self-audit drafted) is reviewed in class after the lab analysis.
+Project: in the Week 14 milestone each team shows its own notes working: the right password opens a note, a wrong password is refused (KDF + AEAD). No separate marks.
 
 Images, dependencies and long readings are preparation; confirm the environment before class.
 Students may consult the supplied helper after explaining the bounded manual checkpoint. Only
@@ -26,8 +26,8 @@ prepared trace/code example and documented follow-up, not a fabricated successfu
 | 30–45 | Run the ordinary password mode; capture where the raw password reaches the server. |
 | 45–65 | Run the toy challenge-response mode; capture a fresh nonce/proof and successful authentication without raw-password transmission. |
 | 65–80 | Test/explain freshness and compare stolen-verifier/offline-guessing risk with OPAQUE, TOTP and FIDO2. |
-| 80–95 | Compare results/control and distinguish replay protection, offline-guessing resistance and phishing resistance; then the CryptoVault transport-security and self-audit review (Week 14 milestone). |
-| 95–100 | Save evidence and submit the in-class checkpoint. |
+| 80–95 | Compare results/control and distinguish replay protection, offline-guessing resistance and phishing resistance. |
+| 95–100 | Save evidence and submit the in-class checkpoint. While students start their form (from minute 90), visit each CryptoVault team for about 1 minute: its notes lock and open (Week 14 milestone). |
 
 **Core artifact:** Password logging versus a fresh challenge/proof exchange.
 
