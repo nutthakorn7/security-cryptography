@@ -97,7 +97,7 @@ docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
 **You should see:** `forge` ends with `HTTP 200` and a flag. The last command prints many lines. Look for
 `fixed app REFUSED the 2nd /sign (status=403)`.
 
-**Write three lines:** what the vulnerable server accepted, why the attacker could make it from two signatures, and what stops it.
+**Write three lines:** what the vulnerable server accepted, why, and what stops it.
 
 **If something goes wrong**
 
@@ -131,7 +131,7 @@ the **best** fix?
 |---|---|
 | A) A longer RSA key | No. Stronger, but not the problem: the strip that covers the messages is still the same |
 | **B) A new random nonce for every message** | **Yes.** It adds the missing check: a nonce is used only once |
-| C) Keep the nonce secret | No. A nonce is not a secret. Two messages are still covered by the same strip |
+| C) Use the time in minutes, not in seconds | No. Now even more messages get the same nonce |
 | D) Lock the AES key with RSA again | No. It is still the same AES key with the same nonce |
 
 ## Practice questions
@@ -203,18 +203,18 @@ computer are the only target ([ethics rules](../../ETHICS.md)).
 | 2 | `week11-signatures-zkp` | 2, 5, 7 and 10 | the vulnerable bank pays the twin, the fixed bank answers `403` | What should the payment id be made from? |
 | 3 | `week12-secure-transport` | 2 and 5 | `MITM INTERCEPTED: ...`, then `CERT VERIFICATION FAILED - ABORTING` | Eve's program did not change. What did? |
 | 4 | `week13-e2e-encryption` | 2 and 5 | `SERVER SAW:` with a readable text, then with letters that nobody can read | Where is the message locked, and where is it opened? |
-| 5 | `week14-authentication` | 2, 5 and 9 | `SERVER SAW PASSWORD: ...`, then `SERVER SAW: nonce=... proof=...` | What can a thief who has the nonce, the proof and the salt still do? |
-| 6 | `week15-pqc` | 2, 4, 6 and 7 | the forged signature is accepted, then the fixed server refuses the second signature | Why is one signature not enough for the attacker? |
+| 5 | `week14-authentication` | 2 and 5 | `SERVER SAW PASSWORD: ...`, then `SERVER SAW: nonce=... proof=...` | What does the server learn in the first login, and what in the second? |
+| 6 | `week15-pqc` | 2, 4, 6 and 7 | the forged signature is accepted, then the fixed server refuses the second signature | Both servers use the same mathematics. What does the fixed server do differently? |
 
 ### Weeks 2 to 6
 
 | # | Lab folder | Do these steps again | You should see | Then say it in your own words |
 |---|---|---|---|---|
 | 7 | `week02-hash` | 2 and 8 | 8 of 8 passwords found, then 0 of 8 | What two things did the second website change? |
-| 8 | `week03-macs` | 5, 7 and 8 | `bad signature`, then the forged cookie works on one website and not on the other | The script added `&admin=true` to the end of the cookie. What did it never need to know? |
+| 8 | `week03-macs` | 5 and 8 | `bad signature`, then the forged cookie works on one website and not on the other | Why did your own change fail in step 5? |
 | 9 | `week04-aes-modes` | 5 | `guest` becomes `admin` on one website, `403` on the other | The attacker had no key. What was missing? |
 | 10 | `week05-key-exchanges` | 1, 2, 4, 5 and 6 | `RELAY INTERCEPTED: ...`, then `AUTH FAILED - ABORTING` | What did the relay not have in the second run? |
-| 11 | `week06-aead` | 2, 4 and 7 | `200` or `403`, then always `403` for a changed message | How can a yes or no answer give away a secret? |
+| 11 | `week06-aead` | 2 and 7 | `200` or `403`, then always `403` for a changed message | What is different in the answers of the two servers? |
 
 **Finish with two sentences** for each row you did:
 

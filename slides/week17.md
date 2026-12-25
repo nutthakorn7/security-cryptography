@@ -190,7 +190,7 @@ teach = show(one screen) + say(three lines) + ask(one question)
 
 > Bob’s program uses **the time in seconds** as the nonce. It sends two messages in the same second, with the same key. What is the **best** fix?
 >
-> **A** a longer RSA key · **B** a new random nonce for every message · **C** keep the nonce secret · **D** lock the AES key with RSA again
+> **A** a longer RSA key · **B** a new random nonce for every message · **C** use the time in minutes · **D** lock the AES key with RSA again
 
 ```
 best_answer = the option that adds the missing check
