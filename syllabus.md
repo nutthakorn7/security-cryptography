@@ -12,8 +12,9 @@
 Students select, misuse-test and correctly compose cryptographic mechanisms in controlled local
 environments: hashes and password KDFs, MACs, AES modes, authenticated key exchange, AEAD,
 hybrid encryption, signatures, secure transport, end-to-end messaging, authentication and
-post-quantum migration. Practical evidence and explanations matter together. Conceptual Weeks 1
-and 10 use diagrams, calculations and counterexamples rather than a forced Docker/flag target.
+post-quantum migration. Practical evidence and explanations matter together. Conceptual Week 1
+uses diagrams, calculations and counterexamples rather than a forced Docker/flag target; Week 10 is a
+guided Docker lab with no personal flag.
 
 ## Learning outcomes
 
@@ -63,8 +64,8 @@ Every student does the same core practical work. Each worksheet is scored out of
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-For Weeks 1 and 10, the common 60 is practical analysis, diagrams, calculations or proofs, with
-control/counterexample reasoning. No Docker flag is required. In Week 12 the code and its tests
+For Week 1, the common 60 is practical analysis, diagrams, calculations or proofs, with
+control/counterexample reasoning. For Week 10 it is the guided Docker lab. Neither week needs a flag. In Week 12 the code and its tests
 are part of common 60. Students complete their assigned form, set by the last digit of the student ID. The mapping alternates every
 week from Week 3: in even-numbered weeks an odd digit does Conventional and an even digit does AIR-Sec; in odd-numbered
 weeks from Week 3 an odd digit does AIR-Sec and an even digit does Conventional (Weeks 1 and 2: odd = Conventional). The other form is not an additional 40 points. Score to course points as `worksheet score / 100 × 2.5`.

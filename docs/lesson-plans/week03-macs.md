@@ -44,8 +44,9 @@ Worksheet 3 is **100 raw points → 2.5 course points**, one of 12 equally weigh
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. In Weeks 1/10 shared work is
-analysis/diagram/proof, with no Docker or flag requirement. Week 12 code/testing belongs in
+Everyone completes shared 60; finish only the assigned form's 40. Week 1 shared work is
+analysis/diagram/proof, with no Docker or flag requirement; Week 10 is a guided Docker lab with no
+personal flag. Week 12 code/testing belongs in
 shared 60. Preserve and complete the full assigned question text outside class as needed:
 Padding arithmetic is not part of this KOSEN-level version; short-tag, timing, KMAC and key-rotation questions are optional reading.
 

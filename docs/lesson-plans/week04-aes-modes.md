@@ -46,8 +46,9 @@ Worksheet 4 is **100 raw points → 2.5 course points**, one of 12 equally weigh
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. In Weeks 1/10 shared work is
-analysis/diagram/proof, with no Docker or flag requirement. Week 12 code/testing belongs in
+Everyone completes shared 60; finish only the assigned form's 40. Week 1 shared work is
+analysis/diagram/proof, with no Docker or flag requirement; Week 10 is a guided Docker lab with no
+personal flag. Week 12 code/testing belongs in
 shared 60. Preserve and complete the full assigned question text outside class as needed:
 Q2 and Q6–Q10 (IV reuse, nonce reuse, GCM vs ChaCha20-Poly1305, XTS, HTTPS, an unchecked tag) are optional reading with no marks. XTS reveals equality at the same sector/block position across rewrites, not arbitrary identical plaintext across different tweaks.
 

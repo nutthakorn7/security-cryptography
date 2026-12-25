@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 10"
 ---
 
-<!-- Delivery: 100-minute lab session. 10 retrieval review + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (demo.py). The scored Week 10 quiz opens Week 11. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
+<!-- Delivery: 100-minute lab session. 10 CryptoVault announcement and team sheet + 20 basics and brief + 50 practice + 15 debrief + 5 evidence. About 20 minutes of talk with the basics first, then the lab (demo.py). The scored Week 10 quiz opens Week 11. Everyone completes the common 60 plus the assigned Conventional 40 or AIR-Sec 20/10/10. The viva is formative, no extra points. -->
 
 # Week 10
 ## Hybrid encryption — lock the key with RSA, lock the messages with AES
@@ -137,7 +137,7 @@ c     = m xor strip               # Alice makes the same strip and gets m back
 
 - AES-GCM needs a **nonce** (a number used once) for **every message**
 - It is **not secret**, it travels with the ciphertext
-- The rule: the same key must **never** be used with the same nonce twice (NIST SP 800-38D §8.2)
+- The rule: the same key must **never** be used with the same nonce twice (NIST SP 800-38D §8)
 - Two common ways: a fresh **random** 96-bit nonce per message, or a **counter**
 
 ![A message sent with AES-GCM has three parts: a 12-byte nonce that is not secret and travels with the message, the ciphertext, and a 16-byte tag. The rule is that the same key must never meet the same nonce twice. Two common ways are a fresh random 96-bit nonce per message, or a counter.](img/w10-nonce.svg)

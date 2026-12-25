@@ -46,10 +46,11 @@ Worksheet 14 is **100 raw points → 2.5 course points**, one of 12 equally weig
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. In Weeks 1/10 shared work is
-analysis/diagram/proof, with no Docker or flag requirement. Week 12 code/testing belongs in
+Everyone completes shared 60; finish only the assigned form's 40. Week 1 shared work is
+analysis/diagram/proof, with no Docker or flag requirement; Week 10 is a guided Docker lab with no
+personal flag. Week 12 code/testing belongs in
 shared 60. Preserve and complete the full assigned question text outside class as needed:
-Retain SSO/mTLS and full authentication comparison questions. Real OPAQUE protects against precomputation and permits client-side hardening; server plus credential compromise can still permit offline dictionary attacks (RFC 9807 § 10.11).
+Retain the optional SSO question (Q8, no marks) and the full comparison question (Conventional Q4: TOTP and FIDO2 / WebAuthn). Real OPAQUE protects against precomputation and permits client-side hardening; server plus credential compromise can still permit offline dictionary attacks (RFC 9807 § 10.11).
 
 The quiz remains inside the course's 10% quiz/participation component. Reproduction checks and
 short explanations are feedback/authenticity checks within work, with no extra viva score or

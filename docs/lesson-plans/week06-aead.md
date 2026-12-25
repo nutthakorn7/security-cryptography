@@ -47,8 +47,9 @@ Worksheet 6 is **100 raw points → 2.5 course points**, one of 12 equally weigh
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. In Weeks 1/10 shared work is
-analysis/diagram/proof, with no Docker or flag requirement. Week 12 code/testing belongs in
+Everyone completes shared 60; finish only the assigned form's 40. Week 1 shared work is
+analysis/diagram/proof, with no Docker or flag requirement; Week 10 is a guided Docker lab with no
+personal flag. Week 12 code/testing belongs in
 shared 60. Preserve and complete the full assigned question text outside class as needed:
 Q2 (safe composition: Encrypt-then-MAC needs a MAC over IV and ciphertext, separate keys, and verification before decrypting), Q5 (associated data), Q6 (CBC malleability and the oracle), Q8 (choosing an AEAD) and the Extension (`D(C_t)[15] = guess XOR 0x01`) are optional reading with no marks.
 

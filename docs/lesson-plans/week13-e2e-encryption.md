@@ -44,7 +44,7 @@ Worksheet 13 is **100 raw points → 2.5 course points**, one of 12 equally weig
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. Conventional Q1–Q4 are lab-tied; PGP failure, open E2EE problems and Double Ratchet stay optional. Signal's historical X3DH, later PQXDH, ratchets and PGP key-management questions stay as extended analysis. Do not claim this small demo implements Signal, verified key distribution or forward secrecy.
+Everyone completes shared 60; finish only the assigned form's 40. Conventional Q1–Q4 are lab-tied and graded (Q4 asks why PGP keys are hard for users and how Signal helps); why encrypted email is not widespread (Q5), open E2EE problems (Q6) and Double Ratchet (Q7) stay optional. Signal's historical X3DH, later PQXDH and ratchet details stay as extended analysis. Do not claim this small demo implements Signal, verified key distribution or forward secrecy.
 
 Administer the scored Week 13 quiz at the start of Week 14, after this topic is taught; the Week 13 opening checks Week 12. The quiz remains inside the course's 10% quiz/participation component. Reproduction checks and
 short explanations are feedback/authenticity checks within work, with no extra viva score or

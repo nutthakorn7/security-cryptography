@@ -1,6 +1,6 @@
 # คู่มือ Lab Cryptography ทั้ง 11 สัปดาห์และการส่งงาน
 
-คู่มือสำหรับนักศึกษา: วิธีรัน Lab หลัก 10 สัปดาห์ หลักฐานที่ต้องเก็บ และช่องทางส่งงาน ใช้สารบัญเลือกสัปดาห์ที่กำลังเรียนได้ทันที
+คู่มือสำหรับนักศึกษา: วิธีรัน Lab หลัก 11 สัปดาห์ หลักฐานที่ต้องเก็บ และช่องทางส่งงาน ใช้สารบัญเลือกสัปดาห์ที่กำลังเรียนได้ทันที
 
 **Platforms:** the **course platform** (material, quizzes, hand-in) + **GitHub** (your code fixes).
 
@@ -75,7 +75,7 @@ the 3-line fix, and the file's own docstring), verify it against `docker-compose
 1. In your fork, create a branch `wk12`.
 2. Commit your completed `alice_student.py` to that branch, push it, and paste the **commit link**
    (https://github.com/YOUR-NAME/security-cryptography/commit/HASH) in the grey box of Step 12 of
-   your answer sheet. Your explanation of what each line does stays in Step 8.
+   your answer sheet. Your fixed function goes in Step 8.
 
 **Submit:**
 | Part | Where | What | Weeks |
@@ -123,7 +123,7 @@ must be your own; a flag alone does not establish that you performed or understo
 
 ## คู่มือ Lab ทั้ง 11 สัปดาห์
 
-คู่มือนี้รวบรวม Lab ที่รันได้ของรายวิชา Cryptography: **W02–W06 และ W10–W15** ใช้คู่กับใบงานประจำสัปดาห์ ไม่ใช่เฉลยหรือใบงานทดแทน ส่วน W01/W10 เป็นกิจกรรมแนวคิด, W07/W17 เป็นทบทวน, W08–09/W18–19 เป็นสอบ W16 เป็น CryptoVault studio และ W20 เป็นคืนผล/สะท้อนการเรียนรู้ จึงไม่ใช่ 10 Lab ในรายการนี้
+คู่มือนี้รวบรวม Lab ที่รันได้ของรายวิชา Cryptography: **W02–W06 และ W10–W15** ใช้คู่กับใบงานประจำสัปดาห์ ไม่ใช่เฉลยหรือใบงานทดแทน ส่วน W01 เป็นกิจกรรมแนวคิด, W07/W17 เป็นทบทวน, W08–09/W18–19 เป็นสอบ W16 เป็น CryptoVault studio และ W20 เป็นคืนผล/สะท้อนการเรียนรู้ จึงไม่อยู่ใน 11 Lab ในรายการนี้
 
 **กติกาส่งงานที่ใช้:** ส่งใบงาน PDF ทุกสัปดาห์ที่ [ส่งงานบนเว็บ](https://learn.zcr.ai/submit) ชื่อ `Wk<NN>_<StudentID>.pdf` ภายในวันอาทิตย์ 23:59 น. (เวลาไทย) ก่อนวันเรียนของสัปดาห์ถัดไป (กติกา KOSEN) เว้นแต่ผู้สอนประกาศเปลี่ยน วันที่แน่นอนดูได้ในอีเมลรหัสและโพสต์ของสัปดาห์นั้นใน Classroom ส่งช้าหักวันละ 10% ของคะแนนงานนั้น (เกินมาไม่ถึงวันนับเป็นหนึ่งวัน) จนเหลือ 0 เว็บรับงานส่งช้าได้อีก 10 วันหลังกำหนดส่ง การอัปโหลดหรือเปลี่ยนไฟล์หลังกำหนดส่งนับว่าส่งช้า เฉพาะ **W12** มีงานแก้โค้ดที่ต้อง commit/ส่งลิงก์ GitHub เพิ่ม หาก README เก่าระบุ GitHub หรือ Classroom ต่างจากหน้านี้ ให้ยึดหัวข้อ Weekly LAB ด้านบนและประกาศผู้สอน Google Classroom ใช้แจ้งข่าวและสรุปรายสัปดาห์เท่านั้น ไม่ต้องส่งงานที่นั่น ผู้สอนเก็บสำเนางานจากเว็บส่งงานไว้เป็นหลักฐานของรายวิชาเอง
 
@@ -148,7 +148,7 @@ docker info
 - **Vulnerable** คือโหมดสำหรับสังเกตปัญหา; **fixed** คือ reference สำหรับเปรียบเทียบผล ยังต้องอ่านข้อจำกัดของแต่ละ demo และอธิบายเหตุผลด้วยตนเอง
 - `up -d` รันเบื้องหลัง; ดูความพร้อมด้วย `docker compose ps -a` และ `docker compose logs` การติดตั้ง dependency ใน container ครั้งแรกอาจใช้เวลา
 - `logs -f` ติดตาม log ต่อเนื่อง กด **Ctrl-C เพื่อหยุดดู log เท่านั้น** container ยังอยู่ จึงเก็บหลักฐานเพิ่มได้ก่อน `down`
-- Lab ที่มี Compose หลายไฟล์ต้องรัน **ทีละโหมดและ `down` โหมดเดิมก่อน** เพราะใช้ชื่อ container ซ้ำกัน
+- Lab ที่มี Compose หลายไฟล์ให้รัน **ทีละโหมด** ตามใบงาน: W05 ต้อง `down` โหมดเดิมก่อนเริ่มโหมดใหม่ ส่วน W12, W13 และ W14 ทำต่อเนื่องได้ ไม่ต้อง `down` คั่น
 - เก็บหลักฐานก่อน `down`; การเริ่มใหม่จะล้าง state ในหน่วยความจำ เช่นยอดถอนใน W11 ถ้าใช้ `grep -c` แล้วได้ `0` จะมี exit status 1 ตามปกติของ grep ไม่ใช่หลักฐานว่า Lab เสีย และต้องตรวจด้วยว่า client รันจบ/มี log สำเร็จหรือปฏิเสธตามคาด ไม่ใช่ยังไม่เริ่ม
 - ใช้เฉพาะ target ที่จัดไว้ใน Lab ตาม [ETHICS.md](ETHICS.md)
 
@@ -157,7 +157,7 @@ docker info
 1. ชื่อ–รหัสนักศึกษา สัปดาห์ และวันที่ทำงาน
 2. คำสั่งหรือ payload ที่ใช้จริง พร้อมผลจาก vulnerable และ fixed ตามใบงาน
 3. ภาพหน้าจอหรือ log ที่แสดง flag/ผลลัพธ์ที่สัปดาห์นั้นกำหนด ไม่ใช้เพียงภาพว่า container เปิดอยู่
-4. คำอธิบายผลด้วยคำของตนเอง: ทุกคนทำปฏิบัติร่วม 60 คะแนน แล้วทำเฉพาะส่วนที่ได้รับมอบหมาย — Conventional questions 40 หรือ AIR-Sec: Audit-the-AI 20 + EiPE 10 + Prompt Problem 10 ไม่ต้องทำสองรูปแบบรวมกัน **รหัสนักศึกษาลงท้ายเลขคี่ทำ Conventional ลงท้ายเลขคู่ทำ AIR-Sec** ใช้ทั้งเทอมเว้นแต่อาจารย์ประกาศเปลี่ยน และเขียนรูปแบบของตนในช่อง Group ของใบงาน รายการด้านล่างเป็นเช็กลิสต์หลักฐาน ไม่ใช่คำถามทั้งหมด
+4. คำอธิบายผลด้วยคำของตนเอง: ทุกคนทำปฏิบัติร่วม 60 คะแนน แล้วทำเฉพาะส่วนที่ได้รับมอบหมาย — Conventional questions 40 หรือ AIR-Sec: Audit-the-AI 20 + EiPE 10 + Prompt Problem 10 ไม่ต้องทำสองรูปแบบรวมกัน **ดูรูปแบบของตนจากเลขท้ายรหัสนักศึกษา ซึ่งสลับทุกสัปดาห์ตั้งแต่ W03: ใน W01, W02, W04, W06, W10, W12, W14 ลงท้ายเลขคี่ทำ Conventional ลงท้ายเลขคู่ทำ AIR-Sec ส่วนใน W03, W05, W11, W13, W15 ลงท้ายเลขคี่ทำ AIR-Sec ลงท้ายเลขคู่ทำ Conventional** (0 นับเป็นเลขคู่) ให้ยึดตามใบงานของสัปดาห์นั้น และเขียนรูปแบบของตนในช่อง Group ของใบงาน รายการด้านล่างเป็นเช็กลิสต์หลักฐาน ไม่ใช่คำถามทั้งหมด
 5. เปิดเผยการใช้ AI; viva ใช้ตรวจความเข้าใจภายใต้คะแนนส่วนเดิม ไม่มีคะแนนเพิ่มหรือเกณฑ์ตกอัตโนมัติ
 
 ใช้ชื่อ–รหัสนักศึกษาใน PDF และแสดงคำสั่ง ผลรัน หรือภาพ/log ให้ทำซ้ำและอธิบายได้ทั้งสองรูปแบบ หากงานเฉพาะกำหนดให้ระบุพารามิเตอร์หรือหลักฐานที่ออกให้เฉพาะคน ให้แนบตามโจทย์นั้น ไม่บังคับ identity stamp หรือ flag ส่วนบุคคลกับทุกกิจกรรม Flag ให้บันทึกค่าจากการรันจริง; placeholder ไม่ใช่หลักฐานระบุตัวบุคคล
@@ -442,7 +442,7 @@ docker compose -f docker-compose.fixed.yml run --rm alice
 docker compose -f docker-compose.fixed.yml logs mitm
 ```
 
-**งานโค้ด:** สร้าง branch `wk12` ใน fork ของตนเอง แล้วแก้ `build_client_context()` ใน `alice_student.py` (3 บรรทัด ดูตัวอย่างบรรทัดที่ถูกในใบงานขั้นที่ 7) จากนั้นทดสอบกับผู้แอบอ้างและกับ Bob ตัวจริง แล้วบันทึก commit:
+**งานโค้ด:** สร้าง branch `wk12` ใน fork ของตนเอง แล้วแก้ `build_client_context()` ใน `alice_student.py` (3 บรรทัด ดูตัวอย่างบรรทัดที่ถูกในใบงานขั้นที่ 8) จากนั้นทดสอบกับผู้แอบอ้างและกับ Bob ตัวจริง แล้วบันทึก commit:
 
 ```bash
 git switch -c wk12
@@ -462,7 +462,7 @@ git push -u origin wk12
 
 ถ้ามี branch `wk12` อยู่แล้ว ใช้ `git switch wk12` แทนการสร้างซ้ำ เปิด PR หรือแนบ commit link ตาม Weekly LAB ด้านบน `down -v` ในชุดนี้ลบ volume certificate ที่สร้างสำหรับ Lab เพื่อไม่ให้ certificate เก่าค้างข้ามโหมด เก็บหลักฐานก่อนลบเสมอ
 
-**ตรวจผลและส่ง:** PDF ต้องมี vulnerable log `MITM INTERCEPTED:` ที่อ่านข้อความได้, fixed/student log `CERT VERIFICATION FAILED - ABORTING` พร้อมเหตุผล certificate ไม่ได้รับความเชื่อถือ (และ log ของ Eve ใน fixed ที่เขียนว่า `intercepted NOTHING`), ผลทดสอบกับ Bob ตัวจริงที่ขึ้น `TLS handshake succeeded`, คำอธิบายว่า encryption อย่างเดียวไม่ยืนยันตัวตน server และ diff/ฟังก์ชันที่เขียนพร้อมอธิบายแต่ละบรรทัด ใส่ commit hash และลิงก์ PR/commit ของ `alice_student.py` ใน PDF ด้วย
+**ตรวจผลและส่ง:** PDF ต้องมี vulnerable log `MITM INTERCEPTED:` ที่อ่านข้อความได้, fixed/student log `CERT VERIFICATION FAILED - ABORTING` พร้อมเหตุผล certificate ไม่ได้รับความเชื่อถือ (และ log ของ Eve ใน fixed ที่เขียนว่า `intercepted NOTHING`), ผลทดสอบกับ Bob ตัวจริงที่ขึ้น `TLS handshake succeeded`, คำอธิบายว่า encryption อย่างเดียวไม่ยืนยันตัวตน server และ ฟังก์ชัน `build_client_context()` ที่แก้แล้ว (Step 8) ใส่ commit hash และลิงก์ PR/commit ของ `alice_student.py` ใน PDF ด้วย
 
 TLS port `8443` อยู่ภายใน Docker network ไม่ต้องเปิด browser ที่ port นี้บนเครื่อง การที่ client ออกด้วย exit 1 หลังปฏิเสธ certificate เป็นผลที่คาดหมาย ต้องดูข้อความปฏิเสธที่ระบุไว้ ไม่ใช่ยอมรับ Python traceback หรือปิด validation เพื่อให้ login ผ่าน
 
@@ -530,7 +530,9 @@ docker compose -f docker-compose.fixed.yml down
 ```bash
 cd labs/week15-pqc
 docker compose up -d
+docker compose logs | grep "Running on"
 docker compose exec vulnerable python lamport.py sign 00000000
+docker compose exec vulnerable python lamport.py sign ffffffff
 docker compose exec vulnerable python lamport.py both 0
 docker compose exec vulnerable python lamport.py forge
 docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
@@ -538,7 +540,7 @@ docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
 docker compose down
 ```
 
-Vulnerable ใช้ `localhost:8100`; fixed ใช้ `localhost:8101`
+Vulnerable ใช้ `localhost:8100`; fixed ใช้ `localhost:8101` รอจน log ขึ้น `Running on http://127.0.0.1:8100` และ `:8101` ครบทั้งสองบรรทัดก่อนพิมพ์คำสั่ง `lamport.py` (ถ้ายังไม่ครบ รอ 30 วินาทีแล้วพิมพ์คำสั่ง `logs` อีกครั้ง) Windows: ใช้ `docker compose logs | findstr /C:"Running on"` แทน `grep`
 
 **ตรวจผลและส่งใน PDF:** flag ที่ได้จริง, preimages ทั้งสองค่าของอย่างน้อยหนึ่ง bit พร้อมตรวจ SHA-256 เทียบ public key ตามใบงาน, คำสั่งและผล `/admin`, หลักฐาน fixed ปฏิเสธการเซ็นครั้งที่สองด้วย 403 และคำอธิบายว่าเหตุใดคำว่า one-time จึงเป็นข้อกำหนดของ scheme
 

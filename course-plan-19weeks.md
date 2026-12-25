@@ -8,8 +8,8 @@ Approved teaching and assessment policy, updated 2026-10-30. The legacy filename
 ## Practical teaching and the two worksheet formats
 
 Every teaching week (W1–6, W10–15) includes a shared practical core. LAB and HYBRID weeks
-use the runnable demonstrations; CONCEPTUAL W1/W10 use cases, diagrams, experiments and code
-analysis without requiring a Docker target or flag. Classification describes the activity,
+use the runnable demonstrations; CONCEPTUAL W1 uses cases, diagrams, experiments and code
+analysis without requiring a Docker target or flag; W10 is a guided Docker lab with no personal flag. Classification describes the activity,
 not a different entitlement to practical marks.
 
 | Component | Conventional | AIR-Sec |
@@ -50,16 +50,16 @@ key-dependent captures made before a container restart cannot be reused.
 | 7 | Review W1–6 and cumulative quiz; project KDF/AEAD checkpoint | Review; 100 minutes |
 | 8 | Midterm written, W1–6 | 80 minutes of writing in a 90-minute sitting, closed book; 20 course points |
 | 9 | No session: the midterm practical was cancelled (13 December 2026) | — |
-| 10 | Hybrid encryption: reproduce GCM nonce-reuse leakage in a supplied code case, correct and explain the design | Conceptual; 100 minutes |
-| 11 | ECDSA signature malleability: fresh signature 10, twin 15, vulnerable POST 15, fixed positive/negative tests 15, reasoning 15 minutes; ZKP theory prepared/extended outside core; feedback on the project sharing-flow draft | Hybrid; 70-minute practical within 100 |
+| 10 | Hybrid encryption: reproduce GCM nonce-reuse leakage with the supplied `demo.py`, compare the two nonce lines and explain the fix; CryptoVault announcement and team sheet | Guided Docker lab, no personal flag; 100 minutes |
+| 11 | ECDSA signature malleability: fresh signature and its twin 10, how the bank finds repeats 10, vulnerable POST 15, fixed positive/negative tests 15, reasoning 10 minutes; ZKP theory prepared/extended outside core; CryptoVault design page handed in | Hybrid; 60-minute practical within 100 |
 | 12 | TLS: intercept the unverified client; every student implements and tests `build_client_context()` with trusted CA and hostname validation | Hybrid; 100 minutes; W12 code link required for both formats |
 | 13 | E2E: server-visible plaintext versus client encryption, successful recipient decryption, trust/key-distribution caveats | Hybrid; 100 minutes |
-| 14 | Authentication: password transmission versus a toy challenge-response; distinguish the toy from PAKE/OPAQUE guarantees; project transport-security and self-audit review | Hybrid; 100 minutes |
-| 15 | PQC/Lamport OTS: collect 15, recover/forge 25, control 20, reasoning 10 minutes; HNDL optional | Lab; 70-minute practical within 100 |
+| 14 | Authentication: password transmission versus a toy challenge-response; distinguish the toy from PAKE/OPAQUE guarantees; CryptoVault check: own notes lock and open (KDF + AEAD) | Hybrid; 100 minutes |
+| 15 | PQC/Lamport OTS: collect 15, recover/forge 20, control 15, reasoning 10 minutes; HNDL optional | Lab; 60-minute practical within 100 |
 | 16 | CryptoVault studio: integration and testing; every team demonstrates its sharing flow at peer review; existing practice practical challenges check understanding; project clarification | Project; 100 minutes |
 | 17 | Review W10–16 and cumulative quiz; prepare for final | Review; 100 minutes |
-| 18 | Final written: cumulative with emphasis W10–16 | 90-minute paper + 10-minute administration; 10 course points |
-| 19 | Team final practical; project video at most 5 minutes submitted beforehand | 80-minute practical + 20-minute brief/submission; 15 course points; no live project Q&A in this exam |
+| 18 | Final written: cumulative with emphasis W10–16 | 90-minute paper + 10-minute administration; 25 course points |
+| 19 | Make-up exam for the midterm written exam (Week 8) only | 100 minutes; no new marks, no project Q&A |
 | 20 | Return exams, explain controls, course reflection and remaining project clarification | Feedback; 100 minutes; no extra graded worksheet |
 
 W12 is the only standalone code-fix commit submission. Code corrections/proofs for the W10

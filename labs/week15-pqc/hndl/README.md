@@ -8,8 +8,8 @@
 crypto-agility · **Analogous CWE:** CWE-327 (Use of a Broken or Risky Cryptographic Algorithm)
 
 > **Companion to** the Lamport OTS lab in `../` (the parent `week15-pqc/` directory). That lab is
-> the *signature* half of PQC; this one is the *confidentiality* half — the part the Week 15
-> "quantum readiness" picture puts at its centre (hybrid mode, harvest-now-decrypt-later). Complete the Lamport core first; this companion is optional.
+> the *signature* half of PQC; this one is the *confidentiality* half — the part on the Week 15 slide
+> "Harvest now, decrypt later", plus hybrid mode. Complete the Lamport core first; this companion is optional.
 
 ## This week — what to do
 
@@ -19,7 +19,7 @@ crypto-agility · **Analogous CWE:** CWE-327 (Use of a Broken or Risky Cryptogra
    "harvest now, decrypt later" and why it makes migration urgent *today*; ML-KEM (Kyber) as the
    NIST KEM; **hybrid mode** (deploy classical + PQC together so breaking one is not enough);
    crypto-agility as the real engineering lesson.
-3. **Lab** — `docker compose up`, then play the game below: **harvest** a session transcript,
+3. **Lab** — `docker compose up -d`, then play the game below: **harvest** a session transcript,
    break its classical KEM **offline**, decrypt it and capture your flag; then watch the *same*
    attack fail against the **hybrid** channel. Complete **Worksheet** (`worksheet.md`).
 4. **Submit (optional)** — this companion adds no points. If you run it, put the flag and exploit
