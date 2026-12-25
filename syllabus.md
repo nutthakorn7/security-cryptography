@@ -85,7 +85,7 @@ alone proves neither identity nor understanding.
 | Interdisciplinary | 5 | 0 | 0 | 5 | 0 | 10 |
 | **Total** | **30** | **20** | **25** | **15** | **10** | **100** |
 
-Written/practical subtotals and ability categories are two views of the same marks; neither is
+Component weights and ability categories are two views of the same marks; neither is
 added twice. Item-level exam allocations are held with the instructor blueprint.
 
 Each worksheet is due by 23:59 Thai time (ICT) on the Sunday before the next week's class (KOSEN

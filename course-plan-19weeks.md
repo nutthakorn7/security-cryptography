@@ -78,10 +78,11 @@ there is no dedicated teaching coverage in this schedule.
 | Quiz / participation | 10 |
 | Total | 100 |
 
-The syllabus ability matrix remains Basic 20 / Technical 70 / Interdisciplinary 10. Midterm's
-Basic 10 / Technical 10 are distributed written 4/4 and practical 6/6 (each paper uses raw Basic/Technical 50/50). Final's Basic 5 /
-Technical 20 are distributed written 5/5 and practical 0/15. This keeps exam component totals
-and the approved ability totals consistent.
+The syllabus ability matrix remains Basic 20 / Technical 70 / Interdisciplinary 10. There are no
+practical exams, so all exam points are in the two written exams: midterm Basic 10 / Technical 10,
+final Basic 5 / Technical 20. The final has 10 Basic questions of 2 points and 10 Technical
+questions of 8 points (raw 100). This keeps exam component totals and the approved ability totals
+consistent.
 
 Use teams of 3, with teams of 2 where needed to fit the class; the actual enrolment is not
 assumed. CryptoVault milestones: W10 team, W11 design page, W14 KDF+AEAD on the team's own notes,
