@@ -48,7 +48,7 @@ institutionally confirmed mapping.
 
 Ability matrix remains **Basic 20 / Technical 70 / Interdisciplinary 10**:
 Basic = midterm 10 + final 5 + quiz 5; Technical = midterm 10 + final 20 + quiz 5 + lab 25 + project 10;
-Interdisciplinary = lab 5 + project 5. Written/practical splits and ability rows refer to the same
+Interdisciplinary = lab 5 + project 5. Ability rows and component weights refer to the same
 marks, not separate totals. Instructor item blueprints allocate the ability points explicitly.
 
 All students complete the same common practical 60: core/observation 20, control or limitations 20,
