@@ -94,7 +94,7 @@ The extra practice at the end of the Week 17 guide is optional and has no marks.
 **20 course points** (raw ÷ 90 × 20). The paper is printed and sat offline.
 
 **Week 18 (final):** 0–5 administration; 5–95 **90 minutes writing**; 95–100 collection. The
-final has **20 taught-topic MCQs ×5 points** per form, raw 100, scaled to **25 course points**.
+final has **20 taught-topic MCQs** per form (10 Basic ×2 points, 10 Technical ×8 points), raw 100, scaled to **25 course points**.
 
 No additional weekly quiz or lab for either exam.
 

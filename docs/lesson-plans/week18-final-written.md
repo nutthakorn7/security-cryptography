@@ -11,7 +11,7 @@ The two forms have the same cumulative blueprint: 14 questions from Weeks 10–1
 | Minutes | Activity |
 |---|---|
 | 0–5 | Identity, seating, parallel-form distribution and rules. |
-| 5–95 | 90 minutes independent writing:20 MCQs,5 points each,100 raw points. |
+| 5–95 | 90 minutes independent writing:20 MCQs (10 Basic ×2 points, 10 Technical ×8 points), 100 raw points. The points are printed after each question. |
 | 95–100 | Collect scripts and confirm logistics for the W19 make-up sitting. |
 
 ## Preparation, assessment and reflection
