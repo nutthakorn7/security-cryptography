@@ -44,7 +44,7 @@ Worksheet 10 is **100 raw points → 2.5 course points**, one of 12 equally weig
 | Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-Everyone completes shared 60; finish only the assigned form's 40. In Weeks 1/10 shared work is
+Everyone completes shared 60; finish only the assigned form's 40. Week 10 shared work is
 a guided Docker lab with no personal flag (Week 1 stays an analysis sheet). Week 12 code/testing belongs in
 shared 60. Preserve and complete the full assigned question text outside class as needed:
 Key exchange (Q5), ECIES (Q6) and the XOR explanation stay as optional extension questions; the Conventional form marks Q1–Q4.

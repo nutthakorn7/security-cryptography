@@ -36,7 +36,7 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 8 | Written midterm (20 course points): 80 writing in a 90-minute sitting, closed book | Individual script | 90 |
 | 9 | No session: the individual practical was cancelled; the midterm is the Week 8 written exam only | — | — |
 | 10 | CryptoVault announcement and team sheet; hybrid-encryption diagram, nonce counterexample and corrected design | Diagram, calculation/proof and limitations | 100 |
-| 11 | Fresh signature 10; twin 15; vulnerable submission 15; fixed controls 15; explanation 15; CryptoVault design page handed in | (r,s)/(r,n−s), transaction IDs and control | 100 |
+| 11 | Fresh signature and twin 10; how the bank finds repeats 10; vulnerable submission 15; fixed controls 15; explanation 10; CryptoVault design page handed in | (r,s)/(r,n−s), transaction IDs and control | 100 |
 | 12 | Disabled TLS validation; all students write/test client context | Code, trusted-peer success and MITM rejection | 100 |
 | 13 | Server plaintext versus client-encrypted relay | Server output, recipient success and key-trust limits | 100 |
 | 14 | Password exposure versus toy challenge/proof; CryptoVault check: own notes lock and open (KDF + AEAD) | Freshness and exposure comparison; PAKE limitations | 100 |
@@ -48,8 +48,8 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 20 | Returned work, feedback, project clarification and closure | Reflection/action list; no new grade category | 100 |
 
 LAB weeks 2/3/4/6/15 and HYBRID Week 11 may produce real flags. Weeks 5/12/13/14 produce
-before/after traces, not invented flags. Weeks 1/10 are shared practical analysis; they do not
-need a Docker flag. A personal flag/automatic roster check must never be assumed to be live.
+before/after traces, not invented flags. Week 1 is shared practical analysis and Week 10 is a guided
+Docker lab; neither has a flag. A personal flag/automatic roster check must never be assumed to be live.
 
 ## Shared practical and worksheet forms
 

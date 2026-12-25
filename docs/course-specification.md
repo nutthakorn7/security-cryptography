@@ -19,8 +19,8 @@ or policy; none is invented here.
 ## Description and outcomes
 
 Cryptographic systems are studied through primitive selection, controlled misuse demonstrations,
-correct composition and explicit limits. Weeks 1/10 use practical analysis; runnable weeks use
-local vulnerable/control pairs. Docker and flags are not universal assessment requirements.
+correct composition and explicit limits. Week 1 uses practical analysis; Week 10 is a guided Docker
+lab with no personal flag; the other runnable weeks use local vulnerable/control pairs. Docker and flags are not universal assessment requirements.
 
 | CLO | Student can |
 |---|---|
@@ -54,7 +54,7 @@ marks, not separate totals. Instructor item blueprints allocate the ability poin
 All students complete the same common practical 60: core/observation 20, control or limitations 20,
 reproducible evidence/reasoning 20. The assigned form contributes 40: Conventional technical
 written questions 40, or AIR-Sec Audit 20 + Explain-in-Plain-English 10 + Prompt Problem 10.
-Weeks 1/10 use diagrams, calculations and counterexamples for common 60. Week 12 student-written
+Week 1 uses diagrams, calculations and counterexamples for common 60; Week 10 uses its guided Docker lab. Week 12 student-written
 `build_client_context()` and its tests are graded in common 60 for both forms. Each worksheet
 raw 100 converts to `score/100×2.5`; the other form is not an extra requirement or grade.
 

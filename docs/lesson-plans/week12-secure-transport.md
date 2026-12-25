@@ -8,7 +8,7 @@ Lab/analysis: [`labs/week12-secure-transport`](../../labs/week12-secure-transpor
 
 Implement and test certificate-chain and hostname validation without silently disabling either check.
 
-Code writing and tests belong to common practical 60 in both forms. The student edit is three lines in `alice_student.py`; the worksheet shows the correct lines from `alice.py` first (guided edit) and the student must explain them and test both the impostor and the real Bob. Prebuild images before class (`docker compose -f docker-compose.vulnerable.yml build`). The required GitHub fork and commit link has no marks of its own.
+Code writing and tests belong to common practical 60 in both forms. The student edit is three lines in `alice_student.py`; the worksheet shows the correct lines from `alice.py` first (guided edit) and the student must test both the impostor and the real Bob, and be able to explain the lines in a viva. Prebuild images before class (`docker compose -f docker-compose.vulnerable.yml build`). The required GitHub fork and commit link has no marks of its own.
 
 Images, dependencies and long readings are preparation; confirm the environment before class.
 Students run the compose files with `run --rm alice` in worksheet steps 2, 5 and 9; no manual certificate work is asked. Only
