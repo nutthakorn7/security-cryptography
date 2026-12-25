@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="760" height="220" role="img" aria-label="Week 10: a nonce was repeated. Week 11: the bank counted signature bytes. Week 12: the certificate was not checked. Week 13: the server could read. Week 14: the password was sent. Week 15: a one-time key signed twice.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="Week 10: a nonce was repeated. Week 11: the bank counted signature bytes. Week 12: the certificate was not checked. Week 13: the server could read. Week 14: the password was sent. Week 15: a one-time key signed twice.">
   <title>Six weeks, six missing checks</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
