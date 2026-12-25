@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" width="760" height="175" role="img" aria-label="Station A: the twin signature. Pay with the original, then with the twin, at the vulnerable bank and at the fixed bank. Station B: the one-time key. Sign two opposite messages, forge the admin message, then see the fixed server refuse.">
-  <title>Two stations</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Minutes 50 to 70: half of the pairs do Station A, the twin signature from Week 11: pay with the original, then with the twin, at both banks. The other half do Station B, the one-time key from Week 15: sign two opposite messages, forge the admin message, then see the fixed server refuse. Minutes 70 to 80: each A pair sits with a B pair, and each pair teaches its station in 4 minutes.">
+  <title>Do one, teach one</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,15 +31,22 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Two stations</text>
-  <rect class="b" x="20" y="60" width="465" height="150" rx="12"/>
-  <text class="tb" x="252.5" y="106.5">A  The twin signature (W11)</text>
-  <text class="ts" x="252.5" y="131.5">pay original, then pay the twin</text>
-  <text class="ts" x="252.5" y="154.5">vulnerable bank pays twice</text>
-  <text class="ts" x="252.5" y="177.5">fixed bank refuses the twin</text>
-  <rect class="bo" x="515" y="60" width="465" height="150" rx="12"/>
-  <text class="to" x="747.5" y="106.5">B  The one-time key (W15)</text>
-  <text class="ts" x="747.5" y="131.5">sign two opposite messages</text>
-  <text class="ts" x="747.5" y="154.5">forge the admin message</text>
-  <text class="ts" x="747.5" y="177.5">fixed server refuses sign no. 2</text>
+  <text class="t" x="500" y="28">Do one, teach one</text>
+  <rect class="b" x="15" y="55" width="400" height="120" rx="12"/>
+  <text class="tb" x="215" y="85">A  The twin signature (Week 11)</text>
+  <text class="ts" x="215" y="110">pay with the original, then with the twin</text>
+  <text class="ts" x="215" y="133">the vulnerable bank pays twice</text>
+  <text class="ts" x="215" y="156">the fixed bank refuses the twin</text>
+  <rect class="bo" x="585" y="55" width="400" height="120" rx="12"/>
+  <text class="to" x="785" y="85">B  The one-time key (Week 15)</text>
+  <text class="ts" x="785" y="110">sign two opposite messages</text>
+  <text class="ts" x="785" y="133">forge the admin signature</text>
+  <text class="ts" x="785" y="156">the fixed server refuses signature 2</text>
+  <text class="ts" x="500" y="105">minutes 50–70</text>
+  <text class="ts" x="500" y="128">one station</text>
+  <rect class="bgr" x="215" y="215" width="570" height="65" rx="12"/>
+  <text class="tg" x="500" y="241.5">minutes 70–80: one A pair + one B pair</text>
+  <text class="ts" x="500" y="266.5">each pair teaches its station in 4 minutes</text>
+  <path class="ab" d="M215,175 L330,212"/>
+  <path class="ao" d="M785,175 L670,212"/>
 </svg>

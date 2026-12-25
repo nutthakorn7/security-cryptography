@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="Six columns. Week 1: one attacker was forgotten; write a threat model. Week 2: a fast hash with no salt; use a salt and a slow KDF. Week 3: SHA256 of secret plus data; use HMAC. Week 4: CBC has no check; use the GCM tag and obey it. Week 5: nobody checked who sent the public value; put a tag on it. Week 6: the error answer leaked; check the tag first and always give the same answer.">
+  <title>Weeks 1 to 6: what broke, what fixed it</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Weeks 1 to 6: what broke, what fixed it</text>
+  <rect class="br" x="12" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="88" y="87">Week 1</text>
+  <text class="ts" x="88" y="112">one attacker</text>
+  <text class="ts" x="88" y="135">was forgotten</text>
+  <path class="a" d="M88,160 L88,192"/>
+  <rect class="bgr" x="12" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="88" y="219">fix</text>
+  <text class="ts" x="88" y="244">threat model:</text>
+  <text class="ts" x="88" y="267">what, who,</text>
+  <text class="ts" x="88" y="290">what can they do</text>
+  <rect class="br" x="176" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="252" y="87">Week 2</text>
+  <text class="ts" x="252" y="112">fast hash,</text>
+  <text class="ts" x="252" y="135">no salt</text>
+  <path class="a" d="M252,160 L252,192"/>
+  <rect class="bgr" x="176" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="252" y="231">fix</text>
+  <text class="ts" x="252" y="256">salt + slow KDF</text>
+  <text class="ts" x="252" y="279">(bcrypt)</text>
+  <rect class="br" x="340" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="416" y="87">Week 3</text>
+  <text class="ts" x="416" y="112">SHA256(</text>
+  <text class="ts" x="416" y="135">secret + data)</text>
+  <path class="a" d="M416,160 L416,192"/>
+  <rect class="bgr" x="340" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="416" y="231">fix</text>
+  <text class="ts" x="416" y="256">HMAC(</text>
+  <text class="ts" x="416" y="279">secret, data)</text>
+  <rect class="br" x="504" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="580" y="87">Week 4</text>
+  <text class="ts" x="580" y="112">CBC: changes</text>
+  <text class="ts" x="580" y="135">not noticed</text>
+  <path class="a" d="M580,160 L580,192"/>
+  <rect class="bgr" x="504" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="580" y="231">fix</text>
+  <text class="ts" x="580" y="256">GCM tag, and</text>
+  <text class="ts" x="580" y="279">the app obeys it</text>
+  <rect class="br" x="668" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="744" y="87">Week 5</text>
+  <text class="ts" x="744" y="112">DH: with whom?</text>
+  <text class="ts" x="744" y="135">nobody checked</text>
+  <path class="a" d="M744,160 L744,192"/>
+  <rect class="bgr" x="668" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="744" y="231">fix</text>
+  <text class="ts" x="744" y="256">a tag on each</text>
+  <text class="ts" x="744" y="279">public value</text>
+  <rect class="br" x="832" y="50" width="152" height="110" rx="12"/>
+  <text class="tr" x="908" y="87">Week 6</text>
+  <text class="ts" x="908" y="112">two different</text>
+  <text class="ts" x="908" y="135">error answers</text>
+  <path class="a" d="M908,160 L908,192"/>
+  <rect class="bgr" x="832" y="194" width="152" height="110" rx="12"/>
+  <text class="tg" x="908" y="231">fix</text>
+  <text class="ts" x="908" y="256">check tag first,</text>
+  <text class="ts" x="908" y="279">one answer</text>
+</svg>

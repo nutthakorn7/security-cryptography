@@ -4,7 +4,7 @@
 
 **Contact time: 100 minutes.**
 
-Teams of 3 normally, 2 where uneven. Grade through the existing 15% project rubric; no added studio category. The ≤5-minute video is submitted before Week 18. Remaining clarification uses Week 20; do not reserve Q&A inside the Week 19 make-up sitting. Every team demonstrates its existing sharing flow to its peer-review partner; a team without a sharing flow demonstrates tests 1 and 2 on its own notes. During the work block, the instructor schedules short checks with teams against the five required controls; this is not a full presentation to the whole class. Existing practice practical challenges ([W17 mock bank](../../labs/week17-review/mock-ctf.md)) check understanding before the final assessment and add no marks.
+Teams of 3 normally, 2 where uneven. Grade through the existing 15% project rubric; no added studio category. The ≤5-minute video is submitted before Week 18. Remaining clarification uses Week 20; do not reserve Q&A inside the Week 19 make-up sitting. Every team demonstrates its existing sharing flow to its peer-review partner; a team without a sharing flow demonstrates tests 1 and 2 on its own notes. During the work block, the instructor schedules short checks with teams against the five required controls; this is not a full presentation to the whole class. Existing practice practical challenges (the extra practice in the [Week 17 guide](../../labs/week17-review/README.md)) check understanding before the final assessment and add no marks.
 
 ## In-class run sheet
 

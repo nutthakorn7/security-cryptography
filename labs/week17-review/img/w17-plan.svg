@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="760" height="160" role="img" aria-label="Minutes 0 to 30 review quiz. Minutes 30 to 40 four Jeopardy clues. Minutes 40 to 80 two stations of about 18 minutes. Minutes 80 to 95 explain one mistake. Minutes 95 to 100 write your revision list.">
-  <title>Review day: 100 minutes</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="1000" height="210" role="img" aria-label="Minutes 0 to 30 review quiz. Minutes 30 to 50 the basics again. Minutes 50 to 70 do one station with your partner. Minutes 70 to 80 teach it to another pair. Minutes 80 to 95 practice questions. Minutes 95 to 100 write your revision list.">
+  <title>Your 100 minutes</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,26 +31,31 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Review day: 100 minutes</text>
-  <rect class="bg" x="15" y="65" width="170" height="110" rx="12"/>
-  <text class="t" x="100" y="114.5">0–30</text>
-  <text class="ts" x="100" y="139.5">review quiz</text>
-  <rect class="b" x="210" y="65" width="160" height="110" rx="12"/>
-  <text class="tb" x="290" y="114.5">30–40</text>
-  <text class="ts" x="290" y="139.5">four clues</text>
-  <rect class="bo" x="395" y="65" width="250" height="110" rx="12"/>
-  <text class="to" x="520" y="103">40–80</text>
-  <text class="ts" x="520" y="128">two stations</text>
-  <text class="ts" x="520" y="151">18 minutes each</text>
-  <rect class="b" x="670" y="65" width="150" height="110" rx="12"/>
-  <text class="tb" x="745" y="103">80–95</text>
-  <text class="ts" x="745" y="128">explain</text>
-  <text class="ts" x="745" y="151">one mistake</text>
-  <rect class="bg" x="845" y="65" width="140" height="110" rx="12"/>
-  <text class="t" x="915" y="114.5">95–100</text>
-  <text class="ts" x="915" y="139.5">your list</text>
-  <path class="a" d="M185,120 L208,120"/>
-  <path class="a" d="M370,120 L393,120"/>
-  <path class="a" d="M645,120 L668,120"/>
-  <path class="a" d="M820,120 L843,120"/>
+  <text class="t" x="500" y="28">Your 100 minutes</text>
+  <rect class="bg" x="15" y="65" width="150" height="110" rx="12"/>
+  <text class="t" x="90" y="114">0–30</text>
+  <text class="ts" x="90" y="139">review quiz</text>
+  <path class="a" d="M165,120 L178,120"/>
+  <rect class="b" x="180" y="65" width="165" height="110" rx="12"/>
+  <text class="tb" x="262.5" y="114">30–50</text>
+  <text class="ts" x="262.5" y="139">the basics again</text>
+  <path class="a" d="M345,120 L358,120"/>
+  <rect class="bo" x="360" y="65" width="160" height="110" rx="12"/>
+  <text class="to" x="440" y="114">50–70</text>
+  <text class="ts" x="440" y="139">do one station</text>
+  <path class="a" d="M520,120 L533,120"/>
+  <rect class="bo" x="535" y="65" width="150" height="110" rx="12"/>
+  <text class="to" x="610" y="102">70–80</text>
+  <text class="ts" x="610" y="127">teach it to</text>
+  <text class="ts" x="610" y="150">another pair</text>
+  <path class="a" d="M685,120 L698,120"/>
+  <rect class="bgr" x="700" y="65" width="150" height="110" rx="12"/>
+  <text class="tg" x="775" y="102">80–95</text>
+  <text class="ts" x="775" y="127">practice</text>
+  <text class="ts" x="775" y="150">questions</text>
+  <path class="a" d="M850,120 L863,120"/>
+  <rect class="bg" x="865" y="65" width="120" height="110" rx="12"/>
+  <text class="t" x="925" y="102">95–100</text>
+  <text class="ts" x="925" y="127">revision</text>
+  <text class="ts" x="925" y="150">list</text>
 </svg>

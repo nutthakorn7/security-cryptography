@@ -42,7 +42,7 @@ content at the next teaching session: W1 bank opens W2, W6 opens W7, W15 opens W
 | 14 | Password exposure versus toy challenge/proof; CryptoVault check: own notes lock and open (KDF + AEAD) | Freshness and exposure comparison; PAKE limitations | 100 |
 | 15 | Fresh Lamport key; complementary signatures; forge; single-use control | Signature derivation and control rejection | 100 |
 | 16 | CryptoVault studio; every team demonstrates its sharing flow at peer review; scheduled clarification | WIP evidence, feedback and action list | 100 |
-| 17 | Review quiz; selected clues; bounded final rehearsal | Review and repair notes | 100 |
+| 17 | Review quiz; the basics again; one lab station, then teach it; practice questions | Three-line station note and revision list | 100 |
 | 18 | Written final (25 course points): 90 writing + 10 administration | Individual script | 100 |
 | 19 | Make-up exam for the midterm written exam; no new marks, no project Q&A | Individual script | 100 |
 | 20 | Returned work, feedback, project clarification and closure | Reflection/action list; no new grade category | 100 |
@@ -78,15 +78,14 @@ the assessed work. See [syllabus](syllabus.md) for the full 100% and ability mat
 
 | Minutes | Activity |
 |---|---|
-| 0–30 | Cumulative 25-point review quiz |
-| 30–40 | Four selected Jeopardy clues from taught material |
-| 40–80 | Two bounded mock checkpoints from the Week 11, 12 and 15 labs (signature malleability, TLS validation, Lamport one-time signatures); use locally prepared targets |
-| 80–95 | Explain errors and verify a correction against the private exam evidence rules at a general level |
-| 95–100 | Save repair plan and confirm W18/W19 logistics |
+| 0–30 | Cumulative 25-point review quiz (pairs start their station's lab just before it) |
+| 30–50 | The basics again (slides 2–11): four questions for any system, Weeks 1–6 on one page, one page for each of Weeks 10–15, then six missing checks from memory |
+| 50–70 | One lab station for each pair: the Week 11 twin signature or the Week 15 one-time key, on their own computers |
+| 70–80 | Each pair teaches its station to a pair from the other station |
+| 80–95 | How to choose the best answer: one worked example and up to six practice questions |
+| 95–100 | Write a revision list; look in Classroom for the exam details and the CryptoVault deadline |
 
-Full boards and mock banks remain available for further practice; they are not all compulsory
-in a 100-minute class. The rehearsal samples the upcoming exam rather than promising every
-original challenge fits in the slot.
+The extra practice at the end of the Week 17 guide is optional and has no marks.
 
 ### Weeks 8 and 18 — written exams
 
