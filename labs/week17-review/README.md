@@ -26,17 +26,20 @@ Weeks 1–6, one per week. There is no hands-on exam. Week 19 is only a make-up 
 
 ## Before the quiz — start your lab
 
-The teacher gives your pair a station, **A** or **B**. Start the lab now, so it is ready at minute 50.
-
-- **Station A:** open a Terminal in `labs/week11-signatures-zkp`
-- **Station B:** open a Terminal in `labs/week15-pqc`
+1. Open **Docker Desktop** and wait until it says **Engine running**.
+2. The teacher gives your pair a station, **A** or **B**. Open a Terminal in its folder (help: Prep step 4 of the Week 11 or
+   Week 15 worksheet):
+   - **Station A:** `labs/week11-signatures-zkp`
+   - **Station B:** `labs/week15-pqc`
+3. Start the lab now, so it is ready at minute 50. It needs the internet every time it starts.
 
 ```bash
 docker compose down
 docker compose up -d
 ```
 
-**You should see:** two lines that end in `Started`. Leave the Terminal open and do the quiz.
+**You should see:** two lines that end in `Started`. If you do not see them, tell the teacher before the quiz. Leave the Terminal
+open and do the quiz.
 
 ## The basics again
 
@@ -72,11 +75,15 @@ docker compose exec vulnerable python bank.py fixed pay twin
 **You should see:** the vulnerable bank answers `HTTP 200` to both payments (`total_withdrawn` 100, then 200). The fixed bank
 answers `HTTP 200` to the original and `HTTP 403` to the twin.
 
+The `403` line says **low-S**. A signature has two numbers, `r` and `s`. The twin has a different `s`: one of the two is small (low-S),
+the other is large. The fixed bank accepts only the small one.
+
 **Write three lines:** what the vulnerable bank accepted, why it thought the twin was new, and what stops it.
 
-Finish with `docker compose down`.
-
 ## Station B — The one-time key (Week 15)
+
+Two words on the screen: a **preimage** is one secret token of the private key. The **admin message** is the one message that the
+server never signs for you.
 
 In the Terminal of `labs/week15-pqc`, copy **one line at a time**.
 
@@ -90,22 +97,28 @@ docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
 **You should see:** `forge` ends with `HTTP 200` and a flag. The last command prints many lines. Look for
 `fixed app REFUSED the 2nd /sign (status=403)`.
 
-**Write three lines:** what the attacker learned from two signatures, why one signature is not enough, and what stops it.
-
-Finish with `docker compose down`.
+**Write three lines:** what the vulnerable server accepted, why the attacker could make it from two signatures, and what stops it.
 
 **If something goes wrong**
 
-- **If a command says it cannot reach the server or the bank:** the lab is still starting. Wait 20 seconds and type the same command again.
-- **To repeat a station:** type `docker compose down`, then `docker compose up -d`. Both labs remember what you did.
+- **If a command says it cannot reach the server or the bank:** the lab is still starting. Wait 30 seconds and type the same command
+  again. If it does not work after 2 minutes, ask the teacher.
+- **If you see `service "vulnerable" is not running`, or no `Started` lines:** the lab did not start. Check Docker Desktop and the
+  internet. If the error says `port is already allocated`, close the other program or container that uses this port. Then repeat the
+  station.
+- **To repeat a station:** type `docker compose down`, then `docker compose up -d`. Wait 30 seconds and start again from the **first**
+  command of the station. Both labs remember what you did.
+- **If Station A prints `HTTP 409`:** you already sent this payment. Repeat the station.
 - **If Station B prints `FAIL: first /sign unexpectedly refused`:** the fixed server has already signed once. Repeat the station as above.
 - **If Docker does not work:** use the example output in the Week 11 or Week 15 worksheet and write the same three lines.
 
 ## Teach your station (4 minutes for each pair)
 
-1. **Show** one screen: the line where the attack worked.
+1. **Show** one screen: scroll up to the line where the attack worked. Do not type the command again.
 2. **Say** your three lines.
 3. **Ask** the other pair one question. Then change sides.
+
+When both pairs are finished, type `docker compose down`.
 
 ## How to choose the best answer
 
@@ -178,18 +191,19 @@ developer says: "256 bits, so nobody can guess it." What is wrong?
 
 Use this part for the weeks you are **least sure about**. Two or three rows are enough.
 
-**Every row is a lab you already did.** Open that week's worksheet, follow its Prep steps, then do **only** the steps in the table. The
-lab containers on your own computer are the only target ([ethics rules](../../ETHICS.md)).
+**Every row is a lab you already did.** Open that week's worksheet, follow its Prep steps, then do **only** the steps in the table. Some
+of them are only reading. After each row, type the shut-down command from the end of that worksheet. The lab containers on your own
+computer are the only target ([ethics rules](../../ETHICS.md)).
 
 ### Weeks 10 to 15
 
 | # | Lab folder | Do these steps again | You should see | Then say it in your own words |
 |---|---|---|---|---|
 | 1 | `week10-hybrid-encryption` | 5 and 7 | `Eve read message 2 WITHOUT the key`, then `Eve got nothing readable` | What was the same in the first run and different in the second? |
-| 2 | `week11-signatures-zkp` | 5 and 7 | the vulnerable bank pays the twin, the fixed bank answers `403` | What should the payment id be made from? |
+| 2 | `week11-signatures-zkp` | 2, 5, 7 and 10 | the vulnerable bank pays the twin, the fixed bank answers `403` | What should the payment id be made from? |
 | 3 | `week12-secure-transport` | 2 and 5 | `MITM INTERCEPTED: ...`, then `CERT VERIFICATION FAILED - ABORTING` | Eve's program did not change. What did? |
 | 4 | `week13-e2e-encryption` | 2 and 5 | `SERVER SAW:` with a readable text, then with letters that nobody can read | Where is the message locked, and where is it opened? |
-| 5 | `week14-authentication` | 2 and 5 | `SERVER SAW PASSWORD: ...`, then `SERVER SAW: nonce=... proof=...` | What can a thief who has the nonce, the proof and the salt still do? |
+| 5 | `week14-authentication` | 2, 5 and 9 | `SERVER SAW PASSWORD: ...`, then `SERVER SAW: nonce=... proof=...` | What can a thief who has the nonce, the proof and the salt still do? |
 | 6 | `week15-pqc` | 2, 4, 6 and 7 | the forged signature is accepted, then the fixed server refuses the second signature | Why is one signature not enough for the attacker? |
 
 ### Weeks 2 to 6
@@ -197,10 +211,10 @@ lab containers on your own computer are the only target ([ethics rules](../../ET
 | # | Lab folder | Do these steps again | You should see | Then say it in your own words |
 |---|---|---|---|---|
 | 7 | `week02-hash` | 2 and 8 | 8 of 8 passwords found, then 0 of 8 | What two things did the second website change? |
-| 8 | `week03-macs` | 5 and 8 | `bad signature`, then the forged cookie works on one website and not on the other | What did you add to the cookie, and what did you never need to know? |
+| 8 | `week03-macs` | 5, 7 and 8 | `bad signature`, then the forged cookie works on one website and not on the other | The script added `&admin=true` to the end of the cookie. What did it never need to know? |
 | 9 | `week04-aes-modes` | 5 | `guest` becomes `admin` on one website, `403` on the other | The attacker had no key. What was missing? |
 | 10 | `week05-key-exchanges` | 1, 2, 4, 5 and 6 | `RELAY INTERCEPTED: ...`, then `AUTH FAILED - ABORTING` | What did the relay not have in the second run? |
-| 11 | `week06-aead` | 2 and 7 | `200` or `403`, then always `403` for a changed message | How can a yes or no answer give away a secret? |
+| 11 | `week06-aead` | 2, 4 and 7 | `200` or `403`, then always `403` for a changed message | How can a yes or no answer give away a secret? |
 
 **Finish with two sentences** for each row you did:
 

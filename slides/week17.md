@@ -180,7 +180,7 @@ broken = good_tool and missing_check
 teach = show(one screen) + say(three lines) + ask(one question)
 ```
 
-<!-- Minute 50. Half of the pairs do A, half do B, 20 minutes. At minute 70 each A pair sits with a B pair: 4 minutes for each side and 2 minutes to move. The listeners ask one question. Station B: the vulnerable server can sign again, but the fixed server signs only one message for each start, so to repeat the last command type docker compose down and then up -d. If Docker fails, use the example output in the Week 11 or Week 15 worksheet and write the same three lines. Logic: explaining to somebody is the best test of understanding. Next question: how do I use this in a multiple-choice question? -->
+<!-- Minute 50. Half of the pairs do A, half do B, 20 minutes. At minute 70 each A pair sits with a B pair: 4 minutes for each side and 2 minutes to move. The pair that teaches asks the listeners one question. Station B: the vulnerable server can sign again, but the fixed server signs only one message for each start, so to repeat the last command type docker compose down and then up -d. If Docker fails, use the example output in the Week 11 or Week 15 worksheet and write the same three lines. Logic: explaining to somebody is the best test of understanding. Next question: how do I use this in a multiple-choice question? -->
 
 ---
 
