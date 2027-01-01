@@ -44,10 +44,10 @@ key-dependent captures made before a container restart cannot be reused.
 | 1 | Intro and crypto threat modelling: in-class environment check; assets, trust boundaries, misuse cases and controls; quoted AI exhibit as the AIR-Sec audit; whole-class Snake Oil Bingo, whose claims AIR-Sec groups analyse | Conceptual; 100 minutes |
 | 2 | Hashes: crack the unsalted MD5 demo data, contrast bcrypt cost and verify legitimate login | Lab; 100 minutes |
 | 3 | MACs: forge `SHA256(secret || message)` by length extension, then test rejection by HMAC-SHA256 | Lab; 100 minutes |
-| 4 | AES modes: CBC bit-flip from guest to admin; GCM detects tampering; project team formed, design plan reviewed in class and submitted | Lab; 100 minutes |
+| 4 | AES modes: CBC bit-flip from guest to admin; GCM detects tampering | Lab; 100 minutes |
 | 5 | Key exchange: MITM unauthenticated DH versus a pre-shared-key HMAC-authenticated exchange; subgroup analysis | Hybrid; 100 minutes |
 | 6 | AEAD: recover CBC-without-MAC plaintext via padding oracle; compare the uniform GCM rejection control | Lab; 100 minutes |
-| 7 | Review W1–6 and cumulative quiz; project KDF/AEAD checkpoint | Review; 100 minutes |
+| 7 | Review W1–6 and cumulative quiz | Review; 100 minutes |
 | 8 | Midterm written, W1–6 | 80 minutes of writing in a 90-minute sitting, closed book; 20 course points |
 | 9 | No session: the midterm practical was cancelled (13 December 2026) | — |
 | 10 | Hybrid encryption: reproduce GCM nonce-reuse leakage with the supplied `demo.py`, compare the two nonce lines and explain the fix; CryptoVault announcement and team sheet | Guided Docker lab, no personal flag; 100 minutes |
@@ -57,7 +57,7 @@ key-dependent captures made before a container restart cannot be reused.
 | 14 | Authentication: password transmission versus a toy challenge-response; distinguish the toy from PAKE/OPAQUE guarantees; CryptoVault check: own notes lock and open (KDF + AEAD) | Hybrid; 100 minutes |
 | 15 | PQC/Lamport OTS: collect 15, recover/forge 20, control 15, reasoning 10 minutes; HNDL optional | Lab; 60-minute practical within 100 |
 | 16 | CryptoVault studio: integration and testing; every team demonstrates its sharing flow at peer review; existing practice practical challenges check understanding; project clarification | Project; 100 minutes |
-| 17 | Review W10–16 and cumulative quiz; prepare for final | Review; 100 minutes |
+| 17 | Cumulative quiz, then a mock exam with the rules of the final (10 questions, no marks) and every answer checked; two lab stations as optional work for home | Review; 100 minutes |
 | 18 | Final written: cumulative with emphasis W10–16 | 90-minute paper + 10-minute administration; 25 course points |
 | 19 | Make-up exam for the midterm written exam (Week 8) only | 100 minutes; no new marks, no project Q&A |
 | 20 | Return exams, explain controls, course reflection and remaining project clarification | Feedback; 100 minutes; no extra graded worksheet |

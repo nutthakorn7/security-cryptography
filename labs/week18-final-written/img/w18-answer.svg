@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="Four steps: name the primitive, find the missing check, say what the attacker can do, say the fix and one test.">
-  <title>How to answer an applied question</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="Four steps: read the points, say what broke before you read the options, find the option that adds the missing check, cross out the other options and say why.">
+  <title>How to choose the best answer</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,26 +31,26 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Four steps for any applied question</text>
+  <text class="t" x="500" y="28">Four steps for every question</text>
   <rect class="b" x="40" y="60" width="212" height="130" rx="12"/>
   <text class="tb" x="146" y="92">1</text>
-  <text class="t" x="146" y="124">Primitive</text>
-  <text class="ts" x="146" y="152">what is used?</text>
+  <text class="t" x="146" y="124">Points</text>
+  <text class="ts" x="146" y="152">2 or 8?</text>
   <rect class="bo" x="272" y="60" width="212" height="130" rx="12"/>
   <text class="to" x="378" y="92">2</text>
-  <text class="t" x="378" y="124">Missing check</text>
-  <text class="ts" x="378" y="152">what is not verified?</text>
+  <text class="t" x="378" y="124">What broke?</text>
+  <text class="ts" x="378" y="152">before the options</text>
   <path class="a" d="M254,125 H270"/>
   <rect class="br" x="504" y="60" width="212" height="130" rx="12"/>
   <text class="tr" x="610" y="92">3</text>
-  <text class="t" x="610" y="124">Attacker</text>
-  <text class="ts" x="610" y="152">what can they do?</text>
+  <text class="t" x="610" y="124">Missing check</text>
+  <text class="ts" x="610" y="152">which option adds it?</text>
   <path class="a" d="M486,125 H502"/>
   <rect class="bgr" x="736" y="60" width="212" height="130" rx="12"/>
   <text class="tg" x="842" y="92">4</text>
-  <text class="t" x="842" y="124">Fix + test</text>
-  <text class="ts" x="842" y="152">what stops it?</text>
+  <text class="t" x="842" y="124">Cross out</text>
+  <text class="ts" x="842" y="152">why are the others wrong?</text>
   <path class="a" d="M718,125 H734"/>
-  <text class="tm" x="500" y="235">answer = (primitive, missing_check, attack, fix)</text>
-  <text class="ts" x="500" y="272">Short and specific beats long and general</text>
+  <text class="tm" x="500" y="235">best_answer = the option that adds the missing check</text>
+  <text class="ts" x="500" y="272">A wrong answer loses nothing: never leave a question empty</text>
 </svg>

@@ -1,45 +1,60 @@
-# Week 17 — Review for the final written exam
+# Week 17 — Mock exam and review for the final written exam
 
-**Kind:** review, 100 minutes. Nothing new, no worksheet and no flag to submit. Slides: `slides/week17.md`.
+**Kind:** mock exam and review, 100 minutes. Nothing new, no worksheet and no flag to submit. Slides: `slides/week17.md`.
 
 **The final is one written exam in Week 18** (25 course points): 20 multiple-choice questions, 14 from Weeks 10–16 and 6 from
 Weeks 1–6, one per week. There is no hands-on exam. Week 19 is only a make-up sitting for the midterm.
 
 ## What to do
 
-1. **Before class:** read the takeaway slide of each week from 10 to 15. Start Docker Desktop and check that you still have the
-   folders `week11-signatures-zkp` and `week15-pqc` from the lab ZIP.
+1. **Before class:** read the part "The basics again" on this page, and the takeaway slide of each week from 10 to 15. Bring a pen,
+   and your phone or laptop for the quiz. You do not need Docker in class.
 2. **In class:** follow the table below.
-3. **After class:** revise your three weakest weeks. Finish CryptoVault: the deadline is in Classroom.
+3. **After class:** revise your three weakest weeks with the parts "At home" on this page. Finish CryptoVault: the deadline is in
+   Classroom.
 
-![Minutes 0 to 30 review quiz. Minutes 30 to 50 the basics again. Minutes 50 to 70 do one station with your partner. Minutes 70 to 80 teach it to another pair. Minutes 80 to 95 practice questions. Minutes 95 to 100 write your revision list.](img/w17-plan.svg)
+![Minutes 0 to 30 review quiz. Minutes 30 to 75 mock exam: 10 questions on paper. Minutes 75 to 95 check the answers together. Minutes 95 to 100 write your revision list. At home: two lab stations and six practice questions.](img/w17-plan.svg)
 
 | Minutes | Do this |
 |---|---|
-| Before the quiz | Start the lab of your station (see the next part) |
 | 0–30 | Review quiz (25 points) |
-| 30–50 | The basics again: four questions, then one page for each topic |
-| 50–70 | Do **one** station with your partner, A or B |
-| 70–80 | Teach your station to a pair from the other station |
-| 80–95 | Practice questions |
+| 30–75 | Mock exam: 10 questions on paper, with the rules of the final, no marks |
+| 75–95 | Check the ten answers together, and mark your own paper |
 | 95–100 | Write your revision list |
 
-## Before the quiz — start your lab
+## The mock exam
 
-1. Open **Docker Desktop** and wait until it says **Engine running**.
-2. The teacher gives your pair a station, **A** or **B**. Open a Terminal in its folder (help: Prep step 4 of the Week 11 or
-   Week 15 worksheet):
-   - **Station A:** `labs/week11-signatures-zkp`
-   - **Station B:** `labs/week15-pqc`
-3. Start the lab now, so it is ready at minute 50. It needs the internet every time it starts.
+The mock exam is **half of a final**: the same kind of questions and the same rules. It gives no marks for the course. It shows you
+what to revise.
 
-```bash
-docker compose down
-docker compose up -d
-```
+![Three boxes. The paper: 10 questions, 5 of 2 points and 5 of 8 points. The rules: 45 minutes, closed book, work alone, one best answer from A to E. After it: you mark your own paper, and it gives no marks for the course.](img/w17-mock.svg)
 
-**You should see:** two lines that end in `Started`. If you do not see them, tell the teacher before the quiz. Leave the Terminal
-open and do the quiz.
+| | Mock exam (Week 17) | Final (Week 18) |
+|---|---|---|
+| Questions | 10 | 20 |
+| Writing time | 45 minutes | 90 minutes |
+| Points | 5 questions × 2 and 5 questions × 8 = 50 | 10 × 2 and 10 × 8 = 100, which is 25 course points |
+| Rules | closed book, work alone, one best answer from A to E, a wrong answer loses nothing | the same |
+
+1. Read the **points** first. An 8-point question needs more thinking than a 2-point question.
+2. Use about **4 minutes** for each question. If you are not sure, choose one answer, mark the question and come back later.
+3. Never leave a question empty.
+
+The topics of the mock exam are the topics of the final. The questions are different.
+
+## How to choose the best answer
+
+![Three steps. One: before you read the options, say what broke. Two: find the option that adds the missing check. Three: cross out the others and say why. Three kinds of wrong option: stronger but not the problem; true but does not stop this attack; hides something that is not a secret.](img/w17-choose.svg)
+
+**Example.** Bob's program uses the time in seconds as the nonce. It sends two messages in the same second, with the same key. What is
+the **best** fix?
+
+| Option | Is it the best fix? |
+|---|---|
+| A) A longer RSA key | No. Stronger, but not the problem: the strip that covers the messages is still the same |
+| **B) A new random nonce for every message** | **Yes.** It adds the missing check: a nonce is used only once |
+| C) Use the time in minutes, not in seconds | No. Now even more messages get the same nonce |
+| D) Lock the AES key with RSA again | No. It is still the same AES key with the same nonce |
 
 ## The basics again
 
@@ -59,7 +74,24 @@ Every lab this term used good cryptography. Each time **one check was missing**.
 | 15 | Post-quantum | A big quantum computer breaks RSA and elliptic curves. AES and SHA only need longer sizes. A Lamport key signs **one** message only |
 | 16 | CryptoVault studio | Join the five controls, then test that each one really refuses |
 
-## Station A — The twin signature (Week 11)
+## At home — two lab stations (optional, no marks)
+
+You did these two labs in Weeks 11 and 15. Do them again on your own computer, about 20 minutes for each station.
+
+1. Open **Docker Desktop** and wait until it says **Engine running**.
+2. Open a Terminal in the folder of the station (help: Prep step 4 of the Week 11 or Week 15 worksheet):
+   - **Station A:** `labs/week11-signatures-zkp`
+   - **Station B:** `labs/week15-pqc`
+3. Start the lab. It needs the internet every time it starts.
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+**You should see:** two lines that end in `Started`.
+
+### Station A — The twin signature (Week 11)
 
 In the Terminal of `labs/week11-signatures-zkp`, copy **one line at a time**.
 
@@ -80,7 +112,7 @@ the other is large. The fixed bank accepts only the small one.
 
 **Write three lines:** what the vulnerable bank accepted, why it thought the twin was new, and what stops it.
 
-## Station B — The one-time key (Week 15)
+### Station B — The one-time key (Week 15)
 
 Two words on the screen: a **preimage** is one secret token of the private key. The **admin message** is the one message that the
 server never signs for you.
@@ -102,7 +134,7 @@ docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
 **If something goes wrong**
 
 - **If a command says it cannot reach the server or the bank:** the lab is still starting. Wait 30 seconds and type the same command
-  again. If it does not work after 2 minutes, ask the teacher.
+  again. If it does not work after 2 minutes, check Docker Desktop.
 - **If you see `service "vulnerable" is not running`, or no `Started` lines:** the lab did not start. Check Docker Desktop and the
   internet. If the error says `port is already allocated`, close the other program or container that uses this port. Then repeat the
   station.
@@ -112,32 +144,19 @@ docker compose exec -e FIXED_HOST=fixed vulnerable python exploit.py
 - **If Station B prints `FAIL: first /sign unexpectedly refused`:** the fixed server has already signed once. Repeat the station as above.
 - **If Docker does not work:** use the example output in the Week 11 or Week 15 worksheet and write the same three lines.
 
-## Teach your station (4 minutes for each pair)
+## Explain your station
 
-1. **Show** one screen: scroll up to the line where the attack worked. Do not type the command again.
+Tell a friend, or say it aloud to yourself:
+
+1. **Show** one screen: scroll up to the line where the attack worked.
 2. **Say** your three lines.
-3. **Ask** the other pair one question. Then change sides.
 
-When both pairs are finished, type `docker compose down`.
+When you are finished, type `docker compose down`.
 
-## How to choose the best answer
+## At home — practice questions (optional, no marks)
 
-![Three steps. One: before you read the options, say what broke. Two: find the option that adds the missing check. Three: cross out the others and say why. Three kinds of wrong option: stronger but not the problem; true but does not stop this attack; hides something that is not a secret.](img/w17-choose.svg)
-
-**Example.** Bob's program uses the time in seconds as the nonce. It sends two messages in the same second, with the same key. What is
-the **best** fix?
-
-| Option | Is it the best fix? |
-|---|---|
-| A) A longer RSA key | No. Stronger, but not the problem: the strip that covers the messages is still the same |
-| **B) A new random nonce for every message** | **Yes.** It adds the missing check: a nonce is used only once |
-| C) Use the time in minutes, not in seconds | No. Now even more messages get the same nonce |
-| D) Lock the AES key with RSA again | No. It is still the same AES key with the same nonce |
-
-## Practice questions
-
-Work in pairs. First cover the options and say what is wrong. Then choose **one** answer, and say why the other three do not help. We
-check the answers together in class.
+First cover the options and say what is wrong. Then choose **one** answer, and say why the other three do not help. Ask the
+teacher if you are not sure about an answer.
 
 **1. (Week 11)** A concert ticket says "seat 12, Friday" and is signed by the concert company. Alice sends a photo of her ticket to a
 friend. Both of them come to the gate, and the signature is correct both times. What does the gate need?

@@ -15,6 +15,7 @@
 | App name & one-line description | |
 | Tech stack (language / framework) | |
 | Repository URL | |
+| Demo video link (5 minutes or less; anyone with the link can view it) | |
 | Date | |
 
 ## AI-tool usage disclosure
@@ -177,5 +178,5 @@ do not include ratings in the team report. See project/README.md for the rating 
 ## Final submission logistics
 
 Team of 3 normally, 2 where needed. Submit the final build, the report and a demo video of 5 minutes or less before
-Week 18, by the deadline in the [project brief](README.md). Identify each member's contribution and disclose tools and
-sources. Clarification and feedback use Weeks 16 and 20. The project is 15% of the course.
+Week 18, by the deadline in the [project brief](README.md). Put the video link on the first page of this report; one member
+then uploads the report PDF as the brief says. Identify each member's contribution and disclose tools and sources. Clarification and feedback use Weeks 16 and 20. The project is 15% of the course.

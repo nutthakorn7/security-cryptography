@@ -5,7 +5,7 @@ paginate: true
 header: "Cryptography and Network Security · Week 18"
 ---
 
-<!-- DRAFT. Exam-day deck for the final written exam. Date, time and room are NOT known yet (the academic office announces them): none is printed here. Delivery: 100 minutes. 5 minutes identity, seating and rules, 90 minutes independent writing, 5 minutes collect scripts. Show slides 2 to 4 and 8 while students sit down; the rest is a revision aid before the exam (posted a week earlier, not shown during the sitting). Logic of the deck: say what the exam is, what is on it, the one pattern behind every week, one line per week to recall it, how to answer, the rules, and what comes after. Each slide answers one question and ends with the next. -->
+<!-- DRAFT. Exam-day deck for the final written exam. Date, time and room are NOT known yet (the academic office announces them): none is printed here. Delivery: 100 minutes. 5 minutes identity, seating and rules, 90 minutes independent writing, 5 minutes collect scripts. Show slides 2, 3 and 8 while students sit down; the rest is a revision aid before the exam (posted a week earlier, not shown during the sitting). Logic of the deck: say what the exam is, what is on it, the one pattern behind every week, one line per week to recall it, how to choose an answer, the rules, and what comes after. Each slide answers one question and ends with the next. -->
 
 # Week 18
 ## Final written exam
@@ -39,6 +39,7 @@ points = raw / 100 * 25        # the whole final: 25 course points
 questions = 14 + 6       # Weeks 10 to 16, plus one callback from each of Weeks 1 to 6
 ```
 
+- **20 multiple-choice questions**: one best answer from A to E, 10 of 2 points and 10 of 8 points
 - **14** questions from Weeks 10 to 16 (the emphasis)
 - **6** callbacks, one each from Weeks 1 to 6
 - Individual work; cumulative paper
@@ -90,46 +91,46 @@ request = (nonce, proof)            # W14  not the password
 one key, one signature              # W15  Lamport
 ```
 
-<!-- Equations are the ones from the W10 to W15 slides. W16 is the integration week: the same ideas combined in one design, assessed through the applied questions. Logic: the six lines are the ideas the 14 questions come from; the next slide says how to write an answer. -->
+<!-- Equations are the ones from the W10 to W15 slides. W16 is the integration week: the same ideas combined in one design, assessed through the applied questions. Logic: the six lines are the ideas the 14 questions come from; the next slide says how to choose an answer. -->
 
 ---
 
-## How to answer an applied question
+## How to choose the best answer
 
-![Four steps: name the primitive, find the missing check, say what the attacker can do, say the fix and one test.](img/w18-answer.svg)
+![Four steps: read the points, say what broke before you read the options, find the option that adds the missing check, cross out the other options and say why.](img/w18-answer.svg)
 
 ```
-answer = (primitive, missing_check, attack, fix)
+best_answer = the option that adds the missing check
 ```
 
-1. **Primitive:** what is used?
-2. **Missing check:** what is not verified?
-3. **Attacker:** what can they do?
-4. **Fix + test:** what stops it, and how would you check?
+1. **Points:** 2 or 8? An 8-point question needs more thinking
+2. **What broke:** say it before you read the options
+3. **Missing check:** which option adds it?
+4. **Cross out:** why is each other option wrong?
 
-<!-- Model answer shape for a short question: "AES-CBC is used (primitive); nothing checks that the token was not changed (missing check); the attacker flips bits in the block before and turns guest into admin (attack); use GCM and check the tag first, then test that an edited token gets 403 (fix + test)." Short and specific beats long and general. Logic: the pattern slide says what to look for; this slide says how to write it so marks are not lost for vague answers. -->
+<!-- Every question has five options and one best answer. A wrong answer loses nothing, so no question stays empty. Three kinds of wrong option, as in Week 17: stronger but not the problem; true but does not stop this attack; hides something that is not a secret. Example to say aloud: AES-CBC is used and nothing checks that the token was not changed, so the best option is the one that checks a tag before the token is used; a longer key or a new IV is a wrong option of the first or second kind. Logic: the pattern slide says what to look for; this slide says how to use it on a multiple-choice question. -->
 
 ---
 
 ## Before you sit down
 
-![Individual work, 90 minutes of writing plus 10 minutes of administration, paper or an instructor-assigned quiz, permitted materials announced in Classroom.](img/w18-rules.svg)
+![Individual work, 90 minutes of writing plus 10 minutes of administration, paper or an instructor-assigned quiz, closed book. Week 19 is only the midterm make-up.](img/w18-rules.svg)
 
 - **Individual** work
 - 90 + 10 minutes; paper or an instructor-assigned quiz
-- Permitted materials: **announced in Classroom**
+- **Closed book**: no notes, no books
 - Week 19 is only the **midterm make-up**, not a second final
 
-<!-- Date, time, room and permitted materials are not known when this draft is written: fill them in when the academic office and the instructor announce them, do not guess. Logic: the last practical questions (what may I bring, is there a second chance) before the takeaway. -->
+<!-- Date, time and room are not known when this draft is written: fill them in when the academic office announces them, do not guess. The paper is closed book, like the mock exam of Week 17. Logic: the last practical questions (what may I bring, is there a second chance) before the takeaway. -->
 
 ---
 
 ## Takeaway
 
-![Know the pattern, name the missing check, state the fix.](img/w18-takeaway.svg)
+![Know the pattern, find the missing check before you read the options, choose the option that adds it.](img/w18-takeaway.svg)
 
 - A sound primitive fails when **one check is missing**
-- Name the missing check in one sentence
-- Say the fix and how you would test it
+- Name the missing check before you read the options
+- Choose the option that adds it, and never leave a question empty
 
-<!-- Land the spine. Cold-call: "name the missing check in Week 12" (the certificate was not checked). Then: "what does Week 19 cover?" (only the midterm written exam from Week 8). Logic: the exam asks the same three things in every question, so the takeaway is the three things. -->
+<!-- Land the spine. Cold-call: "name the missing check in Week 12" (the certificate was not checked). Then: "what does Week 19 cover?" (only the midterm written exam from Week 8). Logic: every question has a missing check behind it, so the takeaway is to find it first and then read the options. -->

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="760" height="198" role="img" aria-label="Know the pattern, name the missing check, state the fix.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="760" height="198" role="img" aria-label="Know the pattern, find the missing check before you read the options, choose the option that adds it.">
   <title>The final in three lines</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -37,9 +37,9 @@
   <text class="ts" x="188" y="135">good primitive + one missing piece</text>
   <rect class="bo" x="352" y="60" width="296" height="110" rx="12"/>
   <text class="to" x="500" y="100">Missing check</text>
-  <text class="ts" x="500" y="135">name it in one sentence</text>
+  <text class="ts" x="500" y="135">find it before the options</text>
   <rect class="bgr" x="664" y="60" width="296" height="110" rx="12"/>
-  <text class="tg" x="812" y="100">Fix + test</text>
-  <text class="ts" x="812" y="135">what stops it + a test</text>
+  <text class="tg" x="812" y="100">Best answer</text>
+  <text class="ts" x="812" y="135">the option that adds the check</text>
   <text class="tm" x="500" y="215">failure = primitive_ok and check_missing</text>
 </svg>
