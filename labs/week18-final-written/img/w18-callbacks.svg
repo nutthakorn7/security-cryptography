@@ -56,5 +56,5 @@
   <text class="tb" x="810.0" y="193">Week 6</text>
   <text class="tm" x="810.0" y="219.0">AEAD</text>
   <text class="ts" x="810.0" y="247">open(...) = p or FAIL</text>
-  <text class="ts" x="500" y="290">Each callback asks for the idea, in your own words</text>
+  <text class="ts" x="500" y="290">Each callback asks for one idea from that week</text>
 </svg>

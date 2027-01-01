@@ -137,6 +137,10 @@ total cannot exceed 100 — it lets a team recover points lost elsewhere, but a 
 23:59 ICT**, before the Week 18 class. Late work loses 10% of the project score for each day late
 (a part day counts as a day), down to 0; late uploads close Wednesday 17 March 2027, 23:59 ICT.
 
+**How to submit:** one member of the team uploads the report PDF at `learn.zcr.ai/submit`, with the "Project" submission code
+from that member's KMITL email. In "Your note", write the student ID of every member and the AI tools that the team used. The
+report holds the link to the team's private repository and the link to the video.
+
 ## Peer-contribution evaluation (individual fairness)
 
 The project is graded team work, with an individual adjustment for documented contribution:

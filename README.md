@@ -3,7 +3,8 @@
 **02005104 Cryptography and Network Security** — Year 4, 1 credit, Semester 2 AY2026.
 Lecture format with practical work in class: **20 weeks × 100 minutes**. The 12 teaching
 worksheets are W1–6 and W10–15; eleven have runnable labs and W1 uses case/code analysis.
-W16 is the CryptoVault studio, W7/W17 are review, W8/W9/W18/W19 are exams, and W20 is feedback.
+W16 is the CryptoVault studio, W7/W17 are review (W17 with a mock exam), W8 and W18 are exams, W9 has no session,
+W19 is the midterm make-up, and W20 is feedback.
 
 Both worksheet formats share **practical work 60/100**. The remaining **40/100** is either
 Conventional written questions or AIR-Sec (Audit-the-AI 20, Explain-in-Plain-English 10,
@@ -51,7 +52,7 @@ approach as `software-security` — no full VM required.
 | 14 | User Authentication | 🗝️ "Never Say the Password" |
 | 15 | Post-Quantum Cryptography | 🔑 "Forge the Admin Signature" |
 | 16 | Capstone studio (CryptoVault WIP) | 🏗️ Build & peer review |
-| **17** | **🔁 Reflection & Review (pre-final)** | 🏆 "Jeopardy: Champions Edition" |
+| **17** | **🔁 Mock exam & review (pre-final)** | 📝 Half of a final under exam rules, then every answer checked |
 | **18–19** | **📝 Final** (Wk18 final written · Wk19 midterm make-up; 100 minutes each) | — |
 | **20** | **Feedback, reflection and project clarification** | Return results and discuss controls |
 
@@ -79,7 +80,7 @@ security-cryptography/
 │   ├── week13-e2e-encryption/     ← LAB — TLS-only vs. E2E chat server (server-log evidence, Docker)
 │   ├── week14-authentication/     ← HYBRID — plaintext-password vs. challenge-response demo
 │   ├── week15-pqc/                ← LAB — Lamport OTS key-reuse private-key recovery
-│   ├── week17-review/             ← pre-final review (no lab, no flag)
+│   ├── week17-review/             ← mock exam + pre-final review (two lab stations for home, no flag)
 │   └── week20-feedback/           ← feedback/reflection (no additional graded lab)
 ├── quizzes/weekly/
 ├── slides/

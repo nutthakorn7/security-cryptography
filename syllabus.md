@@ -114,7 +114,7 @@ extension is approved. In-class quizzes have no late window; the existing lowest
 | 14 | Authentication; toy challenge-response and real PAKE limits |
 | 15 | PQC; Lamport one-time key reuse; optional HNDL extension |
 | 16 | CryptoVault studio, feedback and project clarification |
-| 17 | Review and bounded final rehearsal |
+| 17 | Review quiz, mock exam with the rules of the final, checked answers |
 | 18 | Final written |
 | 19 | Make-up exam for the midterm; no project Q&A |
 | 20 | Feedback, returned work, project clarification and closure |
